@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Code — Leonid Soviet Statistical Corpus{% endblock %}
+{% block description %}The code that produces every chart and download on this site from the shipped corpus-inventory artifacts, with copy buttons and a runnable repro bundle — plus the scoped Anu data-construction pipeline that will build the harmonized series.{% endblock %}
+{% block content %}
+
+<section class="prose">
+  <h1>Code</h1>
+  <p class="lead">Everything you see on this site — the <a href="/explorer">Explore</a>
+     charts and every <a href="/data">Data</a> download — is produced by the small
+     FastAPI&nbsp;+&nbsp;Jinja&nbsp;+&nbsp;Plotly app below, from the JSON/CSV
+     inventory artifacts shipped under <code>app/data/</code>. Stock-only stack,
+     no pandas.</p>
+  <div class="callout">
+    <p style="margin:0;"><b>Run it, get identical output.</b> Every JSON API response
+       and every download is computed <i>deterministically</i> from the shipped
+       inventory files — no hidden state, no network call, no random seed. Install
+       the pinned deps, run <code>uvicorn app.main:app</code>, and the charts and
+       download bytes regenerate byte-for-byte.</p>
+  </div>
+  <p>
+    <a class="ark-btn" href="/api/code/repro_bundle.zip">Download repro bundle (.zip)</a>
+    <a class="ark-btn ark-btn-outline" href="/api/download/bulk/leonid_corpus_inventory.zip">Data bundle (.zip)</a>
+  </p>
+</section>
+
+<!-- 1. The API that serves the real inventory --------------------------- -->
+<section class="prose">
+  <h2>1 · The JSON API over the real corpus inventory</h2>
+  <p>The charts fetch these endpoints. Each returns a real on-disk inventory
+     structure (per-cluster document counts, year spans, extracted-table counts) —
+     genuine corpus measurements, no transformation beyond sort/slice.</p>
+  <div class="ark-code">
+    <div class="ark-code-head"><span class="ark-code-path">app/main.py</span>
+      <button class="ark-copy" type="button">Copy</button></div>
+    <pre><code>{% filter forceescape %}{% raw %}@app.get("/api/panels")
+def api_panels() -> JSONResponse:
+    """Top panel-capable series clusters — real per-cluster measurements."""
+    return JSONResponse(INVENTORY["panels"])
+
+
+@app.get("/api/richest")
+def api_richest() -> JSONResponse:
+    """Series clusters with the most extracted tables — real counts."""
+    return JSONResponse(INVENTORY["richest_by_tables"])
+
+
+@app.get("/api/totals")
+def api_totals() -> JSONResponse:
+    return JSONResponse({
+        "project": HEADLINES["project"],
+        "inventory": INVENTORY["totals"],
+        "provenance": INVENTORY["_provenance"],
+    }){% endraw %}{% endfilter %}</code></pre>
+  </div>
+</section>
+
+<!-- 2. The Plotly drawing code ------------------------------------------ -->
+<section class="prose">
+  <h2>2 · The charts (vendored Plotly + Arcanum Site Kit theme, offline)</h2>
+  <p>The explorer draws the fetched clusters with the vendored Plotly build (no
+     CDN), routed through the kit's <code>ArkPlotly</code> so every chart shares one
+     transparent, deep-red-accent, dark/light-aware theme and a modebar with PNG +
+     CSV export. Labels are de-underscored/de-truncated for legibility. The bars are
+     document counts and extracted-table counts per real cluster — not a time series.</p>
+  <div class="ark-code">
+    <div class="ark-code-head"><span class="ark-code-path">app/templates/explorer.html</span>
+      <button class="ark-copy" type="button">Copy</button></div>
+    <pre><code>{% filter forceescape %}{% raw %}fetch('/api/panels').then(r => r.json()).then(rows => {
+  const top = rows.slice(0, 18).reverse();
+  // ArkPlotly = the kit's shared Plotly theme: transparent bg, --ark-* accent +
+  // colorway, dark/light-aware, trimmed modebar (PNG + "Download data (CSV)").
+  ArkPlotly.plot('panels-chart', [{
+    type: 'bar', orientation: 'h',
+    x: top.map(r => r.n_docs),
+    y: top.map(r => r.display_name || r.label),   // English label (display_name)
+    // r.original_label carries the Russian source title (shown in the hover/table)
+    hovertext: top.map(r => `${r.display_name}<br>${r.n_docs} docs (${r.span})` +
+                            (r.original_label ? `<br><i>${r.original_label}</i>` : '')),
+    hovertemplate: '%{hovertext}<extra></extra>'
+  }], {
+    title: 'Panel-capable clusters by document count (top 18)',
+    margin: {l: 300, r: 20, t: 40, b: 40},
+    height: 600,
+    xaxis: {title: 'documents in cluster'}
+  }, {filename: 'leonid_panel_capable_clusters'});
+
+  // Inline CSV download of the same table (real panels_csv artifact, text/csv).
+  ArkDownloads.buttons({ csv: '/api/download/panels_csv' });
+});{% endraw %}{% endfilter %}</code></pre>
+  </div>
+</section>
+
+<!-- 3. The download serialization --------------------------------------- -->
+<section class="prose">
+  <h2>3 · The downloads (correct content-types)</h2>
+  <p>The <a href="/data">Data</a> page serves files verbatim or as faithful CSV
+     serializations of an existing real JSON structure. Each format carries its
+     true media type — the "CSV-served-as-JSON" failure is avoided by deriving the
+     content-type from the artifact's declared format.</p>
+  <div class="ark-code">
+    <div class="ark-code-head"><span class="ark-code-path">app/downloads.py</span>
+      <button class="ark-copy" type="button">Copy</button></div>
+    <pre><code>{% filter forceescape %}{% raw %}MEDIA = {
+    "csv": "text/csv; charset=utf-8",
+    "json": "application/json",
+    "zip": "application/zip",
+}
+
+def _clusters_csv(key: str) -> bytes:
+    """Serialize a real cluster list from inventory.json (panels / richest)."""
+    inv = _load("inventory.json")
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["series_cluster", "example_document", "n_docs", "n_years",
+                "span", "extracted_tables", "body_chunks"])
+    for r in inv[key]:
+        w.writerow([r["series"], r["label"], r["n_docs"], r["n_years"],
+                    r["span"], r["tables"], r["body"]])
+    return buf.getvalue().encode("utf-8")
+
+def render_artifact(art: dict) -> tuple[bytes, str, str]:
+    raw = _bytes_for(art)
+    return raw, MEDIA[art["fmt"]], _download_filename(art){% endraw %}{% endfilter %}</code></pre>
+  </div>
+</section>
+
+<!-- 4. The clusterer (real inventory builder) --------------------------- -->
+<section class="prose">
+  <h2>4 · How the inventory is built (and translated)</h2>
+  <p>The 266-cluster inventory is measured off the validated HDARP knowledge base
+     by the project clusterer, then summarized into the shipped
+     <code>inventory.json</code> by <code>build_data.py</code>. It only counts and
+     groups real extractions — it never invents a value. The same build step applies
+     the curated English-translation map (<code>translations.json</code>): every
+     displayed Russian source-document title becomes an English
+     <code>display_name</code>, with the Russian original kept as
+     <code>original_label</code>. Untranslated Russian and dropped garbled labels are
+     reported on every build.</p>
+  <div class="ark-code">
+    <div class="ark-code-head"><span class="ark-code-path">deploy/leonid/build_data.py</span>
+      <button class="ark-copy" type="button">Copy</button></div>
+    <pre><code>{% filter forceescape %}{% raw %}with open(INV, newline="", encoding="utf-8-sig") as fh:
+    for r in csv.DictReader(fh):
+        rows.append({
+            "series": (r.get("series") or "").strip(),
+            "label":  (r.get("sample") or "").strip() or (r.get("series") or ""),
+            "n_docs": _int(r.get("n_docs")), "n_years": _int(r.get("years")),
+            "span": (r.get("span") or "").strip(),
+            "tables": _int(r.get("tables")), "body": _int(r.get("body")),
+            "sample": (r.get("sample") or "").strip(),
+        })
+# panel-capable = a real cluster spanning >= 2 distinct years
+panel = [x for x in rows if x["span"] and x["n_years"] >= 2]
+
+# English-first display: translate the Russian source title, keep the original.
+def _localize(row, tmap):
+    s = row["sample"]
+    if _is_cyrillic(s) and s in tmap:
+        row["display_name"]   = tmap[s]   # English (primary)
+        row["original_label"] = _clean(s) # Russian (secondary, shown in parens)
+    else:
+        row["display_name"]   = _clean(s) # already-English slug
+        row["original_label"] = None{% endraw %}{% endfilter %}</code></pre>
+  </div>
+</section>
+
+<!-- 5. The scoped Anu construction pipeline (not yet written) ----------- -->
+<section class="prose">
+  <h2>5 · Series-construction code <span class="ark-badge roadmap">Roadmap — not yet written</span></h2>
+  <p>The harmonized economic series do not exist yet, so neither do their
+     construction scripts. The plan is fixed: each panel-capable cluster will be
+     built with the uniform <b>Anu pipeline</b> (a single source of truth per
+     series, <code>series_registry.json</code>, with full provenance). These
+     scripts <b>land in the project repository as clusters are built</b>, starting
+     with the Cluster&nbsp;A fiscal pilot (1856–1990) — see
+     <a href="/methodology">Methodology</a> and the
+     <a href="/roadmap">construction roadmap</a>.</p>
+  <table class="data">
+    <thead><tr><th>Planned stage (Anu pipeline)</th><th>Will produce</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">anu-research</td><td>Variable + source map from each cluster's KB dirs</td><td>scoped</td></tr>
+      <tr><td class="mono">anu-ingestion</td><td>Parse per-chunk table CSVs into a raw long table (year × category × value)</td><td>scoped</td></tr>
+      <tr><td class="mono">anu-extension / extenbook</td><td>Stitch multi-part / multi-year editions into one series</td><td>scoped</td></tr>
+      <tr><td class="mono">anu-variant</td><td>Regime / currency / orthography variants (1897 + 1922/1947/1961 reforms)</td><td>scoped</td></tr>
+      <tr><td class="mono">anu-review / anu-adequacy</td><td>Coverage + quality gate; register in <code>series_registry.json</code></td><td>scoped</td></tr>
+    </tbody>
+  </table>
+  <p class="prov">None of these scripts are shipped in the repro bundle because none
+     are written yet — labeling them "available" would be fabrication. When the
+     pilot lands, this section gains real, runnable construction code.</p>
+</section>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{
+  "_provenance": {
+    "source": "<workspace>/USSR/CAMPAIGN_STATUS.md (reconciled 2026-06-07) + Technical/ANU_PIPELINE_SCOPE.md",
+    "note": "All figures transcribed verbatim from the project's canonical reconciled status surface. No values fabricated."
+  },
+  "project": {
+    "title": "Leonid — Soviet Statistical Corpus",
+    "tagline": "A validated knowledge base of Imperial Russian and Soviet official statistics, extracted from primary sources (1804–2008) and read through the lens of quantitative economic rationality.",
+    "last_reconciled": "2026-06-07",
+    "batches": 850,
+    "documents": 1964,
+    "verified_docs": 1246,
+    "duplicate_skip": 289,
+    "complete_docs": 26,
+    "quarantined": 16,
+    "quarantined_stub": 41,
+    "deprecated": 30,
+    "skip": 305,
+    "lost": 3,
+    "kb_size_gb": 4.4,
+    "docs_with_real_content": 809,
+    "body_chunks": 41800,
+    "extracted_tables": 98748,
+    "method": "HDARP (Heterodox Document Archive Reconstruction Pipeline) — AI-agent document extraction; full 4-type (body text + tables + equations + figures) per chunk; pre-1918 Russian orthography (ъ ѣ і ѳ) preserved verbatim; independently model-validated."
+  },
+  "anu": {
+    "status": "scoped (not yet built)",
+    "scope_doc": "Technical/ANU_PIPELINE_SCOPE.md",
+    "panel_capable_series": 108,
+    "single_doc_sources": 158,
+    "clusters": [
+      {"id": "A", "name": "Imperial → Soviet Fiscal Panel (PILOT)", "docs": 60, "span": "1856–1990", "note": "Annual state revenue-by-source + expenditure-by-ministry across two regimes; deep-validated 1856–1887 core."},
+      {"id": "B", "name": "Foreign Trade Panel", "docs": 58, "span": "1918–1990", "note": "Imports/exports by country & commodity; ~12k tables, biggest single Soviet panel."},
+      {"id": "C", "name": "National-Economy Yearbooks (narodnoe khozyaystvo)", "docs": 60, "span": "1922–1990", "note": "Core macro indicators by union republic-year; a Soviet regional panel."},
+      {"id": "D", "name": "Military Ministry Reports", "docs": 54, "span": "1859–1911", "note": "Annual war-ministry reports; 8,633 tables — largest imperial table trove."},
+      {"id": "E", "name": "Sector Panels (prison / agriculture / industry / census / transport)", "docs": 0, "span": "1851–1988", "note": "Penal statistics, agriculture, industry, the 1897 census + revisions, MPS railway/transport bulletins."}
+    ]
+  }
+}

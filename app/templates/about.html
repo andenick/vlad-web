@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}About — Leonid Soviet Statistical Corpus{% endblock %}
+{% block description %}About Leonid: a validated knowledge base of Imperial Russian and Soviet official statistics (1804–2008), named for the two Leonids of Soviet quantitative economics (Yurovsky and Kantorovich), with the honest-overview framing and the Arcanum Research ecosystem.{% endblock %}
+{% block content %}
+
+<section class="prose">
+  <h1>About Leonid</h1>
+  <p class="lead">{{ p.tagline }}</p>
+  <p class="src">Source: <code>Projects/USSR/CAMPAIGN_STATUS.md</code> (reconciled {{ p.last_reconciled }}).</p>
+</section>
+
+<section class="prose">
+  <h2>The two Leonids</h2>
+  <p>The collection is named for <b>two Leonids</b> who embody rational, quantitative
+     economic design within a structurally volatile system. <b>Leonid Yurovsky</b>
+     (1884–1938) engineered the gold-backed <i>chervonets</i> that ended the
+     early-Soviet hyperinflation (1922–1924); he was later purged. <b>Leonid
+     Kantorovich</b> (1912–1986) invented linear programming and shadow pricing to
+     optimize the allocation of scarce resources, work that won the 1975 Nobel Memorial
+     Prize in Economics. The site presents the Soviet statistical corpus through that
+     lens — the disciplined measurement underneath a turbulent century.</p>
+</section>
+
+<section class="prose">
+  <h2>What this is</h2>
+  <p>Leonid is a large-scale extraction of primary statistical publications spanning
+     the <b>Russian Empire and the USSR</b> (1804–2008). Source PDFs — budget schedules
+     (<i>rospis</i>), ministry yearbooks, foreign-trade compendia, national-economy
+     (<i>narodnoe khozyaystvo</i>) statistical handbooks, census volumes,
+     military-ministry reports, prison and railway statistics — were turned into
+     structured, machine-readable text and tables. Displayed source-document titles are
+     translated into English, with the Russian original preserved alongside.</p>
+  <p><b>Method.</b> {{ p.method }}</p>
+  <div class="callout">
+    <h3>The honest-overview framing</h3>
+    <p style="margin:0;">This site is deliberately an <b>honest metadata overview</b>,
+       not a data product. The corpus inventory is real and measurable — {{ "{:,}".format(p.documents) }}
+       documents cataloged, {{ "{:,}".format(p.verified_docs) }} Opus-validated,
+       {{ "{:,}".format(p.extracted_tables) }} extracted tables grouped into
+       {{ inv.clusters }} series clusters. The harmonized economic <i>series</i> that
+       would let you chart Soviet revenue or trade over time are
+       <b>scoped but not yet constructed</b>. Rather than fabricate them, the site
+       shows exactly what exists and labels the rest as roadmap. Nothing here is
+       invented.</p>
+  </div>
+</section>
+
+<section class="prose">
+  <h2>Why a Soviet statistical corpus?</h2>
+  <p>Imperial Russian and Soviet official statistics are voluminous, internally
+     rich, and notoriously hard to use: a century and a half of publications across
+     two regimes, multiple currency reforms (silver / credit / gold ruble after the
+     1897 reform; Soviet ruble redenominations in 1922, 1947, 1961), a Julian→
+     Gregorian calendar break (Feb 1918), shifting administrative units
+     (governorates → oblasts/krais → union republics), pre-1918 orthography, and
+     category drift as ministries and revenue articles rename and split year to
+     year. The project's wager is that careful extraction plus disciplined
+     harmonization can turn this into a coherent, provenance-tracked panel — a
+     130-year fiscal continuity across two regimes being the flagship target. The
+     extraction (this knowledge base) is done; the harmonization (the
+     <a href="/roadmap">construction roadmap</a>) is the next phase.</p>
+</section>
+
+<section class="prose">
+  <div class="callout">
+    <h3>For research and education</h3>
+    <p style="margin:0;">This data is <b>reconstructed from historical sources for
+       research and educational use</b>. Despite Opus validation, machine extraction of
+       century-old multilingual scans can carry transcription error. For any
+       authoritative or citable figure, <b>defer to the original archival publications</b>;
+       the example-document titles and the <a href="/methodology">Methodology</a> page name
+       the underlying sources.</p>
+  </div>
+</section>
+
+<section class="prose">
+  <h2>The Arcanum Research ecosystem</h2>
+  <p>Leonid is one site in a family of open research tools. Every site shares the same
+     design system and links both anchors below.</p>
+  <div class="ark-grid">
+    <a class="ark-card" href="https://heterodata.org">
+      <div class="ark-card-top"><h3>heterodata.org</h3><span class="ark-arrow">&rarr;</span></div>
+      <p>The Arcanum Research hub — the front door to all the data tools.</p>
+      <span class="ark-url">heterodata.org</span>
+    </a>
+    <a class="ark-card" href="https://nickanderson.us">
+      <div class="ark-card-top"><h3>nickanderson.us</h3><span class="ark-arrow">&rarr;</span></div>
+      <p>Author / umbrella apex — the person behind the projects.</p>
+      <span class="ark-url">nickanderson.us</span>
+    </a>
+    <a class="ark-card" href="https://volcker.org">
+      <div class="ark-card-top"><h3>volcker.org</h3><span class="ark-arrow">&rarr;</span></div>
+      <p>A sibling HDARP→Anu project: comparative empirical testing of theories of
+         banking over 161 years of US data.</p>
+      <span class="ark-url">volcker.org</span>
+    </a>
+  </div>
+</section>
+
+<section class="prose">
+  <p>
+    <span class="ark-badge offline">Offline</span>
+    <span class="ark-badge real-data">Real corpus metadata</span>
+    <span class="ark-badge roadmap">Series: roadmap (not built)</span>
+  </p>
+</section>
+
+{% endblock %}

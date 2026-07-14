@@ -1,0 +1,16 @@
+# Leonid — Soviet Statistical Corpus. FastAPI/gunicorn on :8090.
+# Publishes on the internal `homelab_default` network; a reverse proxy owns :80/:443.
+services:
+  leonid-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: leonid-web:local
+    container_name: leonid-web
+    restart: unless-stopped
+    networks:
+      - homelab_default
+
+networks:
+  homelab_default:
+    external: true

@@ -1,0 +1,110 @@
+/* Leonid site stylesheet — page-body + prose layout.
+   ASK v1.1 (arcanum.css) owns the header/footer chrome and the light/dark TOKENS.
+   The legacy local vars are now ALIASES onto the kit `--ark-*` tokens, so the whole
+   body flips with the chrome (no media query here; the kit owns light/dark). The
+   deep-red accent is supplied by themes/leonid.css (`--ark-accent`). */
+:root{
+  --red:   var(--ark-accent);   /* deep red — from themes/leonid.css */
+  --ink:   var(--ark-fg);
+  --paper: var(--ark-bg);
+  --line:  var(--ark-line);
+  --mut:   var(--ark-fg-dim);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+/* Legacy bespoke header/footer chrome (header.site / footer.site) is replaced by the
+   ASK shared chrome and no longer rendered; the rules below are kept scoped to those
+   dead selectors so they cannot leak onto the kit chrome. */
+header.site{background:var(--red);color:#f7f1e6;border-bottom:5px solid #4a0d0d}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+.brand{color:#fff;text-decoration:none;font-size:1.4rem;font-weight:bold;letter-spacing:.5px}
+.brand span{font-weight:normal;font-size:.95rem;opacity:.82;margin-left:8px}
+header.site nav a{color:#f2e3d6;text-decoration:none;margin-left:20px;font-size:1.02rem;border-bottom:1px solid transparent}
+header.site nav a:hover{border-bottom-color:#f2e3d6}
+/* Preserved honest-provenance note rendered just above the ASK footer. */
+.leonid-provnote{color:var(--mut);font-size:.85rem;margin:46px auto 0;max-width:1040px}
+.leonid-provnote a{color:var(--red)}
+.hero{padding:34px 0 8px}
+/* ASK v2.0 Research Triad host + adjacent posture note (kit owns .ark-triad). */
+.ark-triad-hero{margin:20px 0 6px}
+.status-note.triad-posture{margin:6px 0 8px;max-width:840px}
+.hero h1{font-size:2.3rem;margin:0 0 10px;color:var(--red)}
+.lede{font-size:1.2rem;color:var(--mut);max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0}
+.card{background:var(--ark-bg-soft);border:1px solid var(--line);border-radius:6px;padding:16px 14px;text-align:center}
+.card .num{font-size:1.7rem;font-weight:bold;color:var(--red)}
+.card .lbl{font-size:.86rem;color:var(--mut);margin-top:4px}
+.prose{margin:30px 0;max-width:840px}
+.prose h2{color:var(--red);border-bottom:2px solid var(--line);padding-bottom:6px}
+.prose h1{color:var(--red);font-size:2rem}
+.chart{background:var(--ark-bg-soft);border:1px solid var(--line);border-radius:6px;margin-top:16px;padding:8px}
+/* Inline download affordance under a chart/table (ArkDownloads.csvButton host). */
+.chart-actions{margin-top:10px}
+table.data{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.data th{background:var(--red);color:#fff;text-align:left;padding:7px 9px;position:sticky;top:0}
+table.data td{border-bottom:1px solid var(--line);padding:6px 9px;vertical-align:top}
+table.data td.ex{color:var(--mut);font-size:.84rem}
+table.data tr:nth-child(even){background:var(--ark-bg-soft)}
+.cluster{display:flex;gap:16px;background:var(--ark-bg-soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:12px 0}
+.cluster-id{font-size:1.8rem;font-weight:bold;color:#fff;background:var(--red);min-width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.cluster-body h3{margin:0 0 4px;color:var(--ink)}
+.cluster-body .meta{margin:0 0 6px;color:var(--mut);font-size:.9rem;font-style:italic}
+.cluster-body p{margin:0}
+.status-note{background:var(--ark-bg-soft);border-left:4px solid var(--red);padding:12px 16px;color:var(--ink)}
+.prov,.prose code{color:var(--mut);font-size:.85rem}
+footer.site{margin-top:50px;border-top:1px solid var(--line);background:var(--ark-bg-soft)}
+footer.site p{color:var(--mut);font-size:.85rem;padding:18px 0 0}
+footer.site p.arcanum{font-size:.8rem;padding:6px 0 18px;opacity:.85}
+footer.site p.arcanum a{color:var(--red);text-decoration:none}
+footer.site p.arcanum a:hover{text-decoration:underline}
+
+/* ------------------------------------------------------------------ */
+/* Wave-3 blueprint support: prose helpers used by the new            */
+/* Data / Code / Methodology / About pages. Additive, deep-red theme; */
+/* the kit (arcanum.css) owns .ark-* (provenance/table/code/badge).   */
+/* ------------------------------------------------------------------ */
+.lead{font-size:1.18rem;color:var(--ink);max-width:820px}
+.note{color:var(--mut);font-size:.9rem}
+.src{color:var(--mut);font-size:.85rem}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:.88rem}
+.callout{background:var(--ark-bg-soft);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:14px 18px;margin:16px 0}
+.callout h3{margin:0 0 6px;color:var(--red)}
+.prose a{color:var(--red)}
+/* "Roadmap" trust pill — scoped-not-built marker (kit warn palette). */
+.ark-badge.roadmap{color:var(--ark-warn,#b45309)}
+
+/* ------------------------------------------------------------------ */
+/* Leonid landing — the two-Leonids hero (Yurovsky + Kantorovich).    */
+/* ------------------------------------------------------------------ */
+.leonids{margin-top:18px}
+.leonid-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.leonid-fig{background:var(--ark-bg-soft);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 18px}
+.leonid-fig h3{margin:0 0 2px;color:var(--red)}
+.leonid-fig .meta{margin:0 0 8px;color:var(--mut);font-size:.86rem;font-style:italic}
+.leonid-fig p{margin:0}
+/* Russian source title shown after the English translation in the explorer. */
+.orig{color:var(--mut);font-style:italic;font-size:.92em}
+
+/* ------------------------------------------------------------------ */
+/* Explorer/Charts controls + pager + two-axis quality badges          */
+/* (Robert-DB ingestion table-browser). Additive, deep-red theme.      */
+/* ------------------------------------------------------------------ */
+.controls{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin:14px 0 6px}
+.controls label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mut);gap:4px}
+.controls input,.controls select{font-family:inherit;font-size:.95rem;padding:6px 8px;
+  border:1px solid var(--line);border-radius:5px;background:var(--ark-bg);color:var(--ink);min-width:120px}
+.controls input[type=number]{min-width:90px}
+.controls input:focus,.controls select:focus{outline:2px solid var(--red);outline-offset:1px}
+.pager{display:flex;gap:10px;margin:14px 0}
+.pager .is-disabled{opacity:.45;pointer-events:none}
+/* two-axis transcription-quality pills (V/H/L/R/X) */
+.qb{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 7px;border-radius:10px;
+  border:1px solid var(--line);white-space:nowrap}
+.qb.tx-v{background:#0f5132;color:#d1fae5;border-color:#0f5132}   /* verified */
+.qb.tx-h{background:#1e3a5f;color:#dbeafe;border-color:#1e3a5f}   /* human-grade */
+/* LLM-read — the most frequent grade; bordered/filled for legibility parity
+   with the V/H/R/X fills (was muted-grey-on-soft-grey, the lowest-contrast pill). */
+.qb.tx-l{background:var(--ark-bg-soft);color:var(--ink);border-color:var(--mut)}
+.qb.tx-r{background:#7c4a03;color:#fde68a;border-color:#7c4a03}   /* needs repair */
+.qb.tx-x{background:#5c1a1a;color:#fecaca;border-color:#5c1a1a}   /* failed */

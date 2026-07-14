@@ -1,0 +1,21 @@
+column,description
+table_uid,Immutable per-table id in the USSR Robert database (e.g. USR-T-000001).
+doc_id,Source-document id the table was extracted from.
+title_en,Table title translated to English (primary display label).
+title_raw,"Original source title, verbatim (Russian preserved; may be Cyrillic)."
+topic,Ratified taxonomy topic (one of 15 named categories); empty = unclassified.
+geo_facet,Geographic level facet (USSR total / union republic / oblast / RSFSR / economic region / imperial Russia / foreign).
+geography,Free-text geography as recovered from the source.
+units,"Recovered measurement units (English, original preserved where applicable)."
+period_coverage,Period the table's data covers (free-text; may list several years).
+start_year,Earliest data year parsed from period_coverage (integer).
+n_rows,Number of data rows in the extracted table.
+n_cols,Number of columns in the extracted table.
+quality_grade,Robert overall quality grade for the table.
+obs_status,SDMX observation-status axis of the two-axis quality model.
+transcription_status,Transcription axis: V verified / H human-grade / L LLM-read / R needs-repair / X failed.
+verification_status,Agent spot-check outcome (e.g. unverified / spot_checked_ok).
+confidence_score,Enrichment confidence score (0-100).
+enrichment_tier,Enrichment tier: A or B (agent-enriched; Tier-C mechanical-only excluded).
+source_relpath,Relative path of the source CSV within the project Knowledge_Base.
+campaign,Extraction batch/campaign id.

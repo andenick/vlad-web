@@ -1,0 +1,9 @@
+fastapi==0.115.6
+starlette==0.41.3
+uvicorn[standard]==0.34.0
+gunicorn==23.0.0
+jinja2==3.1.5
+# carson-telemetry (first-party Layer-3 analytics) is OPTIONAL and NOT bundled in
+# this public repo. The app attaches it only if importable (see app/main.py). To
+# enable it, install github.com/andenick/carson-telemetry separately.
+# carson-telemetry[fastapi]==1.0.0

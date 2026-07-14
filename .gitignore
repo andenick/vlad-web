@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Secrets / local config
+.env
+.env.*
+*.local
+
+# Large research artifacts (NOT shipped — see README "Data")
+# The Robert-DB public slice is built from a research database not included here.
+app/data/leonid_slice.sqlite
+app/data/parquet/tables_catalog.csv
+
+# Telemetry (optional first-party analytics; not bundled in this public repo)
+vendor/
+*.telemetry.db
+telemetry.db
+
+# OS / editor
+.DS_Store
+Thumbs.db

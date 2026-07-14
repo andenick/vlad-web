@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Leonid — Soviet Statistical Corpus{% endblock %}</title>
+
+  <!-- Arcanum Site Kit (ASK) v1 — shared chrome + leonid deep-red theme (vendored, no CDN) -->
+  <link rel="stylesheet" href="/static/_shared/arcanum.css?v={{ asset_ver }}">
+  <link rel="stylesheet" href="/static/_shared/themes/leonid.css?v={{ asset_ver }}">
+  <link rel="icon" href="/static/_shared/favicon.svg" type="image/svg+xml">
+
+  <!-- Site stylesheet (page-body + prose layout; kit owns header/footer chrome) -->
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_ver }}">
+
+  <!-- Plotly (vendored, no CDN) -->
+  <script src="/static/vendor/plotly.min.js"></script>
+
+  <!-- Arcanum Site Kit v1.1 — shared Plotly theming + download buttons (after plotly) -->
+  <script defer src="/static/_shared/ark-plotly.js?v={{ asset_ver }}"></script>
+  <script defer src="/static/_shared/ark-downloads.js?v={{ asset_ver }}"></script>
+  <script defer src="/static/_shared/ark-chart.js?v={{ asset_ver }}"></script>
+  <script defer src="/static/_shared/ark-table.js?v={{ asset_ver }}"></script>
+
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+
+<!-- ------------------------------------------------------------------ -->
+<!-- Shared chrome: ASK header (mark + ecosystem switcher + nav)          -->
+<!-- ------------------------------------------------------------------ -->
+{% include "_shared/header.html" %}
+
+<!-- ------------------------------------------------------------------ -->
+<!-- Page content (#ark-main = skip-link target)                         -->
+<!-- ------------------------------------------------------------------ -->
+<div id="ark-main">
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  {#- Leonid honest-provenance note (preserved from the original bespoke footer).
+      The roadmap / not-yet-built labelling on each page is the source of truth;
+      this line restates that nothing on the site is fabricated. -#}
+  <p class="leonid-provnote wrap">A validated knowledge base of Imperial Russian &amp; Soviet
+     official statistics, extracted via HDARP. Russian source-document titles are translated
+     into English (original preserved). Figures reconciled
+     {{ p.last_reconciled if p else "2026-06-07" }}. All numbers trace to canonical project
+     artifacts — nothing on this site is fabricated; harmonized time-series panels are
+     scoped but not yet constructed (see the <a href="/roadmap">Roadmap</a>). Data is
+     reconstructed for research and education; defer to the original archival sources.</p>
+</div>
+
+<!-- ------------------------------------------------------------------ -->
+<!-- ASK v2.0 Action Footer — replaces footer.html's role (one footer   -->
+<!-- per page): compact triad + Website-source + Cite, above the         -->
+<!-- mandated dual-anchor (hub + author) colophon.                       -->
+<!-- ------------------------------------------------------------------ -->
+{% include "_shared/action-footer.html" %}
+
+{% block body_scripts %}{% endblock %}
+
+<!-- ASK chrome enhancer (no-JS-degradable switcher + copy buttons) + triad hydrator -->
+<script>
+  window.ARK_CONFIG = {
+    site_key: "{{ site_key }}",
+    dpr_url: "{{ dpr_url | default('/methodology', true) }}",
+    ecosystem_url: "/static/_shared/ecosystem.json"
+  };
+  window.ARK_TRACK = { site: "{{ site_key }}", endpoint: "/__track" };
+</script>
+<script src="/static/_shared/arcanum-chrome.js?v={{ asset_ver }}" defer></script>
+<script src="/static/_shared/ark-triad.js?v={{ asset_ver }}" defer></script>
+</body>
+</html>

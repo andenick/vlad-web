@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Explorer — Leonid Soviet Statistical Corpus{% endblock %}
+{% block description %}Browse the Robert-DB ingestion of the Imperial Russian & Soviet statistical corpus: one row per enriched extracted table, with its recovered English/Russian title, units, geography, period, taxonomy and two-axis transcription quality. Filter by topic, geography and year; download the catalog as CSV or Parquet.{% endblock %}
+{% block content %}
+
+{% if not slice_ready %}
+<section class="prose">
+  <h1>Corpus Explorer</h1>
+  <div class="callout"><p style="margin:0;"><b>The Robert-DB slice is not baked.</b>
+    Run <code>python build_slice.py</code> at the deploy root to generate
+    <code>app/data/leonid_slice.sqlite</code>, then redeploy.</p></div>
+</section>
+{% else %}
+
+<section class="prose">
+  <h1>Corpus Explorer</h1>
+  <p class="lead">The <b>Robert-database ingestion</b> of the Imperial Russian &amp;
+     Soviet statistical corpus, browsable one row per <b>enriched extracted table</b>.
+     Each row is the honest metadata the Robert Database Framework recovered:
+     the source table's title (translated to English, Russian original preserved),
+     <b>units</b>, <b>geography</b>, <b>period</b>, a topic from the ratified
+     taxonomy (15 named categories plus an <i>(unclassified)</i> bucket for tables
+     not yet assigned a topic), and the <b>two-axis quality</b> grade. These are
+     genuine per-table measurements of the corpus — no values are fabricated.</p>
+  <div class="cards">
+    <div class="card"><div class="num">{{ "{:,}".format(rdb_totals.enriched_tables) }}</div><div class="lbl">enriched tables (catalog)</div></div>
+    <div class="card"><div class="num">{{ "{:,}".format(rdb_totals.classified_tables) }}</div><div class="lbl">topic-classified</div></div>
+    <div class="card"><div class="num">{{ "{:,}".format(rdb_totals.with_units) }}</div><div class="lbl">with recovered units</div></div>
+    <div class="card"><div class="num">{{ rdb_totals.topics }}</div><div class="lbl">topic buckets (15 named + unclassified)</div></div>
+    <div class="card"><div class="num">{{ rdb_totals.year_min }}–{{ rdb_totals.year_max }}</div><div class="lbl">period span (data years)</div></div>
+    <div class="card"><div class="num">{{ "{:,}".format(rdb_totals.concordances) }}</div><div class="lbl">year-series families</div></div>
+  </div>
+  <p class="note">A "table" here is a single extracted statistical table from a source
+     publication. Tier-A/B (agent-enriched) tables are shown; mechanical-only (Tier-C)
+     tables are excluded so every row carries honest recovered metadata. The
+     <b>period span</b> above is the range of <i>data years covered</i> by the tables
+     (each table's earliest period-coverage year) — which can predate or postdate a
+     source's publication date, so it extends beyond the 1804–2008 publication span of
+     the source documents. See the <a href="/charts">Charts</a> for the corpus structure
+     and <a href="/methodology">Methodology</a> for the quality model and provenance.</p>
+</section>
+
+<!-- Table-catalog browser ------------------------------------------------- -->
+<section class="prose">
+  <h2>Browse the enriched-table catalog</h2>
+  <div class="controls">
+    <label>Search
+      <input type="search" id="q" placeholder="title, geography, units…" autocomplete="off">
+    </label>
+    <label>Topic
+      <select id="topic"><option value="">All topics</option>
+        {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+        <option value="(unclassified)">(unclassified)</option>
+      </select>
+    </label>
+    <label>Geography
+      <select id="geo"><option value="">All geographies</option>
+        {% for g in geographies %}<option value="{{ g }}">{{ g }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Year ≥ <input type="number" id="yf" min="1700" max="2030" placeholder="from"></label>
+    <label>Year ≤ <input type="number" id="yt" min="1700" max="2030" placeholder="to"></label>
+  </div>
+  <div class="chart-actions" id="cat-download"></div>
+  <p class="note" id="cat-count"></p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-label="Enriched-table catalog">
+    <table class="ark-table data" id="cat-table" data-arktable>
+      <thead><tr>
+        <th>Table (English — Russian original)</th><th>Topic</th><th>Geography</th>
+        <th>Period</th><th>Units</th><th>Size</th><th>Quality</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="pager" id="cat-pager"></div>
+</section>
+
+<!-- Year-series concordance families ------------------------------------- -->
+<section class="prose">
+  <h2>Year-series families</h2>
+  <p>Curated <b>concordances</b> — sets of linked tables that recur across years and
+     together form a would-be time-series panel. These are the highest-value targets
+     for the next (harmonized-series) construction phase. Click a family to see its
+     member tables across the years.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-label="Year-series families">
+    <table class="ark-table data" id="conc-table" data-arktable>
+      <thead><tr><th>Family</th><th>Topic</th><th>Span</th><th>Member tables</th><th>Kind</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div id="conc-detail"></div>
+</section>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => n==null ? "" : Number(n).toLocaleString();
+async function j(u){ const r = await fetch(u); return r.json(); }
+
+// ---- two-axis quality badge -------------------------------------------------
+// transcription_status: V verified / H human-grade / L LLM / R repair / X failed
+const TX = {V:["verified","tx-v"], H:["human-grade","tx-h"], L:["LLM-read","tx-l"],
+            R:["needs repair","tx-r"], X:["failed","tx-x"]};
+function qualBadge(r){
+  const t = (r.transcription_status||"").toUpperCase();
+  const [lbl, cls] = TX[t] || [t||"—","tx-l"];
+  const grade = r.quality_grade ? " · "+esc(r.quality_grade) : "";
+  const ver = r.verification_status === "spot_checked_ok"
+    ? ' <span class="qb tx-v" title="agent spot-check passed">spot-checked</span>' : "";
+  return `<span class="qb ${cls}" title="transcription status: ${esc(lbl)}">${esc(lbl)}</span>`
+       + `<span class="note">${grade}</span>${ver}`;
+}
+
+// ---- catalog browser --------------------------------------------------------
+const state = {page:1};
+function params(){
+  const p = new URLSearchParams();
+  const q = document.getElementById("q").value.trim();
+  const topic = document.getElementById("topic").value;
+  const geo = document.getElementById("geo").value;
+  const yf = document.getElementById("yf").value;
+  const yt = document.getElementById("yt").value;
+  if (q) p.set("q", q);
+  if (topic) p.set("topic", topic);
+  if (geo) p.set("geo", geo);
+  if (yf) p.set("year_from", yf);
+  if (yt) p.set("year_to", yt);
+  p.set("page", state.page);
+  return p;
+}
+async function loadCatalog(){
+  const p = params();
+  const d = await j("/api/tables?" + p.toString());
+  const tb = document.querySelector("#cat-table tbody");
+  tb.innerHTML = "";
+  d.items.forEach(r => {
+    const en = r.title_en || (r.title_raw ? "" : "(untitled table)");
+    const ru = r.title_raw && r.title_raw !== r.title_en
+      ? ` <span class="orig" title="${esc(r.title_raw)}">(${esc(r.title_raw)})</span>` : "";
+    const titleCell = en ? esc(en)+ru : (r.title_raw ? `<span class="orig">${esc(r.title_raw)}</span>` : "(untitled table)");
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      `<td class="ex" data-label="Table" style="text-align:left;max-width:42ch;white-space:normal;">${titleCell}</td>`+
+      `<td data-label="Topic">${esc(r.topic||"—")}</td>`+
+      `<td data-label="Geography">${esc(r.geography||r.geo_facet||"—")}</td>`+
+      `<td class="mono" data-label="Period">${esc(r.period_coverage||(r.start_year||"—"))}</td>`+
+      `<td data-label="Units" style="white-space:normal;max-width:24ch;">${esc(r.units||"—")}</td>`+
+      `<td class="mono" data-label="Size">${r.n_rows||"?"}×${r.n_cols||"?"}</td>`+
+      `<td data-label="Quality">${qualBadge(r)}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById("cat-count").textContent =
+    `${fmt(d.total)} tables match — page ${d.page} of ${fmt(d.pages)} (50 per page)`;
+  // pager
+  const pg = document.getElementById("cat-pager");
+  pg.innerHTML = "";
+  const mk = (lbl, pageNo, disabled) => {
+    const b = document.createElement("button");
+    b.className = "ark-btn ark-btn-sm" + (disabled?" is-disabled":"");
+    b.textContent = lbl; b.disabled = !!disabled;
+    b.addEventListener("click", () => { state.page = pageNo; loadCatalog(); window.scrollTo({top:0,behavior:"smooth"}); });
+    return b;
+  };
+  pg.appendChild(mk("‹ Prev", Math.max(1,d.page-1), d.page<=1));
+  pg.appendChild(mk("Next ›", Math.min(d.pages,d.page+1), d.page>=d.pages));
+  // CSV/Parquet of the whole catalog (faithful baked slice exports)
+  const dl = document.getElementById("cat-download");
+  if (window.ArkDownloads && !dl.dataset.wired){
+    dl.dataset.wired = "1";
+    dl.appendChild(ArkDownloads.buttons({
+      csv: "/api/download/tables_catalog.csv",
+      parquet: "/api/download/tables_catalog.parquet"
+    }, { label: "Download full catalog:" }));
+  }
+}
+["q","topic","geo","yf","yt"].forEach(id => {
+  const el = document.getElementById(id);
+  const ev = el.tagName === "SELECT" ? "change" : "input";
+  let t;
+  el.addEventListener(ev, () => { clearTimeout(t); t = setTimeout(() => { state.page=1; loadCatalog(); }, 250); });
+});
+
+// ---- concordance families ---------------------------------------------------
+async function loadConcordances(){
+  const rows = await j("/api/concordances?limit=60");
+  const tb = document.querySelector("#conc-table tbody");
+  tb.innerHTML = "";
+  rows.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      `<td data-label="Family" style="text-align:left;max-width:44ch;white-space:normal;">`+
+        `<a href="#" data-cid="${esc(r.cluster_id)}">${esc(r.label)}</a></td>`+
+      `<td data-label="Topic">${esc(r.topic||"—")}</td>`+
+      `<td class="mono" data-label="Span">${esc(r.span||"—")}</td>`+
+      `<td class="num" data-label="Member tables">${fmt(r.n_members)}</td>`+
+      `<td data-label="Kind">${esc((r.kind||"").replace(/_/g," "))}</td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("a[data-cid]").forEach(a =>
+    a.addEventListener("click", e => { e.preventDefault(); showConcordance(a.dataset.cid); }));
+}
+async function showConcordance(cid){
+  const d = await j("/api/concordance/" + encodeURIComponent(cid));
+  const box = document.getElementById("conc-detail");
+  let html = `<div class="callout"><h3>${esc(d.label)}</h3>`+
+    `<p class="note">${esc(d.cluster_id)} · ${esc((d.kind||"").replace(/_/g," "))} · `+
+    `${fmt(d.n_members)} member tables · span ${esc(d.span||"—")}`+
+    (d.topic?` · ${esc(d.topic)}`:"")+`</p>`;
+  if (d.description) html += `<p>${esc(d.description)}</p>`;
+  html += `<div class="ark-table-wrap" role="region" tabindex="0" aria-label="Member tables">`+
+    `<table class="ark-table data"><thead><tr><th>Member table</th><th>Period</th>`+
+    `<th>Geography</th><th>Units</th><th>Size</th></tr></thead><tbody>`;
+  d.members.forEach(m => {
+    html += `<tr><td style="text-align:left;max-width:40ch;white-space:normal;">${esc(m.title_en||"(untitled)")}</td>`+
+      `<td class="mono">${esc(m.period_coverage||m.start_year||"—")}</td>`+
+      `<td>${esc(m.geography||"—")}</td>`+
+      `<td style="white-space:normal;max-width:22ch;">${esc(m.units||"—")}</td>`+
+      `<td class="mono">${m.n_rows||"?"}×${m.n_cols||"?"}</td></tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+  box.innerHTML = html;
+  box.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+(async () => { await loadCatalog(); await loadConcordances(); })();
+</script>
+{% endif %}
+{% endblock %}

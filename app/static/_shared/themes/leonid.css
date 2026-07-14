@@ -1,0 +1,5 @@
+/* Arcanum Site Kit v1.2 — theme: leonid (Leonid (was ussr))
+   Link AFTER arcanum.css. The ONLY visual override a site needs.
+   --ark-on-accent: white (accent #991b1b is dark enough). */
+:root{--ark-accent:#991b1b;--ark-accent-soft:#321417;--ark-on-accent:#ffffff;}
+@media (prefers-color-scheme: light){:root{--ark-accent:#991b1b;--ark-accent-soft:#efdbdb;--ark-on-accent:#ffffff;}}

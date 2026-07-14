@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Charts — Leonid Soviet Statistical Corpus{% endblock %}
+{% block description %}The structure of the Robert-DB ingestion of the Imperial Russian & Soviet statistical corpus, visualised: enriched tables by topic, by decade, by geography, and by transcription quality. Every chart is a genuine count from the Robert database, with a top-right CSV/Parquet download.{% endblock %}
+{% block content %}
+
+{% if not slice_ready %}
+<section class="prose">
+  <h1>Corpus charts</h1>
+  <div class="callout"><p style="margin:0;"><b>The Robert-DB slice is not baked.</b>
+    Run <code>python build_slice.py</code> at the deploy root, then redeploy.</p></div>
+</section>
+{% else %}
+
+<section class="prose">
+  <h1>Corpus charts</h1>
+  <p class="lead">The <b>structure</b> of the Robert-database ingestion — what the
+     {{ "{:,}".format(rdb_totals.enriched_tables) }} enriched extracted tables look
+     like in aggregate. Each chart is a genuine count from the Robert database (no
+     constructed economic series — these measure the <i>corpus</i>), with a top-right
+     CSV/Parquet download of the exact plotted data.</p>
+</section>
+
+<!-- Two Leonids framing: rationality vs. structural volatility ------------ -->
+<section class="prose leonids">
+  <h2>Two Leonids, one corpus</h2>
+  <p>The corpus records a century of <b>quantitative economic measurement</b> running
+     beneath a structurally volatile system — the lens of the two Leonids the site is
+     named for. <b>Yurovsky's</b> world of <i>money, budgets and prices</i> and
+     <b>Kantorovich's</b> world of <i>industrial allocation</i> are both densely
+     represented below: finance &amp; budget and industry together account for a large
+     share of the enriched tables, and the decade histogram shows the measurement effort
+     surviving war, revolution and reform.</p>
+</section>
+
+<section class="prose">
+  <h2>Enriched tables by topic</h2>
+  <p>The ratified 16-category USSR statistical taxonomy. Foreign trade dominates
+     (the largest single extraction), with industry and finance/budget next — the
+     planning and monetary record at the heart of the Soviet statistical state.</p>
+  <div class="chart-actions" id="dl-topic"></div>
+  <div id="chart-topic" class="chart"></div>
+</section>
+
+<section class="prose">
+  <h2>Enriched tables by decade</h2>
+  <p>When the measured years fall (parsed from each table's period coverage). The
+     imperial fiscal/military record (1860s–1910s), the early-Soviet rebuild, and the
+     dense late-Soviet statistical yearbooks (1940s–1980s) are all visible.</p>
+  <div class="chart-actions" id="dl-decade"></div>
+  <div id="chart-decade" class="chart"></div>
+</section>
+
+<section class="prose">
+  <h2>Enriched tables by geography</h2>
+  <p>The geographic level each table covers (USSR total, union republic, oblast/krai,
+     RSFSR, economic region, imperial Russia, or foreign/other) — the facet that makes
+     the corpus a candidate regional panel.</p>
+  <div class="chart-actions" id="dl-geo"></div>
+  <div id="chart-geo" class="chart"></div>
+</section>
+
+<section class="prose">
+  <h2>Transcription quality (two-axis model)</h2>
+  <p>The Robert framework records two orthogonal quality axes. This chart shows the
+     <b>transcription-status</b> distribution — how the cell values were obtained:
+     <b>V</b> verified, <b>H</b> human-grade, <b>L</b> LLM-read, <b>R</b> needs repair,
+     <b>X</b> failed. Most tables are LLM-read (honest about the extraction method);
+     a verified/human-grade core anchors the quality. Nothing is over-claimed.</p>
+  <div class="chart-actions" id="dl-qual"></div>
+  <div id="chart-qual" class="chart"></div>
+</section>
+
+<script>
+async function j(u){ const r = await fetch(u); return r.json(); }
+function wireDownload(elId, csvUrl, parquetUrl){
+  if (!window.ArkDownloads) return;
+  const el = document.getElementById(elId);
+  if (el) el.appendChild(ArkDownloads.buttons(
+    { csv: csvUrl, parquet: parquetUrl }, { label: "Download data:" }));
+}
+function plot(elId, traces, layout, title, filename){
+  if (window.ArkChart) ArkChart.render(elId, {traces, layout, title, filename});
+  else { layout.title = title; ArkPlotly.plot(elId, traces, layout, {filename}); }
+}
+
+(async () => {
+  // ---- by topic (horizontal bar) ----
+  const topic = await j("/api/corpus/by_topic");
+  const tr = topic.slice().reverse();
+  plot("chart-topic",
+    [{type:"bar", orientation:"h", x: tr.map(r=>r.n_tables), y: tr.map(r=>r.topic),
+      hovertemplate:"%{y}<br>%{x:,} tables<extra></extra>"}],
+    {margin:{l:240,r:20,t:16,b:40}, height:520, xaxis:{title:"enriched tables"}},
+    "Enriched tables by topic category", "leonid_tables_by_topic");
+  wireDownload("dl-topic", "/api/download/agg_tables_by_topic.csv", "/api/download/agg_tables_by_topic.parquet");
+
+  // ---- by decade (bar) ----
+  const dec = await j("/api/corpus/by_decade");
+  plot("chart-decade",
+    [{type:"bar", x: dec.map(r=>r.decade), y: dec.map(r=>r.n_tables),
+      hovertemplate:"%{x}s: %{y:,} tables<extra></extra>"}],
+    {margin:{l:60,r:20,t:16,b:50}, height:420,
+     xaxis:{title:"decade (start year of the table's period)", dtick:20},
+     yaxis:{title:"enriched tables"}},
+    "Enriched tables by decade", "leonid_tables_by_decade");
+  wireDownload("dl-decade", "/api/download/agg_tables_by_decade.csv", "/api/download/agg_tables_by_decade.parquet");
+
+  // ---- by geography (horizontal bar) ----
+  const geo = await j("/api/corpus/by_geography");
+  const gr = geo.slice().reverse();
+  plot("chart-geo",
+    [{type:"bar", orientation:"h", x: gr.map(r=>r.n_tables), y: gr.map(r=>r.geo_facet),
+      hovertemplate:"%{y}<br>%{x:,} tables<extra></extra>"}],
+    {margin:{l:160,r:20,t:16,b:40}, height:360, xaxis:{title:"enriched tables"}},
+    "Enriched tables by geographic level", "leonid_tables_by_geography");
+  wireDownload("dl-geo", "/api/download/agg_tables_by_geography.csv", "/api/download/agg_tables_by_geography.parquet");
+
+  // ---- transcription quality (bar over the V/H/L/R/X axis) ----
+  const qual = await j("/api/corpus/quality");
+  const LABEL = {V:"V — verified", H:"H — human-grade", L:"L — LLM-read",
+                 R:"R — needs repair", X:"X — failed", "(none)":"(none)"};
+  const ORDER = ["V","H","L","R","X","(none)"];
+  const agg = {};
+  qual.forEach(r => { const k=r.transcription_status; agg[k]=(agg[k]||0)+r.n_tables; });
+  const keys = ORDER.filter(k => agg[k]);
+  plot("chart-qual",
+    [{type:"bar", x: keys.map(k=>LABEL[k]||k), y: keys.map(k=>agg[k]),
+      hovertemplate:"%{x}<br>%{y:,} tables<extra></extra>"}],
+    {margin:{l:60,r:20,t:16,b:60}, height:380,
+     xaxis:{title:"transcription status"}, yaxis:{title:"enriched tables"}},
+    "Tables by transcription status (two-axis quality model)", "leonid_tables_by_quality");
+  wireDownload("dl-qual", "/api/download/agg_quality_two_axis.csv", "/api/download/agg_quality_two_axis.parquet");
+})();
+</script>
+{% endif %}
+{% endblock %}

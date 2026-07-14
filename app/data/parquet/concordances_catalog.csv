@@ -1,0 +1,176 @@
+cluster_id,label,description,kind,method,n_members,span,topic
+USR-K-0001,USSR imports from Czechoslovakia by commodity,Bilateral USSR-Czechoslovakia import commodity detail across Foreign Trade yearbooks,topical_group,hybrid,63,1965–1970,Foreign Trade
+USR-K-0002,Geographic distribution of USSR exports/imports of selected commodities by country,Annual Table XVII/XVIII geographic commodity distribution across Foreign Trade editions,year_series_family,hybrid,34,1966–1970,Foreign Trade
+USR-K-0003,Bilateral country export/import (continued) panels,Per-country export/import continuation tables across Foreign Trade yearbooks,topical_group,hybrid,31,1955–1988,Foreign Trade
+USR-K-0004,Share of individual goods in USSR exports (percent),Annual commodity-share-of-exports table across Foreign Trade editions,year_series_family,hybrid,30,1971–1989,Foreign Trade
+USR-K-0005,Volume of foreign trade of the USSR (Tables I-III),Annual headline foreign-trade-volume tables across Foreign Trade editions,year_series_family,hybrid,27,1938–1989,Foreign Trade
+USR-K-0006,"USSR exports by commodity (Table XII, continuation)",Annual Table XII export-by-commodity continuation across Foreign Trade editions,year_series_family,hybrid,27,1982–1986,Foreign Trade
+USR-K-0007,USSR exports and imports by country and commodity (Table XXI),Annual country-by-commodity export/import detail across Foreign Trade editions,year_series_family,hybrid,24,1988–1989,Foreign Trade
+USR-K-0008,USSR exports by commodity (Table XI),Annual Table XI export-by-goods-code across Foreign Trade editions,year_series_family,hybrid,16,1970–1975,Foreign Trade
+USR-K-0009,Change in volume and average prices of USSR exports/imports,Annual price-and-volume-change-by-commodity table across Foreign Trade editions,year_series_family,hybrid,16,1988–1989,Foreign Trade
+USR-K-0010,Foreign trade turnover of the USSR distributed by country,Annual Table I trade-turnover-by-country across Foreign Trade editions,year_series_family,hybrid,14,1956–1979,Foreign Trade
+USR-K-0011,Share of principal commodities in USSR imports (Table XIV),Annual commodity-share-of-imports table across Foreign Trade editions,year_series_family,hybrid,11,1965–1970,Foreign Trade
+USR-K-0012,USSR imports by commodity (continuation),Annual import-by-commodity-code continuation across Foreign Trade editions,year_series_family,hybrid,10,1970–1975,Foreign Trade
+USR-K-0013,Share of individual commodities in USSR exports (Table X),Annual Table X export-commodity-share across Foreign Trade editions,year_series_family,hybrid,6,1922–1960,Foreign Trade
+USR-K-0014,"USSR imports by commodity, value in rubles (Table XV)",Annual Table XV import-by-commodity-value across Foreign Trade editions,year_series_family,hybrid,6,1965–1988,Foreign Trade
+USR-K-0015,Exports/imports of the USSR across all borders,Total cross-border export/import flows (Stat. Obozrenie monthly),topical_group,hybrid,6,1913–1913,Foreign Trade
+USR-K-0016,USSR exports by commodity,Annual export-by-commodity table across Foreign Trade editions,year_series_family,hybrid,5,1981–1982,Foreign Trade
+USR-K-0017,Share of individual countries in USSR trade turnover (Table IV),Annual country-share-of-turnover across Foreign Trade editions,year_series_family,hybrid,4,1950–1975,Foreign Trade
+USR-K-0018,Share of countries in USSR trade turnover by country group (Table V),Annual country-group turnover share across Foreign Trade editions,year_series_family,hybrid,4,1951–1968,Foreign Trade
+USR-K-0019,"USSR exports by commodity (Table XII, continuation)",Annual Table XII export continuation across Foreign Trade editions,year_series_family,hybrid,4,1969–1979,Foreign Trade
+USR-K-0020,Volume of foreign trade of the USSR by groups of countries (Table III),Annual trade-volume-by-country-group across Foreign Trade editions,year_series_family,hybrid,4,1972–1989,Foreign Trade
+USR-K-0021,Index of physical volume of USSR foreign trade (Table VI),Annual physical-volume index across Foreign Trade editions,year_series_family,hybrid,3,1958–1960,Foreign Trade
+USR-K-0022,Geographic distribution of exports of certain commodities by country,Annual geographic commodity-export distribution across Foreign Trade editions,year_series_family,hybrid,3,1960–1970,Foreign Trade
+USR-K-0023,Physical volume index of USSR foreign trade (Table VI),Annual physical-volume index of foreign trade across editions,year_series_family,hybrid,3,1960–1960,Foreign Trade
+USR-K-0024,Industrial output and product production by union republic,Cross-republic industrial-output and product-production tables across industry compendia,panel_family,hybrid,121,1932–1990,Industry
+USR-K-0025,Number of passenger tramway cars by republic,"Cross-republic transport/industry indicators (Ind_1988, NK_SSSR_1990)",panel_family,hybrid,21,1960–1980,Transport & Communications
+USR-K-0026,Timber haulage by union republic,Cross-republic timber-haulage across industry compendia,panel_family,hybrid,20,1940–1940,Agriculture & Forestry
+USR-K-0027,Production of cement across union republics (share of USSR total),Cross-republic product-share-of-USSR-total across industry compendia,panel_family,hybrid,20,1913–1940,Industry
+USR-K-0028,Electricity balance by union republic,Per-republic electricity balance tables across industry compendia,panel_family,hybrid,20,1940–1950,Industry
+USR-K-0029,Electricity balance by union republic (Armenian/Turkmen etc.),Per-republic electricity-balance tables across industry compendia,panel_family,hybrid,16,1913–1956,Industry
+USR-K-0030,Production of cement/fabrics by union republic and RSFSR economic region,Cross-republic and RSFSR-region product-production across industry compendia,panel_family,hybrid,12,1913–1913,Industry
+USR-K-0031,Production of major products in the union republics (percent of USSR),Cross-republic product-share tables across industry compendia,panel_family,hybrid,10,1940–1940,Industry
+USR-K-0032,Production of canned goods by union republic and RSFSR economic regions,Cross-republic and regional canned-goods/peat production,panel_family,hybrid,6,1940–1940,Industry
+USR-K-0033,Production of fabrics/electricity/steel by union republic,"Cross-republic product-production (Ind_1988, NK_SSSR_1990)",panel_family,hybrid,6,1970–1980,Industry
+USR-K-0034,Production of paper by union republic and RSFSR economic region,Cross-republic and regional paper production,panel_family,hybrid,4,1913–1913,Industry
+USR-K-0035,Production of vegetable oil in the union republics,Cross-republic vegetable-oil production,panel_family,hybrid,3,1940–1958,Industry
+USR-K-0036,Regional metal/glass production (multi-table chunks),Regional metallurgy and glass production (SSSR_industry 1940/1957),topical_group,hybrid,36,1871–1950,Industry
+USR-K-0037,Growth rates of labour productivity by branch of industry,Branch labour-productivity growth across industry compendia and republic yearbooks,topical_group,hybrid,19,1928–1985,Labor & Wages
+USR-K-0038,Development of industrial production by economic region,"Regional industrial-development tables (Ind_1957, SSSR_industry_1957)",topical_group,hybrid,18,1940–1940,Industry
+USR-K-0039,Shift coefficient of workers by branch of industry,Branch shift-coefficient tables across compendia and republic yearbooks,topical_group,hybrid,17,1960–1981,Labor & Wages
+USR-K-0040,Structure of production costs / fixed assets in industry,Industry cost-structure and fixed-asset tables across compendia,topical_group,hybrid,13,1955–1987,Industry
+USR-K-0041,Production of pasta/confectionery products by type,Food-industry product-by-type tables across compendia,topical_group,hybrid,13,1932–1965,Industry
+USR-K-0042,"Production of musical instruments, gramophones and cultural goods",Cultural/household-goods production across compendia,topical_group,hybrid,12,1913–1941,Industry
+USR-K-0043,Growth rates of total industrial output by branch,Branch industrial-output growth across compendia and republic yearbooks,topical_group,hybrid,11,1945–1986,Industry
+USR-K-0044,Cement production by type,Cement-by-type production across industry compendia,topical_group,hybrid,9,1928–1965,Industry
+USR-K-0045,Material intensity / depreciation of industrial output by branch,Branch material-intensity and fixed-asset-wear tables,topical_group,hybrid,9,1960–1980,Industry
+USR-K-0046,Growth rates of building brick / construction materials production,Construction-materials output growth across compendia,topical_group,hybrid,9,1913–1955,Industry
+USR-K-0047,Growth rates of gross output of the building-materials industry,"Building-materials gross-output growth (Ind_1957, SSSR_industry_1957)",topical_group,hybrid,8,1913–1956,Industry
+USR-K-0048,Cement output per worker / blast-furnace utilization,"Industry productivity ratios (Ind_1957, SSSR_industry_1957)",topical_group,hybrid,8,1950–1950,Industry
+USR-K-0049,Production of the most important types of industrial products,Headline industrial-product output tables across compendia,topical_group,hybrid,7,1913–1940,Industry
+USR-K-0050,Capital investment in industry by branch,Branch capital-investment / fixed-asset commissioning tables,topical_group,hybrid,7,1966–1971,Construction & Capital Investment
+USR-K-0051,Growth rates of gross output of glass and porcelain-faience industry,"Glass/porcelain output growth (Ind_1957, SSSR_industry_1957)",topical_group,hybrid,6,1913–1955,Industry
+USR-K-0052,Fuel extraction by type,Fuel-extraction-by-type across industry compendia,topical_group,hybrid,6,1913–1965,Industry
+USR-K-0053,Oil-well drilling speed per rig per month,"Oil-drilling productivity (Ind_1957, SSSR_industry_1957)",topical_group,hybrid,6,1871–1940,Industry
+USR-K-0054,Centralization of electricity production,Electricity-centralization coefficient across compendia and yearbooks,topical_group,hybrid,6,1928–1965,Industry
+USR-K-0055,Production of knitted goods by type,Knitted-goods-by-type production (SSSR_industry 1913/1957),topical_group,hybrid,6,1940–1940,Industry
+USR-K-0056,Growth rates of gross industrial output by branch,"Branch gross-output growth (Ind_1957, Georgian SSR 1961)",topical_group,hybrid,5,1940–1950,Industry
+USR-K-0057,Power station capacity and electricity production,Power-capacity and electricity-output across industry compendia,topical_group,hybrid,5,1913–1980,Industry
+USR-K-0058,Production of leather footwear by type,Leather-footwear-by-type production across compendia,topical_group,hybrid,5,1940–1957,Industry
+USR-K-0059,Concentration of steel smelting,"Steel-smelting concentration (Ind_1957, SSSR_industry_1957)",topical_group,hybrid,5,1928–1928,Industry
+USR-K-0060,Production of grain combines,Grain-combine production across industry compendia,topical_group,hybrid,5,1931–1931,Industry
+USR-K-0061,Production of excavators,Excavator production across industry compendia,topical_group,hybrid,5,1932–1932,Industry
+USR-K-0062,Growth rates of total volume of industrial output,Total industrial-output growth across compendia and yearbooks,topical_group,hybrid,5,1920–1970,Industry
+USR-K-0063,Share of group A (means of production) vs group B (consumer goods) output,Producer-vs-consumer-goods output share across compendia,topical_group,hybrid,4,1913–1913,Industry
+USR-K-0064,Growth rates of industrial-production fixed assets,Industrial fixed-asset growth across compendia,topical_group,hybrid,4,1932–1932,Industry
+USR-K-0065,Timber haulage,Timber-haulage totals across industry compendia,topical_group,hybrid,4,1913–1913,Agriculture & Forestry
+USR-K-0066,Level of mechanization of logging operations,Logging-mechanization across industry compendia,topical_group,hybrid,4,1940–1940,Industry
+USR-K-0067,Stock of machines and mechanisms in logging,Logging-equipment stock across industry compendia,topical_group,hybrid,4,1940–1951,Industry
+USR-K-0068,Production of sawnwood and glued plywood,Wood-products output across industry compendia,topical_group,hybrid,4,1913–1913,Industry
+USR-K-0069,Furniture production,Furniture output across industry compendia,topical_group,hybrid,4,1940–1950,Industry
+USR-K-0070,Production of matches,Match production across industry compendia,topical_group,hybrid,4,1913–1913,Industry
+USR-K-0071,Production of paper and cardboard,Paper/cardboard output across industry compendia,topical_group,hybrid,4,1913–1913,Industry
+USR-K-0072,Production of paper by type,Paper-by-type output across industry compendia,topical_group,hybrid,4,1940–1940,Industry
+USR-K-0073,Grouping of cement plants by size of production,Cement-plant size distribution across industry compendia,topical_group,hybrid,4,1955–1955,Industry
+USR-K-0074,Production of lime and gypsum,Lime/gypsum output across industry compendia,topical_group,hybrid,4,1928–1928,Industry
+USR-K-0075,Production of motorcycles and bicycles,Motorcycle/bicycle output across industry compendia,topical_group,hybrid,4,1913–1913,Industry
+USR-K-0076,Growth rates of gross output of the fuel industry,Fuel-industry output growth across compendia,topical_group,hybrid,4,1913–1955,Industry
+USR-K-0077,Turbine drilling of oil wells (share of total drilling),Oil turbine-drilling share across industry compendia,topical_group,hybrid,4,1940–1940,Industry
+USR-K-0078,Peat extraction,Peat-extraction totals across industry compendia,topical_group,hybrid,4,1913–1913,Industry
+USR-K-0079,Production and scientific-production associations in industry,Industrial-association counts across compendia,topical_group,hybrid,4,1970–1980,Industry
+USR-K-0080,Production of metal-cutting machine tools by type,Machine-tool-by-type output across industry compendia,topical_group,hybrid,4,1928–1965,Industry
+USR-K-0081,Production of medicines,Pharmaceutical output across industry compendia,topical_group,hybrid,4,1980–1980,Industry
+USR-K-0082,Output of major industrial products,Headline industrial-product output across yearbooks,topical_group,hybrid,4,1913–1940,Industry
+USR-K-0083,Blast-furnace useful-volume utilization and downtime,Blast-furnace performance (industry compendia),topical_group,hybrid,3,1913–1913,Industry
+USR-K-0084,Grouping of open-hearth furnaces by hearth area,Open-hearth-furnace size distribution across compendia,topical_group,hybrid,3,1928–1928,Industry
+USR-K-0085,Grouping of Bessemer converters by capacity,Bessemer-converter size distribution across compendia,topical_group,hybrid,3,1928–1936,Industry
+USR-K-0086,Drilling of oil wells (footage drilled),Oil-well drilling footage across compendia,topical_group,hybrid,3,1871–1871,Industry
+USR-K-0087,Pig iron smelting by type,Pig-iron-by-type smelting across compendia,topical_group,hybrid,3,1913–1960,Industry
+USR-K-0088,Steel smelting by type,Steel-by-type smelting across compendia,topical_group,hybrid,3,1928–1960,Industry
+USR-K-0089,Assortment of rolled ferrous metals,Rolled-ferrous-metal assortment across compendia,topical_group,hybrid,3,1940–1960,Industry
+USR-K-0090,"Production of chemical fibres, synthetic resins and plastics",Chemical-industry output across compendia,topical_group,hybrid,3,1970–1980,Industry
+USR-K-0091,Production of paints and varnishes,Paints/varnishes output across compendia,topical_group,hybrid,3,1970–1980,Industry
+USR-K-0092,Production of feed microbiological protein,Microbiological-protein feed output across compendia,topical_group,hybrid,3,1970–1980,Industry
+USR-K-0093,Concentration of pig iron smelting,Pig-iron smelting concentration across compendia,topical_group,hybrid,3,1913–1913,Industry
+USR-K-0094,Coal extraction by type,Coal-by-type extraction across compendia,topical_group,hybrid,3,1913–1960,Industry
+USR-K-0095,Growth rates of total output of ferrous metallurgy,Ferrous-metallurgy output growth (RSFSR yearbooks 1977/1980),topical_group,hybrid,7,1965–1965,Industry
+USR-K-0096,Yield/harvest and extraction by economic region (RSFSR),Regional crop-yield and extraction tables across compendia and yearbooks,topical_group,hybrid,48,1928–1966,Agriculture & Forestry
+USR-K-0097,Supply of main agricultural products / export of major commodities,Agricultural-supply and commodity-export tables across compendia,topical_group,hybrid,42,1913–1990,Industry
+USR-K-0098,Livestock numbers and sown areas (Kazakhstan),Livestock and sown-area tables across Kazakhstan yearbooks,topical_group,hybrid,11,1941–1978,Agriculture & Forestry
+USR-K-0099,Growth rates of gross agricultural output in all farm categories,Agricultural-output growth across republic yearbooks,topical_group,hybrid,10,1940–1970,Agriculture & Forestry
+USR-K-0100,Production of principal livestock products (all farm categories),Livestock-product output across republic yearbooks,topical_group,hybrid,8,1913–1965,Agriculture & Forestry
+USR-K-0101,Gross agricultural output in comparable prices,Gross-agricultural-output value across Belorussian SSR yearbooks,topical_group,hybrid,7,1913–1961,Agriculture & Forestry
+USR-K-0102,Growth rates of gross agricultural output across all farm categories,Agricultural-output growth indices across yearbooks,topical_group,hybrid,5,1960–1970,Agriculture & Forestry
+USR-K-0103,Gross agricultural output,Gross-agricultural-output totals across yearbooks,topical_group,hybrid,4,1913–1940,Agriculture & Forestry
+USR-K-0104,Crop areas and procurements by district (Georgian SSR),District-level crop and procurement tables across Georgian SSR yearbooks,topical_group,hybrid,25,1940–1956,Agriculture & Forestry
+USR-K-0105,Pedigree livestock by breed and region,Pedigree-livestock tables (Kazakh yearbooks),topical_group,hybrid,6,1940–1959,Agriculture & Forestry
+USR-K-0106,"Number of kolkhozy, agricultural artels and kolkhoz households",Kolkhoz-count tables across yearbooks,topical_group,hybrid,4,1940–1940,Agriculture & Forestry
+USR-K-0107,Population by oblast,Oblast-level population and fixed-asset tables across republic yearbooks,topical_group,hybrid,10,1913–1969,Population & Demography
+USR-K-0108,"Birth rate, death rate and natural population increase",Vital-rates tables across republic yearbooks,topical_group,hybrid,8,1913–1940,Population & Demography
+USR-K-0109,Population size and density,Population-size-and-density tables across yearbooks,topical_group,hybrid,5,1913–1959,Population & Demography
+USR-K-0110,Changes in the territory of the USSR,USSR-territory-change tables across yearbooks,topical_group,hybrid,4,1914–1917,Population & Demography
+USR-K-0111,Population of the USSR (millions of persons),USSR-population totals across yearbooks,topical_group,hybrid,4,1913–1939,Population & Demography
+USR-K-0112,Age-specific fertility rates,Age-specific fertility across yearbooks,topical_group,hybrid,4,1958–1978,Population & Demography
+USR-K-0113,Number of marriages and divorces per population,Marriage/divorce rates across yearbooks,topical_group,hybrid,4,1940–1940,Population & Demography
+USR-K-0114,Territory and population density,Territory-and-density tables across yearbooks,topical_group,hybrid,3,1982–1988,Population & Demography
+USR-K-0115,Population by sex,Population-by-sex tables across yearbooks,topical_group,hybrid,3,1926–1939,Population & Demography
+USR-K-0116,Population of cities,City-population tables across yearbooks,topical_group,hybrid,3,1959–1959,Population & Demography
+USR-K-0117,Administrative-territorial units of the Georgian SSR,Admin-territorial-unit tables across Georgian SSR yearbooks,topical_group,hybrid,11,1921–1958,Population & Demography
+USR-K-0118,Administrative-territorial units of the Georgian SSR (distances),Admin-territorial distance tables across Georgian SSR yearbooks,topical_group,hybrid,7,1956–1958,Population & Demography
+USR-K-0119,Number of administrative-territorial units by oblast,Admin-territorial-unit counts by oblast across yearbooks,topical_group,hybrid,4,1975–1977,Population & Demography
+USR-K-0120,Number of administrative-territorial units by oblast (as of January),Admin-territorial-unit counts across yearbooks,topical_group,hybrid,3,1979–1991,Population & Demography
+USR-K-0121,Production of key industrial products by oblast,Oblast-level industrial-product output across yearbooks,topical_group,hybrid,10,1913–1940,Industry
+USR-K-0122,Growth rates of labour productivity in industry by oblast,Oblast labour-productivity growth across yearbooks,topical_group,hybrid,7,1965–1988,Domestic Trade & Services
+USR-K-0123,Average annual growth rates of total industrial output by oblast,Oblast industrial-output growth across yearbooks,topical_group,hybrid,4,1951–1961,Labor & Wages
+USR-K-0124,Output of dishes by public catering enterprises,Public-catering output across republic yearbooks,topical_group,hybrid,10,1940–1965,Domestic Trade & Services
+USR-K-0125,Credit sales / retail trade composition,Retail-trade composition tables across republic yearbooks,topical_group,hybrid,8,1940–1965,Domestic Trade & Services
+USR-K-0126,Ratio of food and non-food goods in retail turnover,Retail food/non-food share across yearbooks,topical_group,hybrid,5,1940–1970,Domestic Trade & Services
+USR-K-0127,Dynamics of sales of most important consumer goods,Consumer-goods sales dynamics across yearbooks,topical_group,hybrid,4,1940–1965,Domestic Trade & Services
+USR-K-0128,Dynamics of public catering turnover,Public-catering turnover dynamics across yearbooks,topical_group,hybrid,3,1960–1970,Domestic Trade & Services
+USR-K-0129,Average annual number of women workers and employees,Women-in-workforce tables across republic yearbooks,topical_group,hybrid,19,1913–1965,Labor & Wages
+USR-K-0130,Admissions to vocational-technical schools,Vocational-school admissions across republic yearbooks,topical_group,hybrid,8,1940–1970,"Education, Science & Culture"
+USR-K-0131,Growth of social labour productivity,Social-labour-productivity growth across yearbooks,topical_group,hybrid,8,1940–1970,National Wealth & National Accounts
+USR-K-0132,Students in higher and secondary specialized institutions,Higher/secondary-specialized enrollment across Kazakhstan yearbooks,topical_group,hybrid,8,1960–1976,"Education, Science & Culture"
+USR-K-0133,Distribution of higher educational institutions by branch group,Higher-education distribution across yearbooks,topical_group,hybrid,6,1940–1965,"Education, Science & Culture"
+USR-K-0134,Commissioning of general-education schools,School commissioning across yearbooks,topical_group,hybrid,5,1946–1971,Construction & Capital Investment
+USR-K-0135,Number of scientific workers by degree and academic title,Scientific-workforce tables across yearbooks,topical_group,hybrid,5,1965–1966,"Education, Science & Culture"
+USR-K-0136,Number of women specialists with higher/secondary specialized education,Women-specialist employment across yearbooks,topical_group,hybrid,4,1947–1965,Labor & Wages
+USR-K-0137,Number of specialists with higher/secondary specialized education,Specialist-employment tables across yearbooks,topical_group,hybrid,4,1941–1960,Labor & Wages
+USR-K-0138,Number of museums,Museum counts across yearbooks,topical_group,hybrid,4,1913–1940,"Education, Science & Culture"
+USR-K-0139,"Students in general, secondary-specialized and higher education",Enrollment-across-tiers tables across yearbooks,topical_group,hybrid,3,1914–1914,"Education, Science & Culture"
+USR-K-0140,Population with higher and secondary education,Educational-attainment tables across yearbooks,topical_group,hybrid,3,1959–1970,Population & Demography
+USR-K-0141,Training/graduation of workers in vocational-technical schools,Vocational training output across yearbooks,topical_group,hybrid,3,1941–1960,Labor & Wages
+USR-K-0142,Extracurricular children's institutions of the Ministry of Education,Extracurricular-institution counts across yearbooks,topical_group,hybrid,3,1940–1954,"Education, Science & Culture"
+USR-K-0143,Secondary specialized institutions and students by oblast,Oblast secondary-specialized enrollment across yearbooks,topical_group,hybrid,3,1960–1970,"Education, Science & Culture"
+USR-K-0144,Mass public libraries by oblast,Oblast library counts across yearbooks,topical_group,hybrid,3,1950–1965,"Education, Science & Culture"
+USR-K-0145,Number of apartments built and total usable floor area,Housing-construction tables across republic yearbooks,topical_group,hybrid,6,1950–1961,Construction & Capital Investment
+USR-K-0146,Number of persons who improved their housing conditions,Housing-improvement counts across yearbooks,topical_group,hybrid,6,1951–1966,Construction & Capital Investment
+USR-K-0147,Commissioning of fixed assets,Fixed-asset commissioning across yearbooks,topical_group,hybrid,3,1971–1976,Construction & Capital Investment
+USR-K-0148,Commissioning of fixed assets by branch of the national economy,Branch fixed-asset commissioning across yearbooks,topical_group,hybrid,3,1976–1976,Construction & Capital Investment
+USR-K-0149,Commissioning of residential buildings by housing cooperatives,Cooperative-housing commissioning across yearbooks,topical_group,hybrid,3,1961–1961,Construction & Capital Investment
+USR-K-0150,Land drainage brought into operation (state and kolkhozy),Land-drainage commissioning across yearbooks,topical_group,hybrid,3,1919–1946,Agriculture & Forestry
+USR-K-0151,Urban housing stock,Urban-housing-stock tables across yearbooks,topical_group,hybrid,3,1960–1965,Construction & Capital Investment
+USR-K-0152,Commissioning of pre-school institutions,Pre-school commissioning across yearbooks,topical_group,hybrid,3,1951–1971,Construction & Capital Investment
+USR-K-0153,Commissioning of pre-school institutions by oblast,Oblast pre-school commissioning across yearbooks,topical_group,hybrid,3,1976–1976,Construction & Capital Investment
+USR-K-0154,Capital investment in housing construction,Housing capital-investment across yearbooks,topical_group,hybrid,3,1921–1981,Construction & Capital Investment
+USR-K-0155,State and collective-farm capital investment in water management,Water-management investment across yearbooks,topical_group,hybrid,3,1919–1971,Construction & Capital Investment
+USR-K-0156,Number of paid-admission film projection units by oblast,Oblast cinema/film-unit counts across yearbooks,topical_group,hybrid,35,1960–1980,Agriculture & Forestry
+USR-K-0157,Operational length of railways of the Ministry of Transportation,Railway-length tables across republic yearbooks,topical_group,hybrid,16,1940–1981,Agriculture & Forestry
+USR-K-0158,Railway passenger traffic,Railway-passenger-traffic tables across yearbooks,topical_group,hybrid,4,1940–1940,Transport & Communications
+USR-K-0159,Revenue/expenditure of union-republic state budgets,Per-republic budget revenue/expenditure (Soviet budget compendia),topical_group,hybrid,42,,
+USR-K-0160,Union and republic budget expenditures on health/education,Sectoral budget-expenditure tables across Soviet budget compendia,topical_group,hybrid,12,,
+USR-K-0161,Expenditures/revenues of union-republic state budgets,Per-republic budget detail across Soviet budget compendia,topical_group,hybrid,11,1960–1970,"Finance, Budget & Prices"
+USR-K-0162,Structure of revenues/expenditures of union-republic budgets,Budget revenue/expenditure structure across Soviet budget compendia,topical_group,hybrid,10,,
+USR-K-0163,Revenues/expenditures of union-republic state budgets,Per-republic budget detail across Soviet budget compendia,topical_group,hybrid,9,1960–1976,"Finance, Budget & Prices"
+USR-K-0164,State budget of the USSR,Headline USSR-state-budget tables across compendia,topical_group,hybrid,4,1913–1937,"Finance, Budget & Prices"
+USR-K-0165,Expenditures: detailed appendix to the State Budget rospis,Annual detailed-expenditure appendices across rospis editions,year_series_family,hybrid,56,1873–1874,"Finance, Budget & Prices"
+USR-K-0166,State budget revenue/expenditure tables (rospis),Annual budget revenue/expenditure tables across rospis editions,year_series_family,hybrid,25,1892–1903,"Finance, Budget & Prices"
+USR-K-0167,Expenditures: Ministry of Finance / State Treasury,Ministry-of-Finance expenditure tables across rospis editions,topical_group,hybrid,12,1881–1903,"Finance, Budget & Prices"
+USR-K-0168,Expenditure appendix: Transcaucasia quarantine/customs & sundry,Detailed-expenditure-appendix items across rospis editions,topical_group,hybrid,12,1882–1886,"Finance, Budget & Prices"
+USR-K-0169,Supplementary expenditure estimate appendix,Annual supplementary-expenditure appendices across rospis editions,year_series_family,hybrid,10,1866–1870,"Finance, Budget & Prices"
+USR-K-0170,"State expenditures by ministry (Naval, Finance, MVD)",Per-ministry expenditure tables across rospis editions,topical_group,hybrid,8,1876–1885,"Finance, Budget & Prices"
+USR-K-0171,Expenditure schedule: Ministry of Finance chancelleries,Per-chancellery expenditure schedules across rospis editions,topical_group,hybrid,8,1886–1887,"Finance, Budget & Prices"
+USR-K-0172,"Ministry expenditures (Justice, Communications)",Per-ministry expenditure tables across rospis editions,topical_group,hybrid,7,1892–1895,"Finance, Budget & Prices"
+USR-K-0173,"State expenditures: ordinary expenditures, state debt, higher institutions",Annual ordinary-expenditure tables across rospis editions,year_series_family,hybrid,7,1873–1878,"Finance, Budget & Prices"
+USR-K-0174,Ministry of Public Education expenditures,Education-ministry expenditure across rospis editions,topical_group,hybrid,5,1892–1895,"Finance, Budget & Prices"
+USR-K-0175,Infant mortality / deaths by age (pre-reform orthography),Imperial-era mortality tables (USSR-POP series),topical_group,hybrid,7,,

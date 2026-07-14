@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Leonid</h1>
+  <p class="lede">The Soviet statistical corpus, read through the lens of quantitative
+     economic rationality — a validated knowledge base of Imperial Russian and Soviet
+     official statistics (1804–2008), extracted from primary sources.</p>
+
+  {# ASK v2.0 Research Triad — directly under the title/tagline block and BEFORE any
+     prose (STANDARDS_v2.0 §1). Server-rendered from this site's cdf block (graceful
+     no-op if absent); ark-triad.js adds telemetry. data-cdf-size is GENERATED from
+     BUNDLE_MANIFEST.csv TOTAL, never hand-typed (the FN-3 lesson). #}
+  <div class="ark-triad-hero" data-cdf-size="{{ cdf.data.size | default('', true) }}">
+    {% include "_shared/adapters/jinja_triad.html.j2" %}
+  </div>
+  {#- Posture copy (LNF ★) adjacent to the Data button: the catalog is LIVE and REAL;
+      the Data leg ships catalog metadata, NOT observation values; harmonized series
+      are the roadmap. This distinction is load-bearing and must never be dropped. -#}
+  <p class="status-note triad-posture"><strong>The catalog is live and real</strong> —
+     32,179 enriched tables you can browse, filter and download. The <strong>Data</strong>
+     button ships <strong>catalog metadata</strong> (title, units, geography, period and
+     two-axis quality per table) — <strong>not observation values</strong>. Harmonized
+     year&times;value economic <strong>series</strong> are scoped, not yet built (see the
+     <a href="/roadmap">Roadmap</a>); none are invented here.</p>
+</section>
+
+<section class="prose leonids">
+  <p>The site takes its name from <strong>two Leonids</strong> — the pinnacle of rational,
+     quantitative economic design within a structurally volatile system. They frame why
+     this collection matters: beneath the turbulence of the Soviet century ran a current
+     of rigorous economic measurement and optimization, and that is what the corpus records.</p>
+  <div class="leonid-pair">
+    <div class="leonid-fig">
+      <h3>Leonid Yurovsky</h3>
+      <p class="meta">Monetary economist · 1884–1938</p>
+      <p>Architect of the <strong>chervonets</strong>, the gold-backed currency whose
+         introduction (1922–1924) ended the early-Soviet hyperinflation and stabilized the
+         economy. He brought price theory and monetary discipline to a regime improvising
+         its institutions; he was later arrested and executed during the purges.</p>
+    </div>
+    <div class="leonid-fig">
+      <h3>Leonid Kantorovich</h3>
+      <p class="meta">Mathematical economist · 1912–1986</p>
+      <p>Inventor of <strong>linear programming</strong> (1939) and the theory of shadow
+         prices, used to optimize the allocation of scarce industrial resources. His work
+         on the mathematical structure of planning earned the <strong>1975 Nobel Memorial
+         Prize in Economics</strong> — the only Soviet economist so honored.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prose">
+  <p class="status-note">This site serves the <strong>Robert-database ingestion</strong> of
+     the corpus: a browsable, table-level catalog of the extracted Imperial Russian and
+     Soviet statistics. Every figure is a real measurement of the knowledge base, and every
+     Russian source-document title is <strong>translated into English</strong> (with the
+     Russian original preserved). Browse the
+     <a href="/explorer">enriched-table catalog</a> (units, geography, period, taxonomy and
+     two-axis quality per table) and the <a href="/charts">corpus-structure charts</a>.
+     Harmonized year&times;value economic <strong>series</strong> are <strong>scoped but not
+     yet constructed</strong> — see the <a href="/roadmap">Roadmap</a>; none are invented here.</p>
+</section>
+
+<section class="cards">
+  <div class="card"><div class="num">{{ "{:,}".format(p.documents) }}</div><div class="lbl">documents cataloged</div></div>
+  <div class="card"><div class="num">{{ "{:,}".format(p.verified_docs) }}</div><div class="lbl">Opus-validated (VERIFIED)</div></div>
+  <div class="card"><div class="num">{{ "{:,}".format(p.extracted_tables) }}</div><div class="lbl">tables extracted</div></div>
+  <div class="card"><div class="num">{{ "{:,}".format(p.body_chunks) }}</div><div class="lbl">body-text chunks</div></div>
+  <div class="card"><div class="num">{{ p.batches }}</div><div class="lbl">processing batches</div></div>
+  <div class="card"><div class="num">{{ p.kb_size_gb }} GB</div><div class="lbl">knowledge base</div></div>
+</section>
+
+<section class="prose">
+  <h2>What this is</h2>
+  <p>Leonid is a large-scale extraction of primary statistical publications spanning the
+     Russian Empire and the USSR. Source PDFs — budget schedules (<em>rospis</em>),
+     ministry yearbooks, foreign-trade compendia, national-economy
+     (<em>narodnoe khozyaystvo</em>) statistical handbooks, census volumes and more — were
+     turned into structured, machine-readable text and tables. The displayed labels are
+     translated into English, with each Russian original kept alongside.</p>
+  <p><strong>Method.</strong> {{ p.method }}</p>
+  <p><strong>Status.</strong> Of {{ "{:,}".format(p.documents) }} cataloged documents,
+     {{ "{:,}".format(p.verified_docs) }} are VERIFIED, with
+     {{ "{:,}".format(p.docs_with_real_content) }} carrying substantial content
+     ({{ "{:,}".format(p.body_chunks) }} body chunks, {{ "{:,}".format(p.extracted_tables) }} tables).
+     {{ p.duplicate_skip }} were de-duplicated, {{ p.quarantined + p.quarantined_stub }}
+     quarantined as unreadable/stub sources, and {{ p.lost }} documented as permanent losses.</p>
+</section>
+
+<section class="prose">
+  <h2>The corpus, clustered</h2>
+  <p>The validated knowledge base groups into <strong>{{ inv.clusters }} series clusters</strong>
+     ({{ "{:,}".format(inv.docs_in_clusters) }} documents,
+     {{ "{:,}".format(inv.tables_in_clusters) }} extracted tables). Of these,
+     <strong>{{ inv.panel_capable_clusters }} are panel-capable</strong> — repeated periodic
+     publications across multiple years that can become time-series panels.</p>
+  <p>The corpus then passed through the <strong>Robert Database Framework</strong>, which
+     recovered honest per-table metadata (English/Russian title, units, geography, period,
+     a topic from a ratified taxonomy of 15 named categories plus an <em>(unclassified)</em>
+     bucket, and a two-axis quality grade) and curated
+     <strong>year-series families</strong> of linked tables. The result is browsable in the
+     <a href="/explorer">Explorer</a>, visualized in the <a href="/charts">Charts</a>, and the
+     construction plan for harmonized series is in the <a href="/roadmap">Roadmap</a>.</p>
+  <p class="note"><strong>Reconciling the two views:</strong> the full campaign catalogs
+     {{ "{:,}".format(inv.tables_in_clusters) }} clustered tables across {{ inv.clusters }}
+     series clusters; the enriched, per-table browsable <a href="/explorer">catalog</a> is
+     the 32,179-table Tier-A/B subset that carries honest recovered metadata (the
+     mechanical-only remainder is excluded). The two totals are the same corpus at
+     different enrichment depths, never conflated.</p>
+  <div id="overview-chart" class="chart"></div>
+  <div id="overview-download" class="chart-actions"></div>
+</section>
+
+<script>
+// Routed through the kit's ArkPlotly: transparent background, deep-red accent +
+// colorway from the --ark-* tokens, dark/light-aware (re-themes on toggle), trimmed
+// modebar with PNG + "Download data (CSV)". No hardcoded colours/font/modebar here.
+fetch('/api/richest').then(r => r.json()).then(rows => {
+  rows = rows.slice(0, 12).reverse();
+  var _ldTraces = [{
+    type: 'bar', orientation: 'h',
+    x: rows.map(r => r.tables),
+    y: rows.map(r => r.display_name || r.label),
+    hovertemplate: '%{y}<br>%{x:,} tables<extra></extra>'
+  }];
+  var _ldLayout = {
+    margin: {l: 280, r: 20, t: 16, b: 40},
+    height: 460,
+    xaxis: {title: 'extracted tables'}
+  };
+  var _ldTitle = 'Series clusters by extracted tables (top 12)';
+  if (window.ArkChart) {
+    // top-right Download CSV + wrapping HTML title + legend-below, by construction
+    ArkChart.render('overview-chart', {traces: _ldTraces, layout: _ldLayout, title: _ldTitle, filename: 'leonid_richest_clusters'});
+  } else {
+    _ldLayout.title = _ldTitle;
+    ArkPlotly.plot('overview-chart', _ldTraces, _ldLayout, {filename: 'leonid_richest_clusters'});
+  }
+
+  // Inline CSV download of the same richest-by-tables clusters (real serialized
+  // artifact richest_csv from downloads.py, correct text/csv content-type) —
+  // mirrors the /explorer panels chart's Download-table corner.
+  if (window.ArkDownloads) {
+    document.getElementById('overview-download').appendChild(
+      ArkDownloads.buttons({ csv: '/api/download/richest_csv' }, { label: 'Download table:' })
+    );
+  }
+});
+</script>
+{% endblock %}

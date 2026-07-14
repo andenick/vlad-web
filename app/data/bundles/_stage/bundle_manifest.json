@@ -1,0 +1,16 @@
+{
+  "name": "leonid-corpus-inventory",
+  "license": "<local-path>",
+  "dictionary": "<local-path>",
+  "provenance": "<local-path>",
+  "files": [
+    {
+      "src": "<local-path>",
+      "arcname": "tables_catalog.csv"
+    },
+    {
+      "src": "<local-path>",
+      "arcname": "tables_catalog.parquet"
+    }
+  ]
+}

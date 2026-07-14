@@ -1,0 +1,26 @@
+Leonid public catalog bundle -- License
+=======================================
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit.
+
+Attribution: Anderson, N. (2026). Leonid. https://leonid.heterodata.org.
+
+WHAT THIS BUNDLE IS
+This is the honest table-level CATALOG (per-table metadata) of the Imperial Russian
+and Soviet statistical corpus, as ingested by the Robert Database Framework from the
+canonical USSR Robert database. It records WHAT WAS EXTRACTED -- titles (English +
+Russian original), units, geography, period coverage, taxonomy topic, table
+dimensions and two-axis transcription quality per table.
+
+WHAT THIS BUNDLE IS NOT
+It contains NO observation (cell) values and NO harmonized economic time series --
+those are scoped, not yet constructed. Displayed source-document titles are
+translated into English with the Russian original preserved. Snapshot vintage: the
+Robert-DB slice was baked 2026-06-21 from a corpus reconciled 2026-06-07 (DPR
+2026-06-21); this is a static one-off snapshot with no refresh cadence.
+
+Underlying source statistics are Imperial Russian / Soviet official publications.

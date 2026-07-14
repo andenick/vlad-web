@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Roadmap — Leonid Soviet Statistical Corpus{% endblock %}
+{% block content %}
+<section class="prose">
+  <h1>Data-Construction Roadmap</h1>
+  <p>HDARP extraction turned the source PDFs into a validated knowledge base of text and tables.
+     The next phase applies the <strong>Anu data-construction framework</strong> to turn that
+     knowledge base into harmonized, analyzable time-series panels — a single source of truth with
+     full provenance per series.</p>
+  <p class="status-note">Status: <strong>{{ anu.status }}</strong>.
+     {{ anu.panel_capable_series }} panel-capable series and {{ anu.single_doc_sources }}
+     single-doc cross-sectional sources have been identified in the scoping pass
+     (the <a href="/explorer">Explorer</a> surfaces the conservative tally of
+     {{ inv.panel_capable_clusters }} panel-capable clusters). The flagship clusters below are
+     prioritized by analytical value &times; readiness. No panels are constructed yet — the
+     figures here describe the planned scope, drawn from the project's scope document.</p>
+</section>
+
+<section class="prose">
+  <h2>Flagship clusters</h2>
+  {% for c in anu.clusters %}
+  <div class="cluster">
+    <div class="cluster-id">{{ c.id }}</div>
+    <div class="cluster-body">
+      <h3>{{ c.name }}</h3>
+      <p class="meta">{% if c.docs %}~{{ c.docs }} docs · {% endif %}{{ c.span }}</p>
+      <p>{{ c.note }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="prose">
+  <h2>Harmonization challenges (designed once, reused)</h2>
+  <ul>
+    <li><strong>Currency:</strong> silver- / credit- / gold-ruble (1897 reform) / Soviet ruble
+        (1922 · 1947 · 1961 redenominations) — a deflator/units column, not naive concatenation.</li>
+    <li><strong>Calendar:</strong> Julian → Gregorian (Feb 1918) for sub-annual alignment.</li>
+    <li><strong>Administrative units:</strong> governorates (<i>guberniya</i>) → oblasts/krais →
+        union republics crosswalk.</li>
+    <li><strong>Category drift:</strong> ministries &amp; revenue articles rename/split across years.</li>
+    <li><strong>Orthography:</strong> pre-1918 Russian letters (ъ ѣ і ѳ) normalized for joins, originals preserved.</li>
+    <li><strong>Regime break (1917):</strong> Imperial and Soviet kept linked-but-flagged, not merged.</li>
+  </ul>
+  <p class="prov">Source: the project's Anu pipeline scoping document.</p>
+</section>
+{% endblock %}
