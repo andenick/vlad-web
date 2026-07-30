@@ -865,9 +865,9 @@
             "parquet",
             "zip"
           ],
-          "size": "15.7 MB",
-          "size_bytes": 15724695,
-          "note": "330 published series; 329 as per-series CSV + Parquet, plus a full data dictionary and a provenance record. One zip.",
+          "size": "15.5 MB",
+          "size_bytes": 15537057,
+          "note": "328 published series; 327 as per-series CSV + Parquet, plus a full data dictionary and a provenance record. One zip.",
           "dictionary": "/downloads/data_dictionary.csv",
           "bundle_manifest": "/downloads/BUNDLE_MANIFEST.csv",
           "page": "/data"
@@ -887,7 +887,7 @@
         "site_repo": "https://github.com/andenick/erwin-web",
         "citation": "Anderson, N. (2026). Erwin - Defense Economics. https://erwin.heterodata.org.",
         "llms_txt": true,
-        "_href_note": "2026-07-29: data.href pointed back at the real bulk bundle route /downloads/data.zip. Earlier that day it had been demoted to the /data page because /downloads/data.zip had NO route handler in the app and returned 404. app/downloads.py now serves it from the mounted package and the route was VERIFIED BY REQUEST (200, 15724695 bytes) - not by reading this manifest. `size` and `size_bytes` are the bundle's EXACT on-disk size, equal to the TOTAL row of bundles/data/BUNDLE_MANIFEST.csv; check_cdf.py check (e) compares any on-page data-cdf-size against that row, and a typed size label that drifts is the methodex defect. Re-run tools/build_bundle.py then tools/build_web_manifest.py --with-bundle and update these two numbers together whenever the data changes."
+        "_href_note": "2026-07-29: data.href pointed back at the real bulk bundle route /downloads/data.zip. Earlier that day it had been demoted to the /data page because /downloads/data.zip had NO route handler in the app and returned 404. app/downloads.py now serves it from the mounted package and the route was VERIFIED BY REQUEST (200, 15724695 bytes) - not by reading this manifest. `size` and `size_bytes` are the bundle's EXACT on-disk size, equal to the TOTAL row of bundles/data/BUNDLE_MANIFEST.csv; check_cdf.py check (e) compares any on-page data-cdf-size against that row, and a typed size label that drifts is the methodex defect. Re-run tools/build_bundle.py then tools/build_web_manifest.py --with-bundle and update these two numbers together whenever the data changes. 2026-07-30: the three upstream data defects were fixed at source (D276-D280 units millions_usd not billions_usd and renamed to the whole BEA table they actually contain; SIPRI Top-100 arms_revenue re-extracted from the correct year-matched column; XS012/XS013 quarantined because the SIPRI source publishes no profit or employment column in any year). Published series 330 -> 328, per-series downloads 329 -> 327, bundle 15,724,695 -> 15,537,057 bytes / 664 -> 660 members. Size and note above updated together; VERIFIED BY REQUEST against the rebuilt deployment, not by reading this manifest."
       },
       "pages": [
         {
