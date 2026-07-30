@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Leonid — Soviet Statistical Corpus{% endblock %}</title>
+  <title>{% block title %}Vlad — Soviet Statistical Corpus{% endblock %}</title>
 
-  <!-- Arcanum Site Kit (ASK) v1 — shared chrome + leonid deep-red theme (vendored, no CDN) -->
+  <!-- Arcanum Site Kit (ASK) v1 — shared chrome + vlad deep-red theme (vendored, no CDN) -->
   <link rel="stylesheet" href="/static/_shared/arcanum.css?v={{ asset_ver }}">
-  <link rel="stylesheet" href="/static/_shared/themes/leonid.css?v={{ asset_ver }}">
+  <link rel="stylesheet" href="/static/_shared/themes/vlad.css?v={{ asset_ver }}">
   <link rel="icon" href="/static/_shared/favicon.svg" type="image/svg+xml">
 
   <!-- Site stylesheet (page-body + prose layout; kit owns header/footer chrome) -->
@@ -39,10 +39,10 @@
     {% block content %}{% endblock %}
   </main>
 
-  {#- Leonid honest-provenance note (preserved from the original bespoke footer).
+  {#- Vlad honest-provenance note (preserved from the original bespoke footer).
       The roadmap / not-yet-built labelling on each page is the source of truth;
       this line restates that nothing on the site is fabricated. -#}
-  <p class="leonid-provnote wrap">A validated knowledge base of Imperial Russian &amp; Soviet
+  <p class="vlad-provnote wrap">A validated knowledge base of Imperial Russian &amp; Soviet
      official statistics, extracted via HDARP. Russian source-document titles are translated
      into English (original preserved). Figures reconciled
      {{ p.last_reconciled if p else "2026-06-07" }}. All numbers trace to canonical project

@@ -1,8 +1,8 @@
-"""Leonid — bake the public Robert-DB slice from the USSR Robert database.
+"""Vlad — bake the public Robert-DB slice from the USSR Robert database.
 
 Reads the canonical per-project Robert database produced by the Robert Database
 Framework (``<workspace>/USSR/Technical/RobertDB/robertdb.sqlite``) and bakes a small,
-read-only **public slice** the Leonid site serves:
+read-only **public slice** the Vlad site serves:
 
     app/data/leonid_slice.sqlite     (stdlib sqlite3 at runtime — no duckdb dep)
     app/data/parquet/*.parquet       (baked Parquet downloads — no pyarrow at runtime)
@@ -26,7 +26,7 @@ repo). What ships is the honest *catalog* of what was extracted: the result of t
 Robert-DB ingestion. No values, dates, names, or counts are invented — every row is
 copied or aggregated verbatim from the Robert database.
 
-Run (from deploy/leonid/):
+Run (from deploy/vlad/):
     PYTHONIOENCODING=utf-8 python build_slice.py \
         --robertdb /path/to/<workspace>/USSR/Technical/RobertDB/robertdb.sqlite
 """
@@ -331,12 +331,12 @@ def _bake_downloads(dst: sqlite3.Connection) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Bake the Leonid public Robert-DB slice.")
+    ap = argparse.ArgumentParser(description="Bake the Vlad public Robert-DB slice.")
     ap.add_argument("--robertdb", type=Path, default=_DEFAULT_ROBERTDB,
                     help="Path to the USSR robertdb.sqlite")
     args = ap.parse_args()
     meta = build(args.robertdb)
-    print("Baked Leonid slice:")
+    print("Baked Vlad slice:")
     print(f"  -> {SLICE_DB}")
     print(f"  -> {PARQUET_DIR}/ (csv + parquet)")
     for k in ("n_enriched_tables", "n_concordances", "n_taxonomy_terms", "slice_built_at"):

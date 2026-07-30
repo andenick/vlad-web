@@ -1,10 +1,12 @@
-"""Leonid — the Soviet Statistical Corpus: public overview (FastAPI + Plotly).
+"""Vlad — the Soviet Statistical Corpus: public overview (FastAPI + Plotly).
 
-Named for the two Leonids of Soviet quantitative economics — Leonid Yurovsky
-(architect of the gold-backed chervonets that ended the early-Soviet hyperinflation)
-and Leonid Kantorovich (inventor of linear programming and shadow pricing). The
-site presents the Soviet statistical corpus (the document-extraction knowledge
-base) through that lens of quantitative economic rationality.
+Named for Vladimir Lenin — the great political economist — and Vladimir Voytinsky,
+the Soviet economist and statistician. Lenin built his account of Russian capitalism
+out of the empire's own statistical returns; Voytinsky spent a career compiling and
+publishing the figures. The site presents the Soviet statistical corpus through that
+lens: the argument and the arithmetic are the same job.
+
+Renamed from Leonid (2026-07-29).
 
 A faithful, curated overview of the document-extraction project:
 - Landing/overview with real reconciled campaign numbers
@@ -41,7 +43,7 @@ def _asset_ver(static_dir) -> str:
     """Short content hash of the vendored kit (_shared) + site css/js — changes
     whenever any of those change, so ?v=<hash> busts the CDN cache on deploy.
 
-    Leonid keeps its site stylesheet loose at the static root (/static/style.css)
+    Vlad keeps its site stylesheet loose at the static root (/static/style.css)
     rather than under css/, so root-level *.css/*.js files are hashed too."""
     import hashlib
     h = hashlib.md5()
@@ -66,7 +68,7 @@ def _asset_ver(static_dir) -> str:
     return h.hexdigest()[:8]
 
 
-app = FastAPI(title="Leonid - Soviet Statistical Corpus")
+app = FastAPI(title="Vlad - Soviet Statistical Corpus")
 
 # Carson telemetry (optional). The first-party Layer-3 usage-events middleware
 # lives in a separate package (github.com/andenick/carson-telemetry) and is NOT
@@ -75,7 +77,7 @@ app = FastAPI(title="Leonid - Soviet Statistical Corpus")
 # shared SQLite DB at $CARSON_TELEMETRY_DB when present.
 try:
     from carson_telemetry import telemetry
-    app.add_middleware(telemetry.ASGIMiddleware, service="leonid")
+    app.add_middleware(telemetry.ASGIMiddleware, service="vlad")
 except Exception:
     pass
 
@@ -273,6 +275,12 @@ def about(request: Request) -> HTMLResponse:
 
 # ---------------------------------------------------------------------------
 # Download routes — correct content-types per artifact format
+#
+# NOTE (rename, 2026-07-29): the artifact PATHS and FILENAMES deliberately keep the
+# `leonid_` prefix. They are the published contract — the ecosystem manifest's
+# cdf.data.href, llms.txt and the citation all point at them. Renaming them without
+# 301 aliases from the old paths would 404 the Research Triad's Data button, so the
+# artifact rename ships later, with the aliases and a bundle rebake.
 # ---------------------------------------------------------------------------
 
 @app.get("/api/download/leonid_corpus_inventory.zip")

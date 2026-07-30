@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Code — Leonid Soviet Statistical Corpus{% endblock %}
+{% block title %}Code — Vlad Soviet Statistical Corpus{% endblock %}
 {% block description %}The code that produces every chart and download on this site from the shipped corpus-inventory artifacts, with copy buttons and a runnable repro bundle — plus the scoped Anu data-construction pipeline that will build the harmonized series.{% endblock %}
 {% block content %}
 
@@ -82,7 +82,7 @@ def api_totals() -> JSONResponse:
     margin: {l: 300, r: 20, t: 40, b: 40},
     height: 600,
     xaxis: {title: 'documents in cluster'}
-  }, {filename: 'leonid_panel_capable_clusters'});
+  }, {filename: 'vlad_panel_capable_clusters'});
 
   // Inline CSV download of the same table (real panels_csv artifact, text/csv).
   ArkDownloads.buttons({ csv: '/api/download/panels_csv' });
@@ -137,7 +137,7 @@ def render_artifact(art: dict) -> tuple[bytes, str, str]:
      <code>original_label</code>. Untranslated Russian and dropped garbled labels are
      reported on every build.</p>
   <div class="ark-code">
-    <div class="ark-code-head"><span class="ark-code-path">deploy/leonid/build_data.py</span>
+    <div class="ark-code-head"><span class="ark-code-path">deploy/vlad/build_data.py</span>
       <button class="ark-copy" type="button">Copy</button></div>
     <pre><code>{% filter forceescape %}{% raw %}with open(INV, newline="", encoding="utf-8-sig") as fh:
     for r in csv.DictReader(fh):

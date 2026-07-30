@@ -1,4 +1,13 @@
-"""Leonid — download catalog + serializers (Wave-3 /data + /code support).
+"""Vlad — download catalog + serializers (Wave-3 /data + /code support).
+
+RENAME NOTE (leonid -> vlad, 2026-07-29): the artifact BASENAMES below deliberately
+keep the ``leonid_`` prefix, and the bundle's LICENSE/PROVENANCE citation still reads
+``https://leonid.heterodata.org``. That is correct pre-routing, not an oversight: the
+download paths are the published contract (the ecosystem manifest's cdf.data.href,
+llms.txt and the citation all point at them), ``vlad.heterodata.org`` does not resolve
+yet so citing it would cite nothing, and rebuilding the bundle to change those strings
+changes its byte size -- which the on-page size label is derived from. The artifact
+rename ships later, together with 301 aliases from the old paths and a bundle rebake.
 
 Pure-stdlib (no pandas/pyarrow) to match the slim FastAPI stack. **Every byte
 served here is REAL corpus-inventory metadata** — either a file verbatim from
@@ -319,10 +328,10 @@ def render_artifact(art: dict) -> tuple[bytes, str, str]:
 # Bulk + repro zips
 # ---------------------------------------------------------------------------
 
-_BULK_README = """Leonid — Soviet Statistical Corpus: Robert-DB + corpus-inventory bundle
+_BULK_README = """Vlad — Soviet Statistical Corpus: Robert-DB + corpus-inventory bundle
 =====================================================================
 
-Every file here is REAL metadata from the Leonid (USSR) project. NOTHING is
+Every file here is REAL metadata from the Vlad (USSR) project. NOTHING is
 fabricated, and NO harmonized economic time series are included -- because none
 are built yet. Displayed source-document titles are translated into English with
 the Russian original preserved.
@@ -359,7 +368,7 @@ What is NOT here (because it is not built)
   No harmonized economic SERIES. No observation/cell VALUES. The Anu
   data-construction pipeline that would turn the panel-capable families into
   year x category x value panels is SCOPED, not constructed. The Cluster A fiscal
-  pilot (1856-1990) is first in line. See leonid.heterodata.org/methodology.
+  pilot (1856-1990) is first in line. See vlad.heterodata.org/methodology.
 
 Also not shipped: the 4.4 GB HDARP knowledge base and ~33 GB of outputs. Those
 live in the project repository, not this compact showcase.
@@ -384,10 +393,10 @@ def bulk_zip() -> tuple[bytes, str, str]:
     return buf.getvalue(), MEDIA["zip"], "leonid_corpus_inventory.zip"
 
 
-_REPRO_README = """Leonid — site reproduction bundle
+_REPRO_README = """Vlad — site reproduction bundle
 =================================
 
-This is the actual source of the leonid.heterodata.org public showcase: a small
+This is the actual source of the vlad.heterodata.org public showcase: a small
 FastAPI + Jinja + Plotly app that renders every chart, table and download on the
 site from the shipped data artifacts under app/data/. Stock-only stack, no pandas.
 

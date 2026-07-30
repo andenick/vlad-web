@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_bundle.py -- assemble Leonid's public catalog bundle (CDF Data-triad target).
+"""build_bundle.py -- assemble Vlad's public catalog bundle (CDF Data-triad target).
+
+RENAME NOTE (leonid -> vlad, 2026-07-29): the artifact BASENAMES below deliberately
+keep the ``leonid_`` prefix, and the bundle's LICENSE/PROVENANCE citation still reads
+``https://leonid.heterodata.org``. That is correct pre-routing, not an oversight: the
+download paths are the published contract (the ecosystem manifest's cdf.data.href,
+llms.txt and the citation all point at them), ``vlad.heterodata.org`` does not resolve
+yet so citing it would cite nothing, and rebuilding the bundle to change those strings
+changes its byte size -- which the on-page size label is derived from. The artifact
+rename ships later, together with 301 aliases from the old paths and a bundle rebake.
 
 Stages the required LICENSE + data_dictionary.csv (from the Robert-DB slice
 ``tables_catalog`` schema) + PROVENANCE.csv, writes a bundle_manifest.json, and
@@ -58,7 +67,7 @@ DICTIONARY: list[tuple[str, str]] = [
     ("campaign", "Extraction batch/campaign id."),
 ]
 
-LICENSE_TEXT = """Leonid public catalog bundle -- License
+LICENSE_TEXT = """Vlad public catalog bundle -- License
 =======================================
 
 Creative Commons Attribution 4.0 International (CC BY 4.0)

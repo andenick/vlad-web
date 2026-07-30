@@ -1,11 +1,11 @@
-"""Leonid — read-only access to the baked Robert-DB public slice.
+"""Vlad — read-only access to the baked Robert-DB public slice.
 
 The slice (``app/data/leonid_slice.sqlite``) is produced by ``build_slice.py`` from
 the canonical USSR Robert database. It carries the honest **table-level catalog** of
 the Robert-DB ingestion (one row per enriched extracted table) plus corpus-structure
 aggregates, the curated year-series concordance families, and the ratified taxonomy.
 
-Stdlib ``sqlite3`` only — no duckdb/pandas at runtime, keeping the Leonid container
+Stdlib ``sqlite3`` only — no duckdb/pandas at runtime, keeping the Vlad container
 slim. Every value served from here is copied or aggregated verbatim from the Robert
 database; nothing is fabricated.
 """

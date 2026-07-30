@@ -1,4 +1,4 @@
-# Leonid — Soviet Statistical Corpus, public overview. FastAPI + Plotly, stock-only stack.
+# Vlad — Soviet Statistical Corpus, public overview. FastAPI + Plotly, stock-only stack.
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \

@@ -4,8 +4,8 @@
     "note": "All figures transcribed verbatim from the project's canonical reconciled status surface. No values fabricated."
   },
   "project": {
-    "title": "Leonid — Soviet Statistical Corpus",
-    "tagline": "A validated knowledge base of Imperial Russian and Soviet official statistics, extracted from primary sources (1804–2008) and read through the lens of quantitative economic rationality.",
+    "title": "Vlad — Soviet Statistical Corpus",
+    "tagline": "A validated knowledge base of Imperial Russian and Soviet official statistics, extracted from primary sources (1804–2008) and read from the state's own statistical returns.",
     "last_reconciled": "2026-06-07",
     "batches": 850,
     "documents": 1964,

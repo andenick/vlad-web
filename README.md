@@ -1,15 +1,24 @@
-# Leonid — Soviet Statistical Corpus
+# Vlad — Soviet Statistical Corpus
 
-Leonid is a compact, honest **metadata overview** of a corpus of Soviet
+Vlad is a compact, honest **metadata overview** of a corpus of Soviet
 statistical and quantitative-economics source documents. It presents real
 measurements *about* the corpus (document counts, table counts, coverage by
 decade / geography / topic, two-axis quality) rather than constructed economic
 time series.
 
-The site is named for the two Leonids of Soviet quantitative economics:
-**Leonid Yurovsky** (the gold-backed chervonets, 1922–1924) and **Leonid
-Kantorovich** (linear programming, 1939; Nobel, 1975). It frames the corpus as
-Soviet statistics read through the lens of quantitative rationality.
+Named for **Vladimir Lenin** — the great political economist — and **Vladimir
+Voytinsky**, the Soviet economist and statistician. Lenin's *The Development of
+Capitalism in Russia* (1899) was built out of the empire's own zemstvo and factory
+returns; Voytinsky compiled *Die Welt in Zahlen* (1925–1928), an early attempt to put
+the world economy into one comparable statistical frame. The site frames the corpus
+as Soviet statistics read from the state's own returns.
+
+> **Renamed 2026-07-29.** This site was previously **Leonid** (for Leonid Yurovsky and
+> Leonid Kantorovich), and before that **USSR**. The repository was renamed
+> `leonid-web` → `vlad-web`; GitHub redirects the old URL. Artifact filenames and the
+> download routes still carry the `leonid_` prefix on purpose — they are the published
+> data contract and are migrated later, behind redirects. `vlad.heterodata.org` is not
+> routed yet; `leonid.heterodata.org` is still the live host.
 
 ## Architecture
 
@@ -56,7 +65,7 @@ With Docker:
 
 ```bash
 docker compose up --build
-# Leonid on http://localhost:8090 (via the reverse proxy / homelab_default network)
+# Vlad on http://localhost:8090 (via the reverse proxy / homelab_default network)
 ```
 
 Locally (Python 3.12):

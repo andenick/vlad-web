@@ -1,10 +1,10 @@
-/* Leonid site stylesheet — page-body + prose layout.
+/* Vlad site stylesheet — page-body + prose layout.
    ASK v1.1 (arcanum.css) owns the header/footer chrome and the light/dark TOKENS.
    The legacy local vars are now ALIASES onto the kit `--ark-*` tokens, so the whole
    body flips with the chrome (no media query here; the kit owns light/dark). The
-   deep-red accent is supplied by themes/leonid.css (`--ark-accent`). */
+   deep-red accent is supplied by themes/vlad.css (`--ark-accent`). */
 :root{
-  --red:   var(--ark-accent);   /* deep red — from themes/leonid.css */
+  --red:   var(--ark-accent);   /* deep red — from themes/vlad.css */
   --ink:   var(--ark-fg);
   --paper: var(--ark-bg);
   --line:  var(--ark-line);
@@ -23,8 +23,8 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 header.site nav a{color:#f2e3d6;text-decoration:none;margin-left:20px;font-size:1.02rem;border-bottom:1px solid transparent}
 header.site nav a:hover{border-bottom-color:#f2e3d6}
 /* Preserved honest-provenance note rendered just above the ASK footer. */
-.leonid-provnote{color:var(--mut);font-size:.85rem;margin:46px auto 0;max-width:1040px}
-.leonid-provnote a{color:var(--red)}
+.vlad-provnote{color:var(--mut);font-size:.85rem;margin:46px auto 0;max-width:1040px}
+.vlad-provnote a{color:var(--red)}
 .hero{padding:34px 0 8px}
 /* ASK v2.0 Research Triad host + adjacent posture note (kit owns .ark-triad). */
 .ark-triad-hero{margin:20px 0 6px}
@@ -75,14 +75,14 @@ footer.site p.arcanum a:hover{text-decoration:underline}
 .ark-badge.roadmap{color:var(--ark-warn,#b45309)}
 
 /* ------------------------------------------------------------------ */
-/* Leonid landing — the two-Leonids hero (Yurovsky + Kantorovich).    */
+/* Vlad landing — the two-Vladimirs hero (Lenin + Voytinsky).          */
 /* ------------------------------------------------------------------ */
-.leonids{margin-top:18px}
-.leonid-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
-.leonid-fig{background:var(--ark-bg-soft);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 18px}
-.leonid-fig h3{margin:0 0 2px;color:var(--red)}
-.leonid-fig .meta{margin:0 0 8px;color:var(--mut);font-size:.86rem;font-style:italic}
-.leonid-fig p{margin:0}
+.vlads{margin-top:18px}
+.vlad-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.vlad-fig{background:var(--ark-bg-soft);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 18px}
+.vlad-fig h3{margin:0 0 2px;color:var(--red)}
+.vlad-fig .meta{margin:0 0 8px;color:var(--mut);font-size:.86rem;font-style:italic}
+.vlad-fig p{margin:0}
 /* Russian source title shown after the English translation in the explorer. */
 .orig{color:var(--mut);font-style:italic;font-size:.92em}
 

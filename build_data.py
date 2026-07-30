@@ -1,4 +1,4 @@
-"""Build the Leonid site's curated data files from the REAL project artifacts.
+"""Build the Vlad site's curated data files from the REAL project artifacts.
 
 Sources (read-only, canonical):
 - Technical/_scratch/ANU_SERIES_INVENTORY.csv  (real series-cluster inventory)
@@ -11,7 +11,7 @@ Nothing here is fabricated. The inventory rows are genuine corpus measurements
 (document counts, year spans, extracted-table counts per cluster). No time-series
 values are invented — we only summarise the corpus.
 
-ENGLISH-FIRST DISPLAY (Leonid mandate)
+ENGLISH-FIRST DISPLAY (Vlad mandate)
 --------------------------------------
 Everything the site displays is vetted, organized, and translated into English.
 For every Russian-language cluster label we surface the English translation as the
@@ -205,7 +205,7 @@ def main() -> None:
 
     # ---- Vetting / translation report (printed every build) ----------------
     print(f"inventory.json: {inv['totals']}")
-    print("--- Leonid translation + vetting report ---")
+    print("--- Vlad translation + vetting report ---")
     print(f"  Russian labels translated to English   : {report['translated']}")
     print(f"  Latin labels passed through            : {report['passthrough']}")
     print(f"  Untranslated Russian (NEEDS MAP ENTRY) : {len(report['untranslated_russian'])}")

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <h1>Leonid</h1>
-  <p class="lede">The Soviet statistical corpus, read through the lens of quantitative
-     economic rationality — a validated knowledge base of Imperial Russian and Soviet
-     official statistics (1804–2008), extracted from primary sources.</p>
+  <h1>Vlad</h1>
+  <p class="lede">The Soviet statistical corpus, read from the state's own statistical
+     returns — a validated knowledge base of Imperial Russian and Soviet official
+     statistics (1804–2008), extracted from primary sources.</p>
 
   {# ASK v2.0 Research Triad — directly under the title/tagline block and BEFORE any
      prose (STANDARDS_v2.0 §1). Server-rendered from this site's cdf block (graceful
@@ -24,27 +24,32 @@
      <a href="/roadmap">Roadmap</a>); none are invented here.</p>
 </section>
 
-<section class="prose leonids">
-  <p>The site takes its name from <strong>two Leonids</strong> — the pinnacle of rational,
-     quantitative economic design within a structurally volatile system. They frame why
-     this collection matters: beneath the turbulence of the Soviet century ran a current
-     of rigorous economic measurement and optimization, and that is what the corpus records.</p>
-  <div class="leonid-pair">
-    <div class="leonid-fig">
-      <h3>Leonid Yurovsky</h3>
-      <p class="meta">Monetary economist · 1884–1938</p>
-      <p>Architect of the <strong>chervonets</strong>, the gold-backed currency whose
-         introduction (1922–1924) ended the early-Soviet hyperinflation and stabilized the
-         economy. He brought price theory and monetary discipline to a regime improvising
-         its institutions; he was later arrested and executed during the purges.</p>
+<section class="prose vlads">
+  <p>Named for <strong>Vladimir Lenin</strong> — the great political economist — and
+     <strong>Vladimir Voytinsky</strong>, the Soviet economist and statistician. Both
+     worked from the same raw material this site collects: the official statistical
+     returns of the Russian state. One turned them into an argument about how the
+     economy worked; the other spent a career making sure the figures existed at all.</p>
+  <div class="vlad-pair">
+    <div class="vlad-fig">
+      <h3>Vladimir Lenin</h3>
+      <p class="meta">Political economist · 1870–1924</p>
+      <p>His <em>The Development of Capitalism in Russia</em> (1899) is an empirical book
+         before it is a political one: hundreds of pages of <strong>zemstvo and factory
+         statistics</strong>, industry by industry and province by province, marshalled to
+         show that Russian agriculture and handicraft were already capitalist. Whatever
+         one makes of the conclusions, the method was to read the state's own numbers
+         more carefully than the state did.</p>
     </div>
-    <div class="leonid-fig">
-      <h3>Leonid Kantorovich</h3>
-      <p class="meta">Mathematical economist · 1912–1986</p>
-      <p>Inventor of <strong>linear programming</strong> (1939) and the theory of shadow
-         prices, used to optimize the allocation of scarce industrial resources. His work
-         on the mathematical structure of planning earned the <strong>1975 Nobel Memorial
-         Prize in Economics</strong> — the only Soviet economist so honored.</p>
+    <div class="vlad-fig">
+      <h3>Vladimir Voytinsky</h3>
+      <p class="meta">Economist and statistician · 1885–1960</p>
+      <p>Compiler of <em>Die Welt in Zahlen</em> (“The World in Figures”, seven volumes,
+         1925–1928), one of the first attempts to put the world economy — output, prices,
+         labour, trade — into a <strong>single comparable statistical frame</strong>. He
+         later worked on employment policy in Weimar Germany and, in exile, at the U.S.
+         Social Security Administration. His discipline was the unglamorous one this
+         corpus depends on: get the series right, and say where it came from.</p>
     </div>
   </div>
 </section>
@@ -72,7 +77,7 @@
 
 <section class="prose">
   <h2>What this is</h2>
-  <p>Leonid is a large-scale extraction of primary statistical publications spanning the
+  <p>Vlad is a large-scale extraction of primary statistical publications spanning the
      Russian Empire and the USSR. Source PDFs — budget schedules (<em>rospis</em>),
      ministry yearbooks, foreign-trade compendia, national-economy
      (<em>narodnoe khozyaystvo</em>) statistical handbooks, census volumes and more — were
@@ -131,10 +136,10 @@ fetch('/api/richest').then(r => r.json()).then(rows => {
   var _ldTitle = 'Series clusters by extracted tables (top 12)';
   if (window.ArkChart) {
     // top-right Download CSV + wrapping HTML title + legend-below, by construction
-    ArkChart.render('overview-chart', {traces: _ldTraces, layout: _ldLayout, title: _ldTitle, filename: 'leonid_richest_clusters'});
+    ArkChart.render('overview-chart', {traces: _ldTraces, layout: _ldLayout, title: _ldTitle, filename: 'vlad_richest_clusters'});
   } else {
     _ldLayout.title = _ldTitle;
-    ArkPlotly.plot('overview-chart', _ldTraces, _ldLayout, {filename: 'leonid_richest_clusters'});
+    ArkPlotly.plot('overview-chart', _ldTraces, _ldLayout, {filename: 'vlad_richest_clusters'});
   }
 
   // Inline CSV download of the same richest-by-tables clusters (real serialized

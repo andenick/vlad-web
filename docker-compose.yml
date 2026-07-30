@@ -1,12 +1,12 @@
-# Leonid — Soviet Statistical Corpus. FastAPI/gunicorn on :8090.
+# Vlad — Soviet Statistical Corpus. FastAPI/gunicorn on :8090.
 # Publishes on the internal `homelab_default` network; a reverse proxy owns :80/:443.
 services:
-  leonid-web:
+  vlad-web:
     build:
       context: .
       dockerfile: Dockerfile
-    image: leonid-web:local
-    container_name: leonid-web
+    image: vlad-web:local
+    container_name: vlad-web
     restart: unless-stopped
     networks:
       - homelab_default

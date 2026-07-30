@@ -1,4 +1,4 @@
-"""Arcanum Site Kit (ASK) v1 — shared-chrome context processor for Leonid.
+"""Arcanum Site Kit (ASK) v1 — shared-chrome context processor for Vlad.
 
 Single mechanism that injects the shared header/footer/switcher variables into
 **every** Jinja template render, regardless of which route builds the per-route
@@ -10,9 +10,9 @@ Starlette runs each context processor for every ``TemplateResponse`` (it receive
 the ``Request`` and returns a dict merged into the context), so no per-route edits
 are needed and the existing per-route variables (``p``, ``anu``, ``inv``) are
 preserved. The keys injected here (``ecosystem``, ``nav``, ``site_key``, …) do not
-collide with Leonid's page variables.
+collide with Vlad's page variables.
 
-Adapted from the leontief reference recipe. Leonid has no ``config`` module, so the
+Adapted from the leontief reference recipe. Vlad has no ``config`` module, so the
 per-site identity is inlined here and the static dir is resolved from ``__file__``.
 """
 from __future__ import annotations
@@ -29,12 +29,21 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Per-site identity (the only values another site changes)
 # ---------------------------------------------------------------------------
-SITE_KEY: str = "leonid"          # ecosystem.json site.key -> switcher "current"
-SITE_TITLE: str = "Leonid"        # display name next to the Arcanum brand
+SITE_KEY: str = "vlad"            # this site's identity: telemetry label + switcher "current"
+SITE_TITLE: str = "Vlad"          # display name next to the Arcanum brand
 SITE_HOME: str = "/"              # what the site title links to
-DPR_URL: str = "/methodology"     # Leonid's provenance / construction-DPR page (footer link)
+DPR_URL: str = "/methodology"     # Vlad's provenance / construction-DPR page (footer link)
 
-# Blueprint nav vocabulary. Leonid now serves the REAL Robert-DB ingestion of the
+# The ecosystem.json entry this site is currently SERVED BY. During the leonid -> vlad
+# rename the canonical manifest still carries the ``leonid`` entry, because flipping it
+# before vlad.heterodata.org resolves would point every switcher in the estate at an
+# NXDOMAIN (the D-21 lesson). So the CDF lookup below tries SITE_KEY first and falls
+# back to this key. When MANIFEST_FLIP_STAGED.json is applied (POST_ROUTING_STEPS.md)
+# the manifest gains ``vlad``, SITE_KEY matches directly, and this fallback goes dead —
+# it can then be deleted. Until then it is what keeps the Research Triad rendering.
+MANIFEST_KEY: str = "leonid"
+
+# Blueprint nav vocabulary. Vlad now serves the REAL Robert-DB ingestion of the
 # USSR corpus: the Explore page is a table-level browser over the enriched-table
 # catalog (English/Russian title, units, geography, period, taxonomy, two-axis
 # quality), and Charts visualises the genuine corpus structure (tables by topic,
@@ -86,10 +95,17 @@ def _nav_for(path: str) -> list[dict]:
 @lru_cache(maxsize=1)
 def load_cdf() -> dict:
     """This site's CDF block (ecosystem schema v3) for the Research Triad / Action
-    Footer. Empty dict if absent so the server-rendered triad is a graceful no-op."""
+    Footer. Empty dict if absent so the server-rendered triad is a graceful no-op.
+
+    Resolution order: ``SITE_KEY`` (post-flip), then ``MANIFEST_KEY`` (pre-flip). See
+    the MANIFEST_KEY note above — without the fallback the un-flipped manifest would
+    silently drop the Data/Code/Outputs triad from every page.
+    """
     eco = load_ecosystem()
-    for site in eco.get("sites", []):
-        if site.get("key") == SITE_KEY:
+    by_key = {s.get("key"): s for s in eco.get("sites", [])}
+    for key in (SITE_KEY, MANIFEST_KEY):
+        site = by_key.get(key)
+        if site is not None:
             return site.get("cdf") or {}
     return {}
 
