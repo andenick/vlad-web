@@ -13,5 +13,5 @@
       "arcname": "tables_catalog.parquet"
     }
   ],
-  "_note": "Paths are RELATIVE to the deploy-tree root. Until 2026-07-29 they were absolute workstation paths, which leaked a private directory tree into a public repo. build_bundle.py should emit relative paths; if it re-emits absolute ones, fix the generator, not just this file."
+  "_note": "Paths are RELATIVE to the deploy-tree root and must stay relative: an absolute path here would carry a build machine's directory layout into a public artifact. build_bundle.py must emit relative paths; if it ever emits an absolute one, fix the generator rather than this file."
 }

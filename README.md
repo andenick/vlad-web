@@ -52,8 +52,7 @@ It does **not** ship the large research artifacts:
 
 - **`app/data/leonid_slice.sqlite`** — the interactive Explorer slice. It is
   **built by `build_slice.py` from a Robert-DB research database that is not
-  included in this repository** (the canonical
-  `Projects/USSR/Technical/RobertDB/robertdb.sqlite`). The slice is a small,
+  included in this repository**. The slice is a small,
   honest projection of that database's table-level ingestion result. The site
   runs without it.
 - **`app/data/parquet/tables_catalog.csv`** — the full (~15 MB) row-level table
@@ -82,9 +81,9 @@ To (re)build the Explorer slice you need access to the Robert-DB research
 database (not in this repo):
 
 ```bash
-python build_slice.py --robertdb /path/to/Projects/USSR/Technical/RobertDB/robertdb.sqlite
+python build_slice.py --robertdb /path/to/robertdb.sqlite
 ```
 
 ## License
 
-MIT (provisional — final license pending decision **E-3**). See `LICENSE`.
+MIT (provisional — the final license is still being decided). See `LICENSE`.

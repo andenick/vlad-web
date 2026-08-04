@@ -1,6 +1,6 @@
 {
   "_provenance": {
-    "source": "<workspace>/USSR/Technical/_scratch/ANU_SERIES_INVENTORY.csv",
+    "source": "the project's Anu series inventory (ANU_SERIES_INVENTORY.csv)",
     "note": "Genuine corpus measurements clustered from the validated HDARP Knowledge Base. No values fabricated; no time series invented. Russian source-document titles are translated into English (display_name); the Russian original is preserved verbatim (original_label). See translations.json for the curated map.",
     "generated_by": "build_data.py",
     "translations": "translations.json"

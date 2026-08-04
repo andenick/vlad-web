@@ -1,7 +1,7 @@
 """Vlad — bake the public Robert-DB slice from the USSR Robert database.
 
 Reads the canonical per-project Robert database produced by the Robert Database
-Framework (``<workspace>/USSR/Technical/RobertDB/robertdb.sqlite``) and bakes a small,
+Framework (``robertdb.sqlite``) and bakes a small,
 read-only **public slice** the Vlad site serves:
 
     app/data/leonid_slice.sqlite     (stdlib sqlite3 at runtime — no duckdb dep)
@@ -28,7 +28,7 @@ copied or aggregated verbatim from the Robert database.
 
 Run (from deploy/vlad/):
     PYTHONIOENCODING=utf-8 python build_slice.py \
-        --robertdb /path/to/<workspace>/USSR/Technical/RobertDB/robertdb.sqlite
+        --robertdb /path/to/robertdb.sqlite
 """
 from __future__ import annotations
 
@@ -259,7 +259,7 @@ def build(robertdb: Path) -> dict:
         "robertdb_created_at": src_meta.get("created_at", ""),
         "project": src_meta.get("project", "USSR"),
         "project_code": src_meta.get("project_code", "USR"),
-        "source": "<workspace>/USSR/Technical/RobertDB/robertdb.sqlite "
+        "source": "Robert-DB research database (robertdb.sqlite) "
                   "(Robert Database Framework v1.0)",
         "n_enriched_tables": str(n_catalog),
         "n_concordances": str(len(conc_rows)),

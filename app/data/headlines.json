@@ -1,6 +1,6 @@
 {
   "_provenance": {
-    "source": "<workspace>/USSR/CAMPAIGN_STATUS.md (reconciled 2026-06-07) + Technical/ANU_PIPELINE_SCOPE.md",
+    "source": "the project's reconciled campaign-status surface (2026-06-07) and its Anu pipeline scope note",
     "note": "All figures transcribed verbatim from the project's canonical reconciled status surface. No values fabricated."
   },
   "project": {
@@ -25,7 +25,7 @@
   },
   "anu": {
     "status": "scoped (not yet built)",
-    "scope_doc": "Technical/ANU_PIPELINE_SCOPE.md",
+    "scope_doc": "the project's Anu pipeline scope note",
     "panel_capable_series": 108,
     "single_doc_sources": 158,
     "clusters": [
