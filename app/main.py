@@ -358,7 +358,7 @@ def api_richest() -> JSONResponse:
 # Robert-DB slice APIs — the honest table-level ingestion result
 # ---------------------------------------------------------------------------
 # Every row here is copied/aggregated verbatim from the canonical USSR Robert
-# database (Projects/USSR/Technical/RobertDB/robertdb.sqlite). The slice carries
+# database (robertdb.sqlite, not included here). The slice carries
 # the table-level CATALOG (metadata) of the ingestion — not observation values.
 
 def _require_slice() -> None:

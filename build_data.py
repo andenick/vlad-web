@@ -1,7 +1,7 @@
 """Build the Vlad site's curated data files from the REAL project artifacts.
 
 Sources (read-only, canonical):
-- Technical/_scratch/ANU_SERIES_INVENTORY.csv  (real series-cluster inventory)
+- ANU_SERIES_INVENTORY.csv  (real series-cluster inventory)
 - CAMPAIGN_STATUS.md headline numbers (transcribed into headlines.json by hand,
   with _provenance pointers).
 - translations.json  (curated English translations of the Russian source-document
@@ -35,7 +35,7 @@ from pathlib import Path
 # bundled in this public repo. Point USSR_PROJECT_DIR at a local checkout to
 # regenerate; the committed app/data/*.json are the build output.
 USSR = Path(os.environ.get("USSR_PROJECT_DIR", "research/USSR"))
-INV = USSR / "Technical" / "_scratch" / "ANU_SERIES_INVENTORY.csv"
+INV = USSR / "ANU_SERIES_INVENTORY.csv"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "app" / "data"
 TRANSLATIONS_PATH = ROOT / "translations.json"
@@ -169,7 +169,7 @@ def build_inventory(translations: dict, report: dict) -> dict:
 
     data = {
         "_provenance": {
-            "source": "<workspace>/USSR/Technical/_scratch/ANU_SERIES_INVENTORY.csv",
+            "source": "the project's Anu series inventory (ANU_SERIES_INVENTORY.csv)",
             "note": "Genuine corpus measurements clustered from the validated HDARP "
             "Knowledge Base. No values fabricated; no time series invented. "
             "Russian source-document titles are translated into English "
