@@ -9,6 +9,7 @@ env/
 # Secrets / local config
 .env
 .env.*
+!.env.example
 *.local
 
 # Large research artifacts (NOT shipped — see README "Data")
