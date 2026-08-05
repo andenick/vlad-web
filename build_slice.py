@@ -26,7 +26,7 @@ repo). What ships is the honest *catalog* of what was extracted: the result of t
 Robert-DB ingestion. No values, dates, names, or counts are invented — every row is
 copied or aggregated verbatim from the Robert database.
 
-Run (from deploy/vlad/):
+Run (from the repository root):
     PYTHONIOENCODING=utf-8 python build_slice.py \
         --robertdb /path/to/robertdb.sqlite
 """
@@ -36,6 +36,7 @@ import argparse
 import csv
 import datetime as _dt
 import io
+import os
 import re
 import sqlite3
 from pathlib import Path
@@ -45,11 +46,8 @@ APP_DATA = BASE / "app" / "data"
 SLICE_DB = APP_DATA / "leonid_slice.sqlite"
 PARQUET_DIR = APP_DATA / "parquet"
 
-# Default location of the canonical USSR Robert DB (relative to the Arcanum
-# workspace). Overridable with --robertdb.
-_DEFAULT_ROBERTDB = (
-    BASE.parents[4] / "Projects" / "USSR" / "Technical" / "RobertDB" / "robertdb.sqlite"
-)
+# Default location of the source database; override with --robertdb or ROBERTDB_PATH.
+_DEFAULT_ROBERTDB = Path(os.environ.get("ROBERTDB_PATH") or "robertdb.sqlite")
 
 # Enriched tiers count as "ingested table metadata recovered". Tier C is
 # mechanical-only (no human/agent-recovered title/units) — excluded from the
@@ -333,7 +331,8 @@ def _bake_downloads(dst: sqlite3.Connection) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Bake the Vlad public Robert-DB slice.")
     ap.add_argument("--robertdb", type=Path, default=_DEFAULT_ROBERTDB,
-                    help="Path to the USSR robertdb.sqlite")
+                    help="Path to the source robertdb.sqlite "
+                         "(default: $ROBERTDB_PATH, else ./robertdb.sqlite)")
     args = ap.parse_args()
     meta = build(args.robertdb)
     print("Baked Vlad slice:")

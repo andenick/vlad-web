@@ -153,7 +153,7 @@ _DERIVED = {
 _CATALOG: list[dict] = [
     # -- Robert-DB ingestion: enriched-table catalog (the headline result) -
     # kind="slice_file" -> served verbatim from data/parquet/<file>, baked by
-    # build_slice.py from the canonical USSR Robert database. Every value is
+    # build_slice.py from the source research database. Every value is
     # copied/aggregated verbatim from robertdb.sqlite — nothing is fabricated.
     {
         "id": "tables_catalog.csv",
@@ -370,12 +370,12 @@ What is NOT here (because it is not built)
   year x category x value panels is SCOPED, not constructed. The Cluster A fiscal
   pilot (1856-1990) is first in line. See vlad.heterodata.org/methodology.
 
-Also not shipped: the 4.4 GB HDARP knowledge base and ~33 GB of outputs. Those
-live in the project repository, not this compact showcase.
+Also not shipped: the 4.4 GB source knowledge base and ~33 GB of outputs. Those
+are held privately, not in this compact showcase.
 
-Sources: the canonical USSR Robert database (Robert Database Framework v1.0,
-robertdb.sqlite), the reconciled campaign-status record (2026-06-07), the Anu
-pipeline scoping document, and ANU_SERIES_INVENTORY.csv.
+Sources: the source research database (robertdb.sqlite), the reconciled
+campaign-status record (2026-06-07), the Anu pipeline scoping document, and
+ANU_SERIES_INVENTORY.csv.
 """
 
 

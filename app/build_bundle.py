@@ -20,7 +20,7 @@ HONEST SCOPE: the bundle ships the enriched-table CATALOG (per-table metadata) -
 NOT observation values. The on-page size label (ecosystem cdf.data.size) is derived
 from BUNDLE_MANIFEST.csv TOTAL, never hand-typed (the FN-3 lesson).
 
-Run from the deploy tree:  python app/build_bundle.py
+Run from the repository root:  python app/build_bundle.py
 """
 from __future__ import annotations
 
@@ -63,7 +63,8 @@ DICTIONARY: list[tuple[str, str]] = [
     ("verification_status", "Agent spot-check outcome (e.g. unverified / spot_checked_ok)."),
     ("confidence_score", "Enrichment confidence score (0-100)."),
     ("enrichment_tier", "Enrichment tier: A or B (agent-enriched; Tier-C mechanical-only excluded)."),
-    ("source_relpath", "Relative path of the source CSV within the project Knowledge_Base."),
+    ("source_relpath", "Relative path of the source CSV within the source "
+                       "knowledge-base extraction."),
     ("campaign", "Extraction batch/campaign id."),
 ]
 
@@ -100,8 +101,8 @@ PROVENANCE_ROWS = [
     ["bundle", "leonid_corpus_inventory"],
     ["contents", "Enriched-table catalog (metadata only, not observation values): "
                  "tables_catalog.csv + tables_catalog.parquet, 32,179 Tier-A/B tables"],
-    ["source", "Canonical USSR Robert database (Robert Database Framework), "
-               "robertdb.sqlite -> leonid_slice.sqlite (baked 2026-06-21)"],
+    ["source", "Source research database robertdb.sqlite -> published site slice "
+               "leonid_slice.sqlite (baked 2026-06-21)"],
     ["reconciled", "2026-06-07"],
     ["dpr", "2026-06-21"],
     ["refresh_cadence", "static one-off snapshot (no refresh)"],
