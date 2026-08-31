@@ -6,9 +6,9 @@ out of the empire's own statistical returns; Voytinsky spent a career compiling 
 publishing the figures. The site presents the Soviet statistical corpus through that
 lens: the argument and the arithmetic are the same job.
 
-Renamed from Leonid (2026-07-29).
+Renamed from Leonid (2026-07-29). See RENAME_NOTE.md.
 
-A faithful, curated overview of the document-extraction project:
+A faithful, curated overview of the HDARP knowledge-extraction project:
 - Landing/overview with real reconciled campaign numbers
 - The Anu data-construction roadmap (scoped flagship clusters)
 - A browsable explorer over the REAL series-cluster inventory, with every
@@ -26,9 +26,17 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import (
+    HTMLResponse,
+    JSONResponse,
+    PlainTextResponse,
+    RedirectResponse,
+    Response,
+)
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+
+from carson_telemetry import telemetry  # Carson Telemetry Standard §4 (Layer-3 usage events)
 
 from app import chrome  # Arcanum Site Kit (ASK) v1 — shared-chrome context processor
 from app import downloads  # Wave-3 /data + /code catalog (real corpus-inventory artifacts)
@@ -70,16 +78,12 @@ def _asset_ver(static_dir) -> str:
 
 app = FastAPI(title="Vlad - Soviet Statistical Corpus")
 
-# Carson telemetry (optional). The first-party Layer-3 usage-events middleware
-# lives in a separate package (github.com/andenick/carson-telemetry) and is NOT
-# bundled in this public repo. If it is installed, attach it; otherwise the app
-# runs fine without any analytics. Emits one usage_events row per request into a
-# shared SQLite DB at $CARSON_TELEMETRY_DB when present.
-try:
-    from carson_telemetry import telemetry
-    app.add_middleware(telemetry.ASGIMiddleware, service="vlad")
-except Exception:
-    pass
+# Carson telemetry (TELEMETRY_STANDARD.md §4) — Layer-3 usage events. Emits one
+# usage_events row per request (surface="rest"/"download") into the shared SQLite
+# DB at $CARSON_TELEMETRY_DB. service="vlad" tags every event for this site.
+# The pre-rename service="leonid" history lives in the leonid_leonid_telemetry
+# volume and is NOT migrated or relabelled — the dashboard reads both.
+app.add_middleware(telemetry.ASGIMiddleware, service="vlad")
 
 app.mount("/static", StaticFiles(directory=str(BASE / "static")), name="static")
 # context_processors=[chrome.ark_context] injects the ASK shared-chrome vars
@@ -276,36 +280,50 @@ def about(request: Request) -> HTMLResponse:
 # ---------------------------------------------------------------------------
 # Download routes — correct content-types per artifact format
 #
-# NOTE (rename, 2026-07-29): the artifact PATHS and FILENAMES deliberately keep the
-# `leonid_` prefix. They are the published contract — the ecosystem manifest's
-# cdf.data.href, llms.txt and the citation all point at them. Renaming them without
-# 301 aliases from the old paths would 404 the Research Triad's Data button, so the
-# artifact rename ships later, with the aliases and a bundle rebake.
+# RENAME (2026-07-30, POST_ROUTING_STEPS item 8): the artifact paths and filenames
+# now carry the `vlad_` prefix. The pre-rename `leonid_*` paths are kept as permanent
+# 301 aliases immediately below — every published link, every cached ecosystem.json
+# and the Research Triad's Data button on any stale manifest still resolve. Never
+# delete the aliases: they are the only thing keeping old citations alive.
 # ---------------------------------------------------------------------------
 
-@app.get("/api/download/leonid_corpus_inventory.zip")
+@app.get("/api/download/vlad_corpus_inventory.zip")
 def download_cdf_bundle() -> Response:
     """CDF Data-triad target: the reproducible catalog bundle (tables_catalog CSV +
     Parquet + data_dictionary + LICENSE + PROVENANCE), pre-built by build_bundle.py
     via the kit make_bundles.py. Bytes are identical to BUNDLE_MANIFEST.csv TOTAL, so
     the on-page size label matches. Declared BEFORE /api/download/{artifact_id} so the
     static path wins over the parametric route."""
-    p = DATA / "bundles" / "leonid_corpus_inventory.zip"
+    p = DATA / "bundles" / "vlad_corpus_inventory.zip"
     if not p.exists():
         raise HTTPException(status_code=404, detail="Data bundle not built.")
     return Response(
         content=p.read_bytes(), media_type="application/zip",
-        headers={"Content-Disposition": 'attachment; filename="leonid_corpus_inventory.zip"'},
+        headers={"Content-Disposition": 'attachment; filename="vlad_corpus_inventory.zip"'},
     )
 
 
-@app.get("/api/download/bulk/leonid_corpus_inventory.zip")
+@app.get("/api/download/bulk/vlad_corpus_inventory.zip")
 def download_bulk() -> Response:
     raw, media, fname = downloads.bulk_zip()
     return Response(
         content=raw, media_type=media,
         headers={"Content-Disposition": f'attachment; filename="{fname}"'},
     )
+
+
+# ---- pre-rename aliases (leonid_* -> vlad_*). Permanent 301s; do not remove. ----
+# Declared BEFORE /api/download/{artifact_id} so the static paths win over the
+# parametric route (an un-aliased leonid_* would otherwise 404 as "Unknown artifact").
+
+@app.get("/api/download/leonid_corpus_inventory.zip")
+def download_cdf_bundle_alias() -> RedirectResponse:
+    return RedirectResponse("/api/download/vlad_corpus_inventory.zip", status_code=301)
+
+
+@app.get("/api/download/bulk/leonid_corpus_inventory.zip")
+def download_bulk_alias() -> RedirectResponse:
+    return RedirectResponse("/api/download/bulk/vlad_corpus_inventory.zip", status_code=301)
 
 
 @app.get("/api/code/repro_bundle.zip")

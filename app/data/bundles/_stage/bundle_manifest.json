@@ -1,17 +1,16 @@
 {
-  "name": "leonid-corpus-inventory",
-  "license": "app/data/bundles/_stage/LICENSE",
-  "dictionary": "app/data/bundles/_stage/data_dictionary.csv",
-  "provenance": "app/data/bundles/_stage/PROVENANCE.csv",
+  "name": "vlad-corpus-inventory",
+  "license": "<local-path>",
+  "dictionary": "<local-path>",
+  "provenance": "<local-path>",
   "files": [
     {
-      "src": "app/data/parquet/tables_catalog.csv",
+      "src": "<local-path>",
       "arcname": "tables_catalog.csv"
     },
     {
-      "src": "app/data/parquet/tables_catalog.parquet",
+      "src": "<local-path>",
       "arcname": "tables_catalog.parquet"
     }
-  ],
-  "_note": "Paths are RELATIVE to the deploy-tree root. Until 2026-07-29 they were absolute workstation paths, which leaked a private directory tree into a public repo. build_bundle.py should emit relative paths; if it re-emits absolute ones, fix the generator, not just this file."
+  ]
 }

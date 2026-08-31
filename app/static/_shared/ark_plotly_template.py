@@ -1,4 +1,4 @@
-"""Arcanum Site Kit — ark_plotly_template.py (v1.1)
+"""Arcanum Site Kit — ark_plotly_template.py (v1.2)
 
 Shared Plotly theming for SERVER / Streamlit stacks (no DOM/CSS-var access).
 Mirrors ark-plotly.js: transparent backgrounds, accent-led colorway, light/dark
@@ -44,7 +44,27 @@ def ark_layout(dark: bool = True, accent: str = "#1565c0") -> dict:
     )
 
 
+def _dedupe_yaxis_titles(fig):
+    """Broken-/dual-axis y-title de-dup (F-9B-05). When a figure stacks subplots
+    (yaxis + yaxis2 ... on separate domains) and two y-axes carry the SAME title
+    string, Plotly renders them overlapping in the left margin as garbled doubled
+    text. Keep the shared title on the first axis and blank the duplicates so one
+    legible label remains; distinct per-panel titles are left untouched."""
+    seen: set[str] = set()
+    for key in sorted(k for k in fig.layout if k == "yaxis" or (k.startswith("yaxis") and k[5:].isdigit())):
+        ax = fig.layout[key]
+        txt = (getattr(ax.title, "text", None) or "").strip()
+        if not txt:
+            continue
+        if txt in seen:
+            ax.title.text = ""
+        else:
+            seen.add(txt)
+    return fig
+
+
 def apply(fig, dark: bool = True, accent: str = "#1565c0"):
     """Apply the Arcanum theme to a Plotly figure in place; returns it."""
     fig.update_layout(**ark_layout(dark, accent))
+    _dedupe_yaxis_titles(fig)
     return fig

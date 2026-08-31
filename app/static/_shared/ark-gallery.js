@@ -1,5 +1,5 @@
 /* =============================================================================
-   Arcanum Site Kit — ark-gallery.js — v1.0  (curated featured-chart gallery)
+   Arcanum Site Kit — ark-gallery.js — v1.1  (curated featured-chart gallery)
    Renders a responsive grid of FEATURED-chart cards FROM an approved, human-curated
    gallery manifest. The standardized "Chart Gallery" section every site can mount.
 
@@ -20,7 +20,7 @@
    (A) data-driven (preferred) — point a host element at a manifest URL:
          <section id="gallery" class="ark-gallery"
                   data-gallery-manifest="/site_data/gallery_manifest.json"></section>
-         <script>ArkGallery.mount("#gallery");</script>
+         <script>ArkGallery.mount("#gallery");<\/script>
        ArkGallery fetches the manifest, builds the cards (each containing a
        `.chart-embed[data-chart=KEY]` div), then re-runs the site's hydration so
        the new embeds load. Works with Lewis's existing /gallery page.
@@ -42,6 +42,33 @@
            "page": "/bop",                                       // where the chart lives (card link)
            "params": "?y0=1976&y1=2023" }                        // optional, forwarded to the embed
        ]
+     }
+
+   ── v1.1 (additive, backward compatible) ─────────────────────────────────────
+   Not every site renders its charts from a FastAPI `/api/chart/KEY` registry.
+   React/SPA sites (and any site with publication figures rendered offline) need
+   two more card kinds, so v1.1 adds them WITHOUT changing the v1.0 chart card:
+
+     * `items` is accepted as an alias for `charts` (some manifests are authored
+       by the gallery-construction skill, which emits `items`).
+     * `recommended: false` on an item SKIPS it. This lets one manifest carry the
+       full curation record (every candidate, with the reasoning for and against)
+       while rendering only the shortlist. Items with no `recommended` field
+       render — so v1.0 manifests are unaffected.
+     * card kinds, resolved in this order:
+         1. `chart_key`      → the v1.0 live chart embed (unchanged)
+         2. `image`          → a static figure card: <img> linked to `page`
+         3. `page`/`href`    → a deep-link card: no media, caption + link only
+                               (for live maps/dashboards that must NOT be
+                               re-embedded inside a gallery card)
+     * optional per-item `kicker` (a short label such as "Live view" or
+       "Figure") and `link_text` (overrides "View on page →").
+
+     {
+       "kind": "image",
+       "title": "…", "caption": "…",
+       "image": "/gallery/fig.png", "alt": "…",   // alt falls back to title
+       "page": "/sidewalks", "kicker": "Figure"
      }
    ============================================================================= */
 (function () {
@@ -84,9 +111,17 @@
   }
 
   function card(spec) {
+    var href = spec.page || spec.href || "";
     var fig = DOC.createElement("figure");
     fig.className = "ark-gallery-card";
+    if (!spec.chart_key && !spec.image) fig.className += " ark-gallery-card--link";
 
+    if (spec.kicker) {
+      var k = DOC.createElement("p");
+      k.className = "ark-gallery-card-kicker";
+      txt(k, spec.kicker);
+      fig.appendChild(k);
+    }
     if (spec.title) {
       var h = DOC.createElement("h3");
       h.className = "ark-gallery-card-title";
@@ -94,12 +129,36 @@
       fig.appendChild(h);
     }
 
-    // ONE chart per card — the site's standard live embed (hydrated downstream)
-    var embed = DOC.createElement("div");
-    embed.className = "chart-embed ark-gallery-chart";
-    embed.setAttribute("data-chart", String(spec.chart_key || ""));
-    if (spec.params) embed.setAttribute("data-params", String(spec.params).replace(/&/g, "&amp;"));
-    fig.appendChild(embed);
+    if (spec.chart_key) {
+      // ONE chart per card — the site's standard live embed (hydrated downstream)
+      var embed = DOC.createElement("div");
+      embed.className = "chart-embed ark-gallery-chart";
+      embed.setAttribute("data-chart", String(spec.chart_key));
+      if (spec.params) embed.setAttribute("data-params", String(spec.params).replace(/&/g, "&amp;"));
+      fig.appendChild(embed);
+    } else if (spec.image) {
+      // Static figure card — ONE figure per card, linked to the page it came from.
+      var media = DOC.createElement("div");
+      media.className = "ark-gallery-card-media";
+      var img = DOC.createElement("img");
+      img.className = "ark-gallery-img";
+      img.src = String(spec.image);
+      img.alt = String(spec.alt || spec.title || "");
+      img.setAttribute("loading", "lazy");
+      img.setAttribute("decoding", "async");
+      if (href) {
+        var wrap = DOC.createElement("a");
+        wrap.href = String(href);
+        wrap.className = "ark-gallery-img-link";
+        wrap.appendChild(img);
+        media.appendChild(wrap);
+      } else {
+        media.appendChild(img);
+      }
+      fig.appendChild(media);
+    }
+    // else: deep-link card — deliberately NO media. A live map/dashboard is not
+    // re-embedded inside a gallery card; the card sends you to the real surface.
 
     var cap = DOC.createElement("figcaption");
     cap.className = "ark-gallery-card-caption";
@@ -108,11 +167,11 @@
       txt(c, spec.caption);
       cap.appendChild(c);
     }
-    if (spec.page) {
+    if (href) {
       var a = DOC.createElement("a");
       a.className = "ark-gallery-card-link";
-      a.href = String(spec.page);
-      txt(a, "View on page →");
+      a.href = String(href);
+      txt(a, spec.link_text || "View on page →");
       cap.appendChild(a);
     }
     fig.appendChild(cap);
@@ -146,7 +205,13 @@
 
     var grid = DOC.createElement("div");
     grid.className = "ark-gallery-grid";
-    var charts = manifest.charts || [];
+    // v1.1: `items` is an accepted alias for `charts`; `recommended:false` skips
+    // an item, so one manifest can hold the whole curation record and render the
+    // shortlist. A card needs SOMETHING to show or somewhere to go.
+    var charts = (manifest.charts || manifest.items || []).filter(function (spec) {
+      return spec && spec.recommended !== false &&
+        (spec.chart_key || spec.image || spec.page || spec.href);
+    });
     if (!charts.length) {
       var empty = DOC.createElement("p");
       empty.className = "ark-gallery-pending";
@@ -154,7 +219,7 @@
       host.appendChild(empty);
       return host;
     }
-    charts.forEach(function (spec) { if (spec && spec.chart_key) grid.appendChild(card(spec)); });
+    charts.forEach(function (spec) { grid.appendChild(card(spec)); });
     host.appendChild(grid);
 
     hydrateEmbeds(grid);

@@ -1,18 +1,18 @@
 /* =============================================================================
    Arcanum Site Kit — ark-downloads.js — v1.1
    ONE download-button renderer for every site. Renders a uniform row of links
-   for whatever formats a chart/table exposes: csv, xlsx, json, parquet, bundle.
+   for whatever formats a chart/table exposes: csv, xlsx, parquet, bundle.
    Fixes the class of bug where a `bundle` (or any non-csv) key rendered no link.
 
    Usage:
-     container.appendChild(ArkDownloads.buttons({csv:"/api/x.csv", json:"/api/x.json", bundle:"/api/x.zip"}));
+     container.appendChild(ArkDownloads.buttons({csv:"/api/x.csv", parquet:"/api/x.parquet", bundle:"/api/x.zip"}));
      // or client-side data -> CSV button (no backend needed, e.g. React/Streamlit-injected):
      container.appendChild(ArkDownloads.csvButton(rows, "myfile"));   // rows = array of objects
    ============================================================================= */
 (function () {
   "use strict";
   var DOC = document;
-  // JSON intentionally absent — DNA DOWNLOAD_AND_FORMATS_STANDARD allows CSV/XLSX/Parquet only.
+  // JSON intentionally absent — the download-formats rule allows CSV/XLSX/Parquet only.
   var LABEL = { csv: "CSV", xlsx: "XLSX", parquet: "Parquet", bundle: "Bundle (.zip)", zip: ".zip", code: "Code", data: "Data" };
   var ORDER = ["csv", "xlsx", "parquet", "bundle", "zip", "data", "code"];
 
@@ -28,7 +28,7 @@
       var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
     keys.forEach(function (k) {
-      if (!map[k] || k === "json") return;  // JSON is not an allowed download format (DNA standard)
+      if (!map[k] || k === "json") return;  // JSON is not an allowed download format (download-formats rule)
       var a = DOC.createElement("a");
       a.className = "ark-btn ark-btn-sm"; a.href = map[k];
       a.setAttribute("download", ""); a.textContent = LABEL[k] || k.toUpperCase();

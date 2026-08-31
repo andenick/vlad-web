@@ -1,6 +1,6 @@
 /* =============================================================================
    Arcanum Site Kit — ark-table.js — v1.0  (responsive narrative tables)
-   DNA TABLE_RENDERING_STANDARD: a table too wide to render inline must NOT
+   Table-rendering rule: a table too wide to render inline must NOT
    horizontally-scroll as a mystery — it reflows to label-stacked cards at narrow
    widths. Auto-enhances narrative tables (in .ark-prose / .prose) and any table
    opted-in via [data-arktable] or .ark-table:

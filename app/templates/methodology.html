@@ -88,7 +88,7 @@
       (<code>Projects/USSR/Technical/RobertDB/robertdb.sqlite</code>). That run recovered
       honest, per-table metadata for tens of thousands of extracted tables and is what the
       <a href="/explorer">Explore</a> and <a href="/charts">Charts</a> pages serve. The site
-      ships a compact public <b>slice</b> (<code>leonid_slice.sqlite</code>, baked by
+      ships a compact public <b>slice</b> (<code>vlad_slice.sqlite</code>, baked by
       <code>build_slice.py</code>) carrying one row per <b>agent-enriched</b> (Tier-A/B)
       table with: the table's English title + Russian original, <b>units</b>,
       <b>geography</b>, <b>period coverage</b> (+ parsed start year), a <b>topic</b> from the
@@ -205,10 +205,10 @@
           <td class="mono">CAMPAIGN_STATUS.md</td></tr>
       <tr><td><a href="/explorer">Explore</a></td>
           <td>Enriched-table catalog + year-series families</td>
-          <td class="mono">robertdb.sqlite → leonid_slice.sqlite (build_slice.py)</td></tr>
+          <td class="mono">robertdb.sqlite → vlad_slice.sqlite (build_slice.py)</td></tr>
       <tr><td><a href="/charts">Charts</a></td>
           <td>Tables by topic / decade / geography / quality</td>
-          <td class="mono">leonid_slice.sqlite agg_* (Robert DB)</td></tr>
+          <td class="mono">vlad_slice.sqlite agg_* (Robert DB)</td></tr>
       <tr><td><a href="/data">Data</a></td>
           <td>Catalog + aggregates + 266-cluster inventory</td>
           <td class="mono">parquet/*.csv · inventory.json · headlines.json</td></tr>

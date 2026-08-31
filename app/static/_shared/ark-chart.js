@@ -1,6 +1,6 @@
 /* =============================================================================
    Arcanum Site Kit — ark-chart.js — v1.0  (single chart entry point)
-   Makes the DNA Universal Graph Contract true BY CONSTRUCTION for every site:
+   Makes the Universal Graph Contract true BY CONSTRUCTION for every site:
      - a top-right "Download CSV" on every chart
      - the standardized client-side transform cluster (reindex / YoY / rolling /
        share-of-100 / log) — recomputed IN-BROWSER, never server compute
@@ -83,9 +83,15 @@
 
   function layoutFor(kind, layoutExtra) {
     var lay = {}; for (var k in (layoutExtra || {})) lay[k] = layoutExtra[k];
-    // DNA Universal Graph Contract: legend ALWAYS below — drop any per-figure legend
+    // Universal Graph Contract: legend ALWAYS below — drop any per-figure legend
     // override so the kit default (orientation:h, below the plot) wins everywhere.
     delete lay.legend;
+    // Universal Graph Contract: the title is rendered ONCE, by ArkChart, as HTML in
+    // .ark-chart-head (see spec.title below). A caller that also leaves `title` in its
+    // layout would get a SECOND, in-SVG Plotly title over the same string — the duplicate
+    // -title defect. Strip it here so one chart == one title BY CONSTRUCTION, rather than
+    // relying on every call site to remember `delete layout.title`.
+    delete lay.title;
     if (kind === "log") { lay.yaxis = Object.assign({}, lay.yaxis, { type: "log" }); }
     return lay;
   }

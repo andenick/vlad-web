@@ -4,7 +4,7 @@ Reads the canonical per-project Robert database produced by the Robert Database
 Framework (``<workspace>/USSR/Technical/RobertDB/robertdb.sqlite``) and bakes a small,
 read-only **public slice** the Vlad site serves:
 
-    app/data/leonid_slice.sqlite     (stdlib sqlite3 at runtime — no duckdb dep)
+    app/data/vlad_slice.sqlite     (stdlib sqlite3 at runtime — no duckdb dep)
     app/data/parquet/*.parquet       (baked Parquet downloads — no pyarrow at runtime)
     app/data/parquet/*.csv           (baked CSV downloads)
 
@@ -42,7 +42,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 APP_DATA = BASE / "app" / "data"
-SLICE_DB = APP_DATA / "leonid_slice.sqlite"
+SLICE_DB = APP_DATA / "vlad_slice.sqlite"
 PARQUET_DIR = APP_DATA / "parquet"
 
 # Default location of the canonical USSR Robert DB (relative to the Arcanum

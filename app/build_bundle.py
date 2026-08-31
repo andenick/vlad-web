@@ -2,19 +2,17 @@
 # -*- coding: utf-8 -*-
 """build_bundle.py -- assemble Vlad's public catalog bundle (CDF Data-triad target).
 
-RENAME NOTE (leonid -> vlad, 2026-07-29): the artifact BASENAMES below deliberately
-keep the ``leonid_`` prefix, and the bundle's LICENSE/PROVENANCE citation still reads
-``https://leonid.heterodata.org``. That is correct pre-routing, not an oversight: the
-download paths are the published contract (the ecosystem manifest's cdf.data.href,
-llms.txt and the citation all point at them), ``vlad.heterodata.org`` does not resolve
-yet so citing it would cite nothing, and rebuilding the bundle to change those strings
-changes its byte size -- which the on-page size label is derived from. The artifact
-rename ships later, together with 301 aliases from the old paths and a bundle rebake.
+RENAME (leonid -> vlad) COMPLETED 2026-07-30, POST_ROUTING_STEPS item 8: the artifact
+basenames carry the ``vlad_`` prefix and the LICENSE/PROVENANCE citation reads
+``https://vlad.heterodata.org``. The pre-rename ``leonid_*`` download paths survive as
+permanent 301 aliases in ``app/main.py``; do not remove them. Because a rebake changes
+the byte size, ``cdf.data.size`` in the canonical ecosystem.json MUST be re-derived
+from BUNDLE_MANIFEST.csv TOTAL after every run — never hand-typed (the FN-3 lesson).
 
 Stages the required LICENSE + data_dictionary.csv (from the Robert-DB slice
 ``tables_catalog`` schema) + PROVENANCE.csv, writes a bundle_manifest.json, and
 invokes the kit's make_bundles.py to produce a reproducible
-``leonid_corpus_inventory.zip`` + BUNDLE_MANIFEST.csv under ``app/data/bundles/``.
+``vlad_corpus_inventory.zip`` + BUNDLE_MANIFEST.csv under ``app/data/bundles/``.
 
 HONEST SCOPE: the bundle ships the enriched-table CATALOG (per-table metadata) --
 NOT observation values. The on-page size label (ecosystem cdf.data.size) is derived
@@ -26,7 +24,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -37,9 +34,8 @@ PARQUET = DATA / "parquet"                         # baked slice exports (csv + 
 BUNDLES = DATA / "bundles"
 STAGE = BUNDLES / "_stage"
 
-# Kit make_bundles.py (canonical tool; lives in the private Arcanum Site Kit,
-# not bundled here). Override with ARCANUM_SITE_KIT_TOOLS to regenerate the bundle.
-KIT_TOOLS = Path(os.environ.get("ARCANUM_SITE_KIT_TOOLS", "site-kit/tools"))
+# Kit make_bundles.py (canonical tool).
+KIT_TOOLS = Path("<local-path>")
 
 # Column dictionary for tables_catalog (the enriched-table catalog).
 DICTIONARY: list[tuple[str, str]] = [
@@ -76,7 +72,7 @@ https://creativecommons.org/licenses/by/4.0/
 You are free to share and adapt this material for any purpose, including
 commercially, provided you give appropriate credit.
 
-Attribution: Anderson, N. (2026). Leonid. https://leonid.heterodata.org.
+Attribution: Anderson, N. (2026). Vlad. https://vlad.heterodata.org.
 
 WHAT THIS BUNDLE IS
 This is the honest table-level CATALOG (per-table metadata) of the Imperial Russian
@@ -97,11 +93,11 @@ Underlying source statistics are Imperial Russian / Soviet official publications
 
 PROVENANCE_ROWS = [
     ["field", "value"],
-    ["bundle", "leonid_corpus_inventory"],
+    ["bundle", "vlad_corpus_inventory"],
     ["contents", "Enriched-table catalog (metadata only, not observation values): "
                  "tables_catalog.csv + tables_catalog.parquet, 32,179 Tier-A/B tables"],
     ["source", "Canonical USSR Robert database (Robert Database Framework), "
-               "robertdb.sqlite -> leonid_slice.sqlite (baked 2026-06-21)"],
+               "robertdb.sqlite -> vlad_slice.sqlite (baked 2026-06-21)"],
     ["reconciled", "2026-06-07"],
     ["dpr", "2026-06-21"],
     ["refresh_cadence", "static one-off snapshot (no refresh)"],
@@ -109,7 +105,7 @@ PROVENANCE_ROWS = [
                     "preserved in title_raw"],
     ["encoding", "UTF-8 (Cyrillic verbatim)"],
     ["license", "CC BY 4.0"],
-    ["citation", "Anderson, N. (2026). Leonid. https://leonid.heterodata.org."],
+    ["citation", "Anderson, N. (2026). Vlad. https://vlad.heterodata.org."],
 ]
 
 
@@ -145,7 +141,7 @@ def main() -> int:
     lic_path.write_text(LICENSE_TEXT, encoding="utf-8", newline="\n")
 
     manifest = {
-        "name": "leonid-corpus-inventory",
+        "name": "vlad-corpus-inventory",
         "license": str(lic_path),
         "dictionary": str(dict_path),
         "provenance": str(prov_path),
@@ -157,7 +153,7 @@ def main() -> int:
     manifest_path = STAGE / "bundle_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-    out_zip = BUNDLES / "leonid_corpus_inventory.zip"
+    out_zip = BUNDLES / "vlad_corpus_inventory.zip"
     rc = subprocess.run(
         [sys.executable, str(KIT_TOOLS / "make_bundles.py"),
          "--manifest", str(manifest_path), "--out", str(out_zip)],

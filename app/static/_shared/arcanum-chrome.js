@@ -8,9 +8,9 @@
    Usage (any stack):
      <script>
        window.ARK_CONFIG = {
-         site_key: "volcker",                  // must match an ecosystem.json site.key
-         accent:   "#b8860b",                  // optional; theme CSS usually sets this
-         accent_soft: "#3a2e10",               // optional
+         site_key: "lewis",                    // must match an ecosystem.json site.key
+         accent:   "#dc2626",                  // optional; theme CSS usually sets this
+         accent_soft: "#3a1414",               // optional
          nav: [                                 // per-site nav (blueprint vocabulary)
            { label: "Explore", href: "/explore" },
            { label: "Data",    href: "/data" },
@@ -22,8 +22,8 @@
          ecosystem_url: "/static/_shared/ecosystem.json", // where to fetch the manifest
          ecosystem: {...}                       // OR embed the manifest object directly (offline-safe)
        };
-     </script>
-     <script src="/static/_shared/arcanum-chrome.js" defer></script>
+     <\/script>
+     <script src="/static/_shared/arcanum-chrome.js" defer><\/script>
 
    If JS is off, nothing breaks: the static partials remain. If a <details
    class="ark-switcher"> already exists (server-rendered), this only populates
@@ -202,7 +202,7 @@
     if (CFG.dpr_url) {
       kids.push(sep(), el("a", { href: CFG.dpr_url, text: "Provenance" }));
     }
-    // EDUCATIONAL_DISCLAIMER_STANDARD.md placement #1 (site-wide footer). Default-on;
+    // Educational disclaimer, placement #1 (site-wide footer). Default-on;
     // per-site opt-out via CFG.disclaimer === false. Single-source with the Jinja partial.
     var footKids = [];
     if (CFG.disclaimer !== false) {
@@ -218,7 +218,7 @@
     return el("footer", { class: "ark-footer" }, footKids);
   }
 
-  // Canonical educational-disclaimer text (EDUCATIONAL_DISCLAIMER_STANDARD.md).
+  // Canonical educational-disclaimer text.
   var DISCLAIMER_TEXT =
     "The data on this site is reconstructed for research transparency and education. " +
     "It may lag official revisions or contain reconstruction error, and it is not a " +
@@ -374,4 +374,18 @@
   function init() { getEcosystem(function (eco) { enhance(eco || (CFG.ecosystem || {})); }); }
   if (DOC.readyState === "loading") DOC.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+// Author attribution (policy 2026-08-05, G-CFF resolution): every Arcanum Research
+// site links to the author's site via header data; personal details live ONLY at
+// nickanderson.us. See Technical/CANONICAL_SOURCES.md "Author identity policy".
+(function () {
+  try {
+    if (!document.querySelector('link[rel="author"]')) {
+      var l = document.createElement('link');
+      l.rel = 'author';
+      l.href = 'https://www.nickanderson.us/';
+      document.head.appendChild(l);
+    }
+  } catch (e) { /* attribution is best-effort; never break the page */ }
 })();

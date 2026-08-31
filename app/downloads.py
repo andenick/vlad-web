@@ -1,13 +1,12 @@
 """Vlad — download catalog + serializers (Wave-3 /data + /code support).
 
-RENAME NOTE (leonid -> vlad, 2026-07-29): the artifact BASENAMES below deliberately
-keep the ``leonid_`` prefix, and the bundle's LICENSE/PROVENANCE citation still reads
-``https://leonid.heterodata.org``. That is correct pre-routing, not an oversight: the
-download paths are the published contract (the ecosystem manifest's cdf.data.href,
-llms.txt and the citation all point at them), ``vlad.heterodata.org`` does not resolve
-yet so citing it would cite nothing, and rebuilding the bundle to change those strings
-changes its byte size -- which the on-page size label is derived from. The artifact
-rename ships later, together with 301 aliases from the old paths and a bundle rebake.
+RENAME (leonid -> vlad) COMPLETED 2026-07-30, POST_ROUTING_STEPS item 8: the artifact
+basenames below now carry the ``vlad_`` prefix and the bundle's LICENSE/PROVENANCE
+citation reads ``https://vlad.heterodata.org``. The pre-rename ``leonid_*`` download
+paths survive as permanent 301 aliases in ``app/main.py`` so every published link and
+any stale cached ecosystem.json still resolves — do not remove those aliases. The
+on-page size label is re-derived from BUNDLE_MANIFEST.csv TOTAL after every rebake and
+is never hand-typed (the FN-3 lesson).
 
 Pure-stdlib (no pandas/pyarrow) to match the slim FastAPI stack. **Every byte
 served here is REAL corpus-inventory metadata** — either a file verbatim from
@@ -19,7 +18,7 @@ Crucially: **no harmonized economic SERIES are shipped, because none are built
 yet.** The Anu data-construction pipeline is scoped, not constructed (see
 ``ANU_PIPELINE_SCOPE.md`` / the Methodology page). What IS real — and offered
 here — is the corpus inventory: per-cluster document counts, year spans and
-extracted-table counts measured off the validated document-extraction knowledge base.
+extracted-table counts measured off the validated HDARP knowledge base.
 
 Public API
 ----------
@@ -314,8 +313,8 @@ def _download_filename(art: dict) -> str:
     if art["kind"] == "raw":
         return Path(art["path"]).name
     if art["kind"] == "slice_file":
-        return f"leonid_{Path(art['path']).name}"
-    return f"leonid_{art['id']}".replace("_csv", "") + ".csv"
+        return f"vlad_{Path(art['path']).name}"
+    return f"vlad_{art['id']}".replace("_csv", "") + ".csv"
 
 
 def render_artifact(art: dict) -> tuple[bytes, str, str]:
@@ -342,26 +341,26 @@ The validated knowledge base was ingested by the Robert Database Framework v1.0
 into a canonical per-project SQLite database. These files are the honest catalog
 of WHAT WAS EXTRACTED (per-table metadata -- NOT the cell/observation values):
 
-  leonid_tables_catalog.csv          one row per agent-enriched (Tier-A/B) table:
+  vlad_tables_catalog.csv          one row per agent-enriched (Tier-A/B) table:
                                      title (EN + RU), units, geography, period,
                                      start_year, topic + geo facet (taxonomy),
                                      two-axis quality (obs_status x V/H/L/R/X),
                                      confidence, dimensions, source document.
-  leonid_tables_catalog.parquet      same, as Apache Parquet.
-  leonid_concordances_catalog.csv    175 curated year-series families (linked
+  vlad_tables_catalog.parquet      same, as Apache Parquet.
+  vlad_concordances_catalog.csv    175 curated year-series families (linked
                                      tables across years -> would-be panels).
-  leonid_agg_tables_by_topic.csv     enriched-table counts by taxonomy topic.
-  leonid_agg_tables_by_decade.csv    enriched-table counts by start decade.
-  leonid_agg_tables_by_geography.csv enriched-table counts by geographic level.
-  leonid_agg_quality_two_axis.csv    the Robert two-axis quality cross-tab.
+  vlad_agg_tables_by_topic.csv     enriched-table counts by taxonomy topic.
+  vlad_agg_tables_by_decade.csv    enriched-table counts by start decade.
+  vlad_agg_tables_by_geography.csv enriched-table counts by geographic level.
+  vlad_agg_quality_two_axis.csv    the Robert two-axis quality cross-tab.
 
 Part 2 — Corpus inventory (per-cluster measurements)
 ----------------------------------------------------
   anu_series_inventory.csv      full 266-cluster inventory (one row per cluster)
-  leonid_panels.csv             panel-capable clusters (flat CSV)
-  leonid_richest.csv            richest-by-tables clusters (flat CSV)
-  leonid_project_totals.csv     every headline count + an explicit scope tag
-  leonid_anu_clusters.csv       the 5 flagship Anu targets (A-E) -- SCOPE/ROADMAP
+  vlad_panels.csv             panel-capable clusters (flat CSV)
+  vlad_richest.csv            richest-by-tables clusters (flat CSV)
+  vlad_project_totals.csv     every headline count + an explicit scope tag
+  vlad_anu_clusters.csv       the 5 flagship Anu targets (A-E) -- SCOPE/ROADMAP
 
 What is NOT here (because it is not built)
 ------------------------------------------
@@ -390,7 +389,7 @@ def bulk_zip() -> tuple[bytes, str, str]:
                 continue
             zf.writestr(_download_filename(art), data)
         zf.writestr("README.txt", _BULK_README.encode("utf-8"))
-    return buf.getvalue(), MEDIA["zip"], "leonid_corpus_inventory.zip"
+    return buf.getvalue(), MEDIA["zip"], "vlad_corpus_inventory.zip"
 
 
 _REPRO_README = """Vlad — site reproduction bundle
@@ -461,7 +460,7 @@ def repro_bundle_zip() -> tuple[bytes, str, str]:
     """Zip the real app source (+ data) so the site is reproducible from disk.
 
     Includes ``build_slice.py`` (at the deploy root, one level above app/), the
-    slice-build code that produces ``leonid_slice.sqlite`` from the canonical USSR
+    slice-build code that produces ``vlad_slice.sqlite`` from the canonical USSR
     Robert database — the "Download the Code" triad target per the CDF brief."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -480,4 +479,4 @@ def repro_bundle_zip() -> tuple[bytes, str, str]:
                 if p.exists():
                     zf.write(p, f"app/data/{art['path']}")
         zf.writestr("README.txt", _REPRO_README.encode("utf-8"))
-    return buf.getvalue(), MEDIA["zip"], "leonid_site_repro.zip"
+    return buf.getvalue(), MEDIA["zip"], "vlad_site_repro.zip"

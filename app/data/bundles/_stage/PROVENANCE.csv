@@ -1,11 +1,11 @@
 field,value
-bundle,leonid_corpus_inventory
+bundle,vlad_corpus_inventory
 contents,"Enriched-table catalog (metadata only, not observation values): tables_catalog.csv + tables_catalog.parquet, 32,179 Tier-A/B tables"
-source,"Canonical USSR Robert database (Robert Database Framework), robertdb.sqlite -> leonid_slice.sqlite (baked 2026-06-21)"
+source,"Canonical USSR Robert database (Robert Database Framework), robertdb.sqlite -> vlad_slice.sqlite (baked 2026-06-21)"
 reconciled,2026-06-07
 dpr,2026-06-21
 refresh_cadence,static one-off snapshot (no refresh)
 translation,Source titles translated to English at build time; Russian original preserved in title_raw
 encoding,UTF-8 (Cyrillic verbatim)
 license,CC BY 4.0
-citation,"Anderson, N. (2026). Leonid. https://leonid.heterodata.org."
+citation,"Anderson, N. (2026). Vlad. https://vlad.heterodata.org."

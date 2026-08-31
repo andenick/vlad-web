@@ -40,7 +40,7 @@
      (handy for short one-liners; <pre> children are preferred for real chunks.)
 
    Exposed as window.ArkCode = { enhance }.  Load anywhere after the body markup
-   (defer is fine):  <script defer src="/static/_shared/ark-code.js?v={{ asset_ver }}"></script>
+   (defer is fine):  <script defer src="/static/_shared/ark-code.js?v={{ asset_ver }}"><\/script>
    ============================================================================= */
 (function () {
   "use strict";

@@ -1,16 +1,23 @@
 /* =============================================================================
-   Arcanum Site Kit — ark-track.js — v1.1
-   Tiny FIRST-PARTY usage beacon for stacks that don't emit a pageview event
-   server-side (Streamlit, React/SPA, static sites).
-   Sends ONE pageview event {site, path, ref, ts} to a same-origin (or
-   configured) endpoint. No cookies, no PII, no third party. Respects DNT.
+   Arcanum Site Kit — ark-track.js — v2.0.1
+   Tiny FIRST-PARTY usage beacon for static / SPA sites with no backend
+   middleware. Sends ONE pageview event {site, path, ref, ts} to a same-origin
+   (or configured) endpoint. No cookies, no PII, no third party. Respects DNT.
 
-   Usage:
-     <script>window.ARK_TRACK = { site:"heterodata", endpoint:"/__track" };</script>
-     <script src="/_shared/ark-track.js" defer></script>
-   The endpoint is a first-party telemetry endpoint fronted by the site. If the
-   site has no backend (pure static), point `endpoint` at your own collector
-   hostname.
+   Usage (the closing tags below are written `<\/script>` ON PURPOSE — see note):
+     <script>window.ARK_TRACK = { site:"heterodata", endpoint:"/__track" };<\/script>
+     <script src="/_shared/ark-track.js" defer><\/script>
+   The endpoint is fronted by the site. If the site has no backend (pure
+   static), point `endpoint` at your own first-party collector hostname.
+
+   DO NOT "tidy" the `<\/script>` sequences above back into a bare closing tag.
+   Some sites INLINE this file into a <script> element rather than linking it
+   (hmda does, via Streamlit components.html). An HTML parser does not understand
+   JS comments: it ends the <script> element at the first literal closing tag it
+   sees, which truncated this file mid-comment and orphaned the IIFE below — the
+   beacon never ran and hmda recorded zero pageviews from its first day until
+   2026-07-30. Escaping the slash is inert inside a JS comment and makes that
+   class of truncation structurally impossible for every site that inlines us.
    ============================================================================= */
 (function () {
   "use strict";
@@ -27,17 +34,18 @@
       ref: document.referrer ? new URL(document.referrer, location.href).hostname : "",
       ts: Math.floor(Date.now() / 1000) // server re-stamps; client ts is advisory
     });
-    // CORS (v1.2 fix): the shared collector answers with
-    // `Access-Control-Allow-Origin: *`, which browsers REJECT for any
-    // credentialed request. navigator.sendBeacon ALWAYS sends credentials
-    // (cookies) and offers no way to omit them, so a cross-origin beacon from a
-    // static site (nickanderson, hmda) is silently blocked — zero telemetry.
-    // Prefer a keepalive fetch with credentials:"omit" + mode:"cors" (same
-    // fire-and-forget survival as sendBeacon, but wildcard-CORS compatible); the
-    // collector handles the application/json preflight (do_OPTIONS). Only fall
-    // back to sendBeacon where fetch is unavailable (same-origin still delivers).
-    if (window.fetch) {
-      fetch(endpoint, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true, mode: "cors", credentials: "omit" }).catch(function () {});
+    // Cross-origin?  sendBeacon always sends credentials:"include"; a wildcard
+    // `ACAO: *` collector forbids that → the browser drops the beacon (the CORS
+    // bug that killed telemetry on this cross-origin author-anchor deploy).
+    // v2.0.1 fix: for a cross-origin endpoint use fetch keepalive with
+    // credentials:"omit" (allowed against `ACAO: *`); same-origin still prefers
+    // sendBeacon.  keepalive lets the request survive the page unload.
+    var crossOrigin = true;
+    try { crossOrigin = (new URL(endpoint, location.href)).origin !== location.origin; } catch (e) {}
+    if (!crossOrigin && navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+    } else if (window.fetch) {
+      fetch(endpoint, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true, credentials: "omit", mode: "cors" }).catch(function () {});
     } else if (navigator.sendBeacon) {
       navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
     }

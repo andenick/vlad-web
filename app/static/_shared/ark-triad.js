@@ -2,7 +2,7 @@
    Arcanum Site Kit — ark-triad.js — v2.0  (the Research Triad + Action Footer)
    Dependency-free, no external calls (offline rule). Progressive enhancement.
 
-   Hydrates the "Code & Data First" surfaces (CODE_DATA_FIRST_STANDARD.md):
+   Hydrates the "Code & Data First" surfaces:
      • every [data-ark-triad] row (hero triad + the compact triad in the footer)
      • the footer "Website source" button   ([data-cdf-repo])
      • the footer "Cite this site" button    ([data-cdf-cite])
@@ -108,7 +108,7 @@
     var fmts = fmtList(d.formats, FORMAT_LABELS).join(", ");
     if (d.size) parts.push(fmts ? d.size + " · " + fmts : d.size);
     else if (fmts) parts.push(fmts);
-    if (d.bulk && d.bulk.size) parts.push("bulk " + d.bulk.size + " →");   // freenic two-tier pattern
+    if (d.bulk && d.bulk.size) parts.push("bulk " + d.bulk.size + " →");   // two-tier bulk-download pattern
     return parts.join(" · ");
   }
   function codeSub(c) {
@@ -123,7 +123,11 @@
   /* ---- triad hydration ---------------------------------------------------- */
   function fillTriad(row, cdf) {
     if (!cdf) return false;
+    // cdf.data may be a single object OR a list of bundles (kit schema v3, see
+    // tools/make_llms_txt.py). The triad shows ONE primary Data button, so take the
+    // first entry; the remaining entries are agent-facing and ride in llms.txt.
     var data = cdf.data, code = cdf.code, outputs = cdf.outputs;
+    if (Array.isArray(data)) data = data[0];
     if (!data || !code || !outputs || !data.href || !code.href || !outputs.href) return false;
 
     function set(kind, href, sub) {

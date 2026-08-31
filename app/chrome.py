@@ -34,15 +34,6 @@ SITE_TITLE: str = "Vlad"          # display name next to the Arcanum brand
 SITE_HOME: str = "/"              # what the site title links to
 DPR_URL: str = "/methodology"     # Vlad's provenance / construction-DPR page (footer link)
 
-# The ecosystem.json entry this site is currently SERVED BY. During the leonid -> vlad
-# rename the canonical manifest still carries the ``leonid`` entry, because flipping it
-# before vlad.heterodata.org resolves would point every switcher in the estate at an
-# NXDOMAIN (the D-21 lesson). So the CDF lookup below tries SITE_KEY first and falls
-# back to this key. When MANIFEST_FLIP_STAGED.json is applied (POST_ROUTING_STEPS.md)
-# the manifest gains ``vlad``, SITE_KEY matches directly, and this fallback goes dead —
-# it can then be deleted. Until then it is what keeps the Research Triad rendering.
-MANIFEST_KEY: str = "leonid"
-
 # Blueprint nav vocabulary. Vlad now serves the REAL Robert-DB ingestion of the
 # USSR corpus: the Explore page is a table-level browser over the enriched-table
 # catalog (English/Russian title, units, geography, period, taxonomy, two-axis
@@ -96,16 +87,10 @@ def _nav_for(path: str) -> list[dict]:
 def load_cdf() -> dict:
     """This site's CDF block (ecosystem schema v3) for the Research Triad / Action
     Footer. Empty dict if absent so the server-rendered triad is a graceful no-op.
-
-    Resolution order: ``SITE_KEY`` (post-flip), then ``MANIFEST_KEY`` (pre-flip). See
-    the MANIFEST_KEY note above — without the fallback the un-flipped manifest would
-    silently drop the Data/Code/Outputs triad from every page.
     """
     eco = load_ecosystem()
-    by_key = {s.get("key"): s for s in eco.get("sites", [])}
-    for key in (SITE_KEY, MANIFEST_KEY):
-        site = by_key.get(key)
-        if site is not None:
+    for site in eco.get("sites", []):
+        if site.get("key") == SITE_KEY:
             return site.get("cdf") or {}
     return {}
 

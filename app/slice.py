@@ -1,6 +1,6 @@
 """Vlad — read-only access to the baked Robert-DB public slice.
 
-The slice (``app/data/leonid_slice.sqlite``) is produced by ``build_slice.py`` from
+The slice (``app/data/vlad_slice.sqlite``) is produced by ``build_slice.py`` from
 the canonical USSR Robert database. It carries the honest **table-level catalog** of
 the Robert-DB ingestion (one row per enriched extracted table) plus corpus-structure
 aggregates, the curated year-series concordance families, and the ratified taxonomy.
@@ -15,7 +15,7 @@ import sqlite3
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SLICE_DB = BASE / "data" / "leonid_slice.sqlite"
+SLICE_DB = BASE / "data" / "vlad_slice.sqlite"
 
 
 def available() -> bool:

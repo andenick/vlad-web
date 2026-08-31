@@ -1,15 +1,16 @@
-# Leonid
+# Vlad
 
-> https://leonid.heterodata.org
+> https://vlad.heterodata.org
 
-The two Leonids — Yurovsky's gold-backed chervonets that tamed early-Soviet hyperinflation, and Kantorovich's linear programming and shadow pricing for allocating scarce resources: rational quantitative economic design inside a volatile system.
+Named for Vladimir Lenin — the great political economist — and Vladimir Voytinsky, the Soviet economist and statistician: Imperial Russian and Soviet official statistics, read from the state's own returns.
 
 Generated from ecosystem.json (kit v2.0).
 
 ## Resources
 
-- Data: https://leonid.heterodata.org/api/download/leonid_corpus_inventory.zip — 3.4 MB; formats: csv, parquet; kind: bundle
-- Code: https://leonid.heterodata.org/api/code/repro_bundle.zip — languages: python; license: MIT; kind: bundle
-- Outputs: https://leonid.heterodata.org/charts — Charts
+- Data: https://vlad.heterodata.org/api/download/vlad_corpus_inventory.zip — 3.4 MB; formats: csv, parquet; kind: bundle
+- Code: https://vlad.heterodata.org/api/code/repro_bundle.zip — languages: python; license: MIT; kind: bundle
+- Outputs: https://vlad.heterodata.org/charts — Charts
+- Website source: https://github.com/andenick/vlad-web
 - License: code MIT, data CC-BY-4.0
-- Citation: Anderson, N. (2026). Leonid. https://leonid.heterodata.org.
+- Citation: Anderson, N. (2026). Vlad. https://vlad.heterodata.org.

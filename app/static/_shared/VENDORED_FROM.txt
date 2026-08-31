@@ -1,1 +1,1 @@
-VENDORED_FROM=arcanum-site-kit/v1 (kit v2.0.1) @ 2026-07-14T13:36:35-04:00 — CDF: arcanum.css(dark-fix)+ark-track.js(CORS)+ark-triad.js(new)+arcanum-chrome.js+ecosystem.json; +templates/_shared/action-footer.html + adapters/jinja_triad.html.j2
+VENDORED_FROM=arcanum-site-kit/v1 @ 2026-08-05T11:33:45.9682897-04:00

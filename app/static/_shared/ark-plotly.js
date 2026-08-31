@@ -1,5 +1,5 @@
 /* =============================================================================
-   Arcanum Site Kit — ark-plotly.js — v1.1
+   Arcanum Site Kit — ark-plotly.js — v1.2
    ONE shared Plotly standard for every site: transparent backgrounds, fonts +
    grid + colorway driven by the kit `--ark-*` tokens, fully dark/light aware,
    re-themes live on the `ark:themechange` event (from the kit theme toggle),
@@ -38,6 +38,32 @@
     };
   }
 
+  // Broken-/dual-axis y-title de-dup (F-9B-05). A broken-axis chart stacks two
+  // cartesian subplots (yaxis + yaxis2, on separate `domain`s) for series on very
+  // different scales. Plotly gives each subplot its own y-title; when both carry the
+  // SAME string they render stacked/overlapping in the left margin as garbled doubled
+  // text. Fix: keep the shared y-title on ONE axis only and blank the duplicates, so a
+  // single legible label remains. Distinct short per-panel titles are left untouched.
+  function titleText(t) {
+    if (t == null) return "";
+    return String(typeof t === "object" ? (t.text || "") : t).trim();
+  }
+  function dedupeAxisTitles(lay) {
+    if (!lay) return lay;
+    var keys = Object.keys(lay).filter(function (k) { return /^yaxis\d*$/.test(k); });
+    if (keys.length < 2) return lay;   // single-panel chart — nothing to de-dup
+    var seen = {};
+    keys.forEach(function (k) {
+      var ax = lay[k]; if (!ax || typeof ax !== "object") return;
+      var txt = titleText(ax.title);
+      if (!txt) return;
+      if (seen[txt]) {                 // a prior axis already owns this exact title -> blank this one
+        ax.title = (ax.title && typeof ax.title === "object") ? Object.assign({}, ax.title, { text: "" }) : "";
+      } else { seen[txt] = true; }
+    });
+    return lay;
+  }
+
   function layout(extra) {
     var p = palette();
     var base = {
@@ -48,12 +74,12 @@
       margin: { l: 60, r: 20, t: 16, b: 44 },
       xaxis: { gridcolor: p.line, zerolinecolor: p.line, linecolor: p.line, tickfont: { color: p.dim }, title: { font: { color: p.dim } } },
       yaxis: { gridcolor: p.line, zerolinecolor: p.line, linecolor: p.line, tickfont: { color: p.dim }, title: { font: { color: p.dim } } },
-      // DNA Universal Graph Contract: legend ALWAYS below the plot (never on top / overlapping the axis)
+      // Universal Graph Contract: legend ALWAYS below the plot (never on top / overlapping the axis)
       legend: { orientation: "h", x: 0, xanchor: "left", y: -0.18, yanchor: "top", font: { color: p.fg } },
       // tooltip colors from --ark-* tokens (fixes the white-box / white-on-white hover bug)
       hoverlabel: { bgcolor: tok("--ark-bg-soft", isDark() ? "#161b22" : "#ffffff"), bordercolor: p.line, font: { family: "system-ui,sans-serif", color: p.fg } }
     };
-    return deepMerge(base, extra || {});
+    return dedupeAxisTitles(deepMerge(base, extra || {}));
   }
 
   // CSV export of a chart's traces (the "download data" affordance).
@@ -95,7 +121,7 @@
   function debounce(fn, ms) {
     var t; return function () { clearTimeout(t); t = setTimeout(fn, ms || 120); };
   }
-  // DNA Universal Graph Contract: a chart title must fit its box at every width and
+  // Universal Graph Contract: a chart title must fit its box at every width and
   // never truncate/overflow. Plotly titles don't wrap, so we wrap long titles at word
   // boundaries and scale the font to the container width (and restore the full title
   // when the box is wide again). Width-aware so desktop keeps its one-line title.
@@ -125,16 +151,44 @@
         "margin.t": wrapped.indexOf("<br>") >= 0 ? 70 : 52 }); } catch (e) {}
     }
   }
+  // Universal Graph Contract: the drawing must fit INSIDE its card, never spill over the
+  // border. Plotly's `responsive:true` autosize measures the host element's BORDER box
+  // (offsetHeight) but then renders into that element's CONTENT box. `.ark-chart` is both
+  // the Plotly host and a bordered card (1px border + padding), so Plotly draws a canvas
+  // taller than the room it actually has, and the bottom of the drawing — the x-axis
+  // title, which Plotly places last — hangs below the card border. That was the
+  // "x-axis title clipped by 9px" defect: 8+8 padding + 1+1 border = 18px of canvas with
+  // nowhere to go, 9px of it past the border. It is invisible on charts with no x-axis
+  // title (why gerhard looked fine) and on charts whose caller set a large enough
+  // margin.b, which is why it read as a per-site quirk rather than one kit bug.
+  // Pin the height to the measured content box so the canvas fits by construction, at
+  // every width, regardless of what margins a caller passes.
+  function fitHeight(div) {
+    if (!div || !window.Plotly) return;
+    var cs = getComputedStyle(div);
+    // clientHeight excludes the border but INCLUDES padding — subtract it to get content.
+    var h = Math.floor(div.clientHeight
+      - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0));
+    if (!(h > 0)) return;
+    // Idempotence guard: only relayout when the height is actually wrong. Without this the
+    // ResizeObserver below and this call could ping-pong.
+    if (div._fullLayout && Math.abs((div._fullLayout.height || 0) - h) < 1) return;
+    try { Plotly.relayout(div, { height: h }); } catch (e) {}
+  }
+
   function plot(id, traces, extra, opts) {
     var div = (typeof id === "string") ? DOC.getElementById(id) : id;
     if (!div || !window.Plotly) return Promise.resolve(div);
     return Plotly.newPlot(div, traces, layout(extra), config(opts)).then(function () {
       register(div, extra, opts);
       responsiveTitle(div);
-      // re-fit on container resize (debounced) — prevents clipped / off-graph renders on relayout
+      fitHeight(div);
+      // re-fit on container resize (debounced) — prevents clipped / off-graph renders on
+      // relayout. Plotly.Plots.resize() re-derives the size from offsetHeight, so it
+      // reintroduces the border-box overshoot every time — fitHeight must run after it.
       if (window.ResizeObserver && !div._arkRO) {
         div._arkRO = new ResizeObserver(debounce(function () {
-          try { Plotly.Plots.resize(div); responsiveTitle(div); } catch (e) {}
+          try { Plotly.Plots.resize(div); responsiveTitle(div); fitHeight(div); } catch (e) {}
         }, 120));
         div._arkRO.observe(div);
       }
