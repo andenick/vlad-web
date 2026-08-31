@@ -25,3 +25,6 @@ telemetry.db
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Anu package local build output (validated artifacts ship via app/data)
+anu/data/

@@ -1,0 +1,4 @@
+# Anu provenance package — Vlad (Soviet Statistical Corpus)
+# P01 and V01 use the Python standard library only.
+# No third-party dependencies. (Listed as a file because the Anu replication
+# package template expects one; the site itself has app/requirements.txt.)

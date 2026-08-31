@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "project": "vlad",
+  "package": "Soviet Statistical Corpus — public data artifacts and their provenance",
+  "generated_at": "2026-08-14",
+  "construction_status": "SCOPED, NOT BUILT: no harmonized observation-level time series exist yet. What this package documents and validates are the corpus-level data products the site actually ships (the 266-cluster series inventory, the Robert-DB public slice, the aggregates, the concordances, and the reconciled campaign headline counts). Every one of those products is a genuine measurement of the digitized corpus — no values are fabricated, and no time series are invented. The planned panel families (fiscal 1856-1990, foreign trade 1918-1990, national-economy yearbooks 1922-1990, war-ministry reports 1859-1911, sector panels 1851-1988) are scoped in the project's ANU_PIPELINE_SCOPE document; when they are constructed they will get their own fetch/construct/validate scripts and registry entries.",
+  "series": [
+    {
+      "series_id": "D001",
+      "title": "Corpus series inventory (266 publication-series clusters)",
+      "description": "One row per detected publication series (a repeated statistical publication detected across the corpus): transliterated series key, document count, distinct-year count, year span, total extracted tables, total body chunks, and a verbatim sample document title (Russian original). The unit of analysis is the publication series — the unit a future panel is built from. This is a corpus measurement, not an economic time series.",
+      "source": {
+        "name": "Digitized Imperial-Russian and Soviet statistical publications (see dpr/D01, dpr/D02)",
+        "url": "see dpr/D03_hdarp_extraction_dpr.md — scanned volumes, not an API",
+        "retrieved": "2026-06-07",
+        "license": "Mixed: pre-1918 Imperial publications are public domain; Soviet-era statistical yearbooks are state publications of a dissolved state, treated as freely redistributable bibliographic/data sources; see dpr/D01 § License and dpr/D02 § License"
+      },
+      "construction": {
+        "method": "composite",
+        "method_detail": "HDARP agent extraction of ~1,964 scanned volumes -> validated knowledge base -> VERIFIED documents with >= 4 body chunks grouped into publication series by a transliterated, year/volume-stripped key -> counted (docs, years, span, tables, body)",
+        "scripts": ["scripts/P01_rebuild_inventory.py"],
+        "transformations": ["mojibake_reversal", "transliteration", "series_key_normalization", "verified_filter", "groupby_count"]
+      },
+      "units": "counts (documents, years, tables, body chunks)",
+      "frequency": "irregular (corpus snapshot; campaign closed 2026-06)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/anu_series_inventory.csv (shipped; canonical copy)",
+      "quality": {
+        "status": "verified",
+        "notes": "Built only from VERIFIED documents (independently model-validated extractions). 266 clusters, 797 documents in clusters, 95,827 tables, 98 panel-capable (>= 2 docs). V01 cross-checks every total."
+      }
+    },
+    {
+      "series_id": "D002",
+      "title": "Tables catalog — public slice (enriched table-level metadata)",
+      "description": "One row per enriched (Tier-A/B) extracted table: English and Russian titles, units, geography, period coverage, parsed start year, topic and geography taxonomy, two-axis quality grade, confidence, dimensions, source document. No observation values are included — this is the honest catalog of what was extracted, not the extractions themselves.",
+      "source": {
+        "name": "Robert-DB ingestion of the HDARP knowledge base (enriched subset)",
+        "url": "built by build_slice.py from the project's Robert database (not included in this repo)",
+        "retrieved": "2026-08-05",
+        "license": "same corpus licensing as D001"
+      },
+      "construction": {
+        "method": "composite",
+        "method_detail": "Robert-DB harvest of validated KB table CSVs -> enrichment (honest per-field provenance, two-axis quality model) -> public slice export",
+        "scripts": ["../build_slice.py (site repo)"],
+        "transformations": ["harvest", "enrich", "tier_filter", "slice_export"]
+      },
+      "units": "catalog rows (one per table)",
+      "frequency": "irregular (slice snapshot)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/parquet/tables_catalog.parquet",
+      "quality": {
+        "status": "verified",
+        "notes": "Two-axis quality model recorded per table; NOT-CAPTURED is a first-class value — absence is documented, never guessed."
+      }
+    },
+    {
+      "series_id": "D003",
+      "title": "Aggregate: extracted tables by topic",
+      "description": "Count of enriched tables per ratified taxonomy topic (16-category USSR statistical taxonomy).",
+      "source": {"name": "aggregation of D002", "url": "built by build_slice.py", "retrieved": "2026-08-05", "license": "same as D001"},
+      "construction": {"method": "derived", "formula": "groupby(topic).count() over D002", "scripts": ["../build_slice.py (site repo)"], "transformations": ["groupby_count"]},
+      "units": "table counts",
+      "frequency": "irregular (slice snapshot)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/parquet/agg_tables_by_topic.csv|.parquet",
+      "quality": {"status": "verified", "notes": "Genuine corpus-structure aggregate; no values invented."}
+    },
+    {
+      "series_id": "D004",
+      "title": "Aggregate: extracted tables by decade",
+      "description": "Count of enriched tables per decade of source publication.",
+      "source": {"name": "aggregation of D002", "url": "built by build_slice.py", "retrieved": "2026-08-05", "license": "same as D001"},
+      "construction": {"method": "derived", "formula": "groupby(decade).count() over D002", "scripts": ["../build_slice.py (site repo)"], "transformations": ["groupby_count"]},
+      "units": "table counts",
+      "frequency": "irregular (slice snapshot)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/parquet/agg_tables_by_decade.csv|.parquet",
+      "quality": {"status": "verified", "notes": "Genuine corpus-structure aggregate."}
+    },
+    {
+      "series_id": "D005",
+      "title": "Aggregate: extracted tables by geography",
+      "description": "Count of enriched tables per geography (all-Union, republic-level, imperial-provincial, foreign).",
+      "source": {"name": "aggregation of D002", "url": "built by build_slice.py", "retrieved": "2026-08-05", "license": "same as D001"},
+      "construction": {"method": "derived", "formula": "groupby(geography).count() over D002", "scripts": ["../build_slice.py (site repo)"], "transformations": ["groupby_count"]},
+      "units": "table counts",
+      "frequency": "irregular (slice snapshot)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/parquet/agg_tables_by_geography.csv|.parquet",
+      "quality": {"status": "verified", "notes": "Genuine corpus-structure aggregate."}
+    },
+    {
+      "series_id": "D006",
+      "title": "Aggregate: table quality by two-axis grade",
+      "description": "Count of tables per cell of the two-axis quality model (extraction-fidelity axis x enrichment-confidence axis).",
+      "source": {"name": "aggregation of D002", "url": "built by build_slice.py", "retrieved": "2026-08-05", "license": "same as D001"},
+      "construction": {"method": "derived", "formula": "groupby(quality_two_axis).count() over D002", "scripts": ["../build_slice.py (site repo)"], "transformations": ["groupby_count"]},
+      "units": "table counts",
+      "frequency": "irregular (slice snapshot)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/parquet/agg_quality_two_axis.csv|.parquet",
+      "quality": {"status": "verified", "notes": "Genuine corpus-structure aggregate."}
+    },
+    {
+      "series_id": "D007",
+      "title": "Concordances catalog (candidate panel families)",
+      "description": "The curated year-series / panel families: groups of extracted tables from different publication years that constitute a would-be time-series panel (the candidates for future Anu panel construction).",
+      "source": {"name": "Robert-DB concordance stage over the KB", "url": "built by build_slice.py", "retrieved": "2026-08-05", "license": "same as D001"},
+      "construction": {"method": "composite", "method_detail": "candidate-family proposal + agent review + commit (Robert-DB organize stage)", "scripts": ["../build_slice.py (site repo)"], "transformations": ["concordance_build"]},
+      "units": "concordance rows",
+      "frequency": "irregular (slice snapshot)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/parquet/concordances_catalog.csv|.parquet",
+      "quality": {"status": "verified", "notes": "Members are real extracted tables; panel construction itself is future work."}
+    },
+    {
+      "series_id": "D008",
+      "title": "Campaign headline counts (reconciled corpus totals)",
+      "description": "The reconciled corpus-level campaign statistics shown on the site's landing page: batches, documents, verified documents, duplicate skips, quarantines, deprecations, KB size, body chunks, extracted tables. Transcribed verbatim from the project's canonical reconciled status surface (2026-06-07).",
+      "source": {
+        "name": "Project campaign status reconciliation (closed HDARP campaign)",
+        "url": "internal status surface; transcribed, not fetched",
+        "retrieved": "2026-06-07",
+        "license": "same as D001"
+      },
+      "construction": {"method": "direct", "method_detail": "hand transcription of reconciled status totals with provenance pointers", "scripts": [], "transformations": []},
+      "units": "counts (documents, batches, GB)",
+      "frequency": "irregular (campaign closed; frozen totals)",
+      "coverage": {"start": "1804", "end": "2008"},
+      "artifact": "app/data/headlines.json",
+      "quality": {
+        "status": "verified",
+        "notes": "Frozen at campaign close. V01 checks internal consistency and cross-artifact bounds (e.g. clustered tables <= total extracted tables)."
+      }
+    }
+  ]
+}
