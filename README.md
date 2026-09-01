@@ -87,3 +87,9 @@ python build_slice.py --robertdb /path/to/robertdb.sqlite
 ## License
 
 MIT (provisional — the final license is still being decided). See `LICENSE`.
+
+## Anu replication package
+
+The [`anu/`](anu/) directory contains a complete data-replication package:
+`series_registry.json` (the canonical data contract), fetch/process/validate scripts,
+and Data Provenance Records. See [`anu/README.md`](anu/README.md) to reproduce the data.
