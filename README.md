@@ -17,8 +17,8 @@ as Soviet statistics read from the state's own returns.
 > Leonid Kantorovich), and before that **USSR**. The repository was renamed
 > `leonid-web` → `vlad-web`; GitHub redirects the old URL. Artifact filenames and the
 > download routes still carry the `leonid_` prefix on purpose — they are the published
-> data contract and are migrated later, behind redirects. `vlad.heterodata.org` is not
-> routed yet; `leonid.heterodata.org` is still the live host.
+> data contract and are migrated later, behind redirects. `ussr.heterodata.org` is not
+> routed yet; `ussr.heterodata.org` is still the live host.
 
 ## Architecture
 
