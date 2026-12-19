@@ -252,14 +252,6 @@ review_by = 2027-06-30
 
 [[allow]]
 path = "app/data/bundles/_stage/PROVENANCE.csv"
-pattern = '[R]obert'
-class = "private-name"
-reason = "Generated staging output of app/build_bundle.py (data file, not edited by hand); the generator wording is already rewritten. Owner: regenerate at source with that wording removed."
-owner = "repository-maintainer"
-review_by = 2027-06-30
-
-[[allow]]
-path = "app/data/bundles/_stage/PROVENANCE.csv"
 pattern = '[A]nderson|[h]eterodata'
 class = "private-name"
 reason = "Citation line: owner's name and this site's public hostname."
