@@ -43,7 +43,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
-PARQUET_DIR = DATA / "parquet"  # baked Robert-DB slice exports (csv + parquet)
+PARQUET_DIR = DATA / "parquet"  # baked research-database slice exports (csv + parquet)
 
 # Correct content-types per format.
 MEDIA = {
@@ -151,26 +151,26 @@ _DERIVED = {
 # kind="raw"     -> served verbatim from `path` (relative to DATA)
 # kind="derived" -> produced by a _DERIVED generator from real JSON
 _CATALOG: list[dict] = [
-    # -- Robert-DB ingestion: enriched-table catalog (the headline result) -
+    # -- research-database ingestion: enriched-table catalog (the headline result) -
     # kind="slice_file" -> served verbatim from data/parquet/<file>, baked by
     # build_slice.py from the source research database. Every value is
     # copied/aggregated verbatim from robertdb.sqlite — nothing is fabricated.
     {
         "id": "tables_catalog.csv",
-        "group": "Robert-DB ingestion (enriched-table catalog)",
+        "group": "research-database ingestion (enriched-table catalog)",
         "title": "Enriched-table catalog (full, ~32k tables)",
         "schema": "table_uid, doc_id, title_en, title_raw, topic, geo_facet, "
                   "geography, units, period_coverage, start_year, n_rows, n_cols, "
                   "quality_grade, obs_status, transcription_status, "
                   "verification_status, confidence_score, enrichment_tier, "
                   "source_relpath, campaign — one row per agent-enriched (Tier-A/B) "
-                  "extracted table from the USSR Robert database. Honest per-table "
+                  "extracted table from the project research database. Honest per-table "
                   "metadata (NOT observation values).",
         "fmt": "csv", "kind": "slice_file", "path": "tables_catalog.csv",
     },
     {
         "id": "tables_catalog.parquet",
-        "group": "Robert-DB ingestion (enriched-table catalog)",
+        "group": "research-database ingestion (enriched-table catalog)",
         "title": "Enriched-table catalog (Parquet)",
         "schema": "Same columns as the catalog CSV, as Apache Parquet for analytic "
                   "tooling (DuckDB / pandas / Arrow).",
@@ -178,7 +178,7 @@ _CATALOG: list[dict] = [
     },
     {
         "id": "concordances_catalog.csv",
-        "group": "Robert-DB ingestion (enriched-table catalog)",
+        "group": "research-database ingestion (enriched-table catalog)",
         "title": "Year-series concordance families (CSV)",
         "schema": "cluster_id, label, description, kind, method, n_members, span, "
                   "topic — the 175 curated concordance families (sets of linked "
@@ -188,7 +188,7 @@ _CATALOG: list[dict] = [
     },
     {
         "id": "agg_tables_by_topic.csv",
-        "group": "Robert-DB ingestion (corpus structure)",
+        "group": "research-database ingestion (corpus structure)",
         "title": "Tables by topic (CSV)",
         "schema": "topic, n_tables — enriched-table counts per the ratified "
                   "taxonomy (15 named topic categories plus an (unclassified) "
@@ -197,7 +197,7 @@ _CATALOG: list[dict] = [
     },
     {
         "id": "agg_tables_by_decade.csv",
-        "group": "Robert-DB ingestion (corpus structure)",
+        "group": "research-database ingestion (corpus structure)",
         "title": "Tables by decade (CSV)",
         "schema": "decade, n_tables — enriched-table counts by the start decade of "
                   "each table's period coverage (parsed). Drives the Charts page.",
@@ -205,7 +205,7 @@ _CATALOG: list[dict] = [
     },
     {
         "id": "agg_tables_by_geography.csv",
-        "group": "Robert-DB ingestion (corpus structure)",
+        "group": "research-database ingestion (corpus structure)",
         "title": "Tables by geography (CSV)",
         "schema": "geo_facet, n_tables — enriched-table counts by geographic level "
                   "(USSR total / union republic / oblast / RSFSR / economic region / "
@@ -214,9 +214,9 @@ _CATALOG: list[dict] = [
     },
     {
         "id": "agg_quality_two_axis.csv",
-        "group": "Robert-DB ingestion (corpus structure)",
+        "group": "research-database ingestion (corpus structure)",
         "title": "Tables by two-axis quality (CSV)",
-        "schema": "obs_status, transcription_status, n_tables — the Robert two-axis "
+        "schema": "obs_status, transcription_status, n_tables — the two-axis "
                   "quality cross-tab (SDMX obs_status × transcription V/H/L/R/X).",
         "fmt": "csv", "kind": "slice_file", "path": "agg_quality_two_axis.csv",
     },
@@ -328,7 +328,7 @@ def render_artifact(art: dict) -> tuple[bytes, str, str]:
 # Bulk + repro zips
 # ---------------------------------------------------------------------------
 
-_BULK_README = """Vlad — Soviet Statistical Corpus: Robert-DB + corpus-inventory bundle
+_BULK_README = """Vlad — Soviet Statistical Corpus: research-database + corpus-inventory bundle
 =====================================================================
 
 Every file here is REAL metadata from the Vlad (USSR) project. NOTHING is
@@ -336,7 +336,7 @@ fabricated, and NO harmonized economic time series are included -- because none
 are built yet. Displayed source-document titles are translated into English with
 the Russian original preserved.
 
-Part 1 — Robert-database ingestion (the table-level catalog)
+Part 1 — research-database ingestion (the table-level catalog)
 ------------------------------------------------------------
 The validated knowledge base was ingested by the Robert Database Framework v1.0
 into a canonical per-project SQLite database. These files are the honest catalog
@@ -353,7 +353,7 @@ of WHAT WAS EXTRACTED (per-table metadata -- NOT the cell/observation values):
   leonid_agg_tables_by_topic.csv     enriched-table counts by taxonomy topic.
   leonid_agg_tables_by_decade.csv    enriched-table counts by start decade.
   leonid_agg_tables_by_geography.csv enriched-table counts by geographic level.
-  leonid_agg_quality_two_axis.csv    the Robert two-axis quality cross-tab.
+  leonid_agg_quality_two_axis.csv    the two-axis quality cross-tab.
 
 Part 2 — Corpus inventory (per-cluster measurements)
 ----------------------------------------------------
@@ -462,7 +462,7 @@ def repro_bundle_zip() -> tuple[bytes, str, str]:
 
     Includes ``build_slice.py`` (at the deploy root, one level above app/), the
     slice-build code that produces ``leonid_slice.sqlite`` from the canonical USSR
-    Robert database — the "Download the Code" triad target per the CDF brief."""
+    research database — the "Download the Code" triad target per the CDF brief."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for rel in _REPRO_SOURCES:

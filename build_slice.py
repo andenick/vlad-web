@@ -1,6 +1,6 @@
-"""Vlad — bake the public Robert-DB slice from the USSR Robert database.
+"""Vlad — bake the public research-database slice from the project research database.
 
-Reads the canonical per-project Robert database produced by the Robert Database
+Reads the canonical per-project research database produced by the Robert Database
 Framework (``robertdb.sqlite``) and bakes a small,
 read-only **public slice** the Vlad site serves:
 
@@ -11,7 +11,7 @@ read-only **public slice** the Vlad site serves:
 What the slice contains (ALL REAL — nothing fabricated):
 
   * ``tables_catalog``  — one row per **enriched** (Tier-A/B) extracted table: the
-    honest table-level metadata the Robert framework recovered (English + Russian
+    honest table-level metadata the research-database framework recovered (English + Russian
     title, units, geography, period coverage, parsed start year, topic + geography
     taxonomy, the two-axis quality model, confidence, dimensions, source document).
   * ``agg_tables_by_topic`` / ``agg_tables_by_decade`` / ``agg_tables_by_geography``
@@ -23,8 +23,8 @@ What the slice contains (ALL REAL — nothing fabricated):
 
 NO observation VALUES are shipped (the 4.4 GB knowledge base stays in the project
 repo). What ships is the honest *catalog* of what was extracted: the result of the
-Robert-DB ingestion. No values, dates, names, or counts are invented — every row is
-copied or aggregated verbatim from the Robert database.
+research-database ingestion. No values, dates, names, or counts are invented — every row is
+copied or aggregated verbatim from the research database.
 
 Run (from the repository root):
     PYTHONIOENCODING=utf-8 python build_slice.py \
@@ -257,13 +257,13 @@ def build(robertdb: Path) -> dict:
         "robertdb_created_at": src_meta.get("created_at", ""),
         "project": src_meta.get("project", "USSR"),
         "project_code": src_meta.get("project_code", "USR"),
-        "source": "Robert-DB research database (robertdb.sqlite) "
+        "source": "research-database research database (robertdb.sqlite) "
                   "(Robert Database Framework v1.0)",
         "n_enriched_tables": str(n_catalog),
         "n_concordances": str(len(conc_rows)),
         "n_taxonomy_terms": str(len(term_rows)),
         "enrichment_tiers_included": ",".join(_ENRICHED_TIERS),
-        "note": "Public catalog of the USSR Robert-DB ingestion: honest per-table "
+        "note": "Public catalog of the project research database ingestion: honest per-table "
                 "metadata (NOT observation values). Tier-C mechanical-only tables are "
                 "excluded. No values are fabricated.",
     }
@@ -329,7 +329,7 @@ def _bake_downloads(dst: sqlite3.Connection) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Bake the Vlad public Robert-DB slice.")
+    ap = argparse.ArgumentParser(description="Bake the Vlad public research-database slice.")
     ap.add_argument("--robertdb", type=Path, default=_DEFAULT_ROBERTDB,
                     help="Path to the source robertdb.sqlite "
                          "(default: $ROBERTDB_PATH, else ./robertdb.sqlite)")

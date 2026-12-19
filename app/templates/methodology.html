@@ -24,7 +24,7 @@
        <b>NOT built</b>: the Anu data-construction pipeline that would turn
        panel-capable clusters into year&nbsp;×&nbsp;category&nbsp;×&nbsp;value panels
        is <b>scoped, not constructed</b>. What <i>is</i> now served is the
-       <b>Robert-database ingestion</b>: a browsable table-level catalog of the extracted
+       <b>research-database ingestion</b>: a browsable table-level catalog of the extracted
        statistics (title, units, geography, period, taxonomy and quality per table). No
        harmonized year&times;value time series are shown or shipped anywhere on this site.</p>
   </div>
@@ -80,7 +80,7 @@
       <a href="/code">Code</a>.
     </dd>
 
-    <dt>Robert-database ingestion (the table-level catalog you browse &amp; chart)</dt>
+    <dt>research-database ingestion (the table-level catalog you browse &amp; chart)</dt>
     <dd>
       <span class="ark-badge real-data">Real</span>
       The validated knowledge base was ingested by the <b>Robert Database Framework
@@ -93,14 +93,14 @@
       table with: the table's English title + Russian original, <b>units</b>,
       <b>geography</b>, <b>period coverage</b> (+ parsed start year), a <b>topic</b> from the
       ratified 16-category USSR statistical taxonomy, a <b>geographic-level facet</b>, and the
-      Robert <b>two-axis quality</b> model — the SDMX <code>obs_status</code> axis crossed with
+      <b>two-axis quality</b> model — the SDMX <code>obs_status</code> axis crossed with
       a transcription axis (<b>V</b> verified · <b>H</b> human-grade · <b>L</b> LLM-read ·
       <b>R</b> needs repair · <b>X</b> failed). It also ships the <b>175 curated concordance
       families</b> (sets of linked tables recurring across years — the would-be panels). Tier-C
       mechanical-only tables are excluded so every browsable row carries recovered metadata.
       <b>No observation values are shipped</b> — this is the honest catalog of <i>what was
       extracted</i>, not the cell data; the 4.4&nbsp;GB knowledge base stays in the project
-      repository. Every value is copied or aggregated verbatim from the Robert database;
+      repository. Every value is copied or aggregated verbatim from the research database;
       nothing is fabricated.
     </dd>
 
@@ -187,7 +187,7 @@
     </dd>
   </dl>
   <p class="ark-prov-updated">
-    Last updated — DPR 2026-06-21 · Robert-DB slice baked from
+    Last updated — DPR 2026-06-21 · research-database slice baked from
     <code>robertdb.sqlite</code> (Robert Database Framework; DB created
     2026-06-11) · headlines reconciled {{ p.last_reconciled }} · scope doc
     <code>ANU_PIPELINE_SCOPE.md</code> (2026-06-06).

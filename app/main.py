@@ -32,7 +32,7 @@ from fastapi.templating import Jinja2Templates
 
 from app import chrome  # Arcanum Site Kit (ASK) v1 — shared-chrome context processor
 from app import downloads  # Wave-3 /data + /code catalog (real corpus-inventory artifacts)
-from app import slice as rdb  # Robert-DB public slice (enriched-table catalog + aggregates)
+from app import slice as rdb  # research-database public slice (enriched-table catalog + aggregates)
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
@@ -70,7 +70,7 @@ def _asset_ver(static_dir) -> str:
 
 app = FastAPI(title="Vlad - Soviet Statistical Corpus")
 
-# Carson telemetry (optional). The first-party Layer-3 usage-events middleware
+# First-party telemetry (optional). The first-party Layer-3 usage-events middleware
 # lives in a separate package (github.com/andenick/carson-telemetry) and is NOT
 # bundled in this public repo. If it is installed, attach it; otherwise the app
 # runs fine without any analytics. Emits one usage_events row per request into a
@@ -186,7 +186,7 @@ def roadmap(request: Request) -> HTMLResponse:
 
 @app.get("/explorer", response_class=HTMLResponse)
 def explorer(request: Request) -> HTMLResponse:
-    """Table-level explorer over the Robert-DB ingestion (enriched-table catalog).
+    """Table-level explorer over the research-database ingestion (enriched-table catalog).
 
     Surfaces the honest result of the Robert Database Framework run on the USSR
     corpus: one browsable row per enriched extracted table, with the recovered
@@ -213,7 +213,7 @@ def explorer(request: Request) -> HTMLResponse:
 
 @app.get("/charts", response_class=HTMLResponse)
 def charts(request: Request) -> HTMLResponse:
-    """Corpus-structure charts computed from the Robert-DB slice aggregates."""
+    """Corpus-structure charts computed from the research-database slice aggregates."""
     return templates.TemplateResponse(
         "charts.html",
         {
@@ -355,15 +355,15 @@ def api_richest() -> JSONResponse:
 
 
 # ---------------------------------------------------------------------------
-# Robert-DB slice APIs — the honest table-level ingestion result
+# research-database slice APIs — the honest table-level ingestion result
 # ---------------------------------------------------------------------------
-# Every row here is copied/aggregated verbatim from the canonical USSR Robert
+# Every row here is copied/aggregated verbatim from the canonical project research
 # database (robertdb.sqlite, not included here). The slice carries
 # the table-level CATALOG (metadata) of the ingestion — not observation values.
 
 def _require_slice() -> None:
     if not rdb.available():
-        raise HTTPException(status_code=503, detail="Robert-DB slice not baked.")
+        raise HTTPException(status_code=503, detail="research-database slice not baked.")
 
 
 @app.get("/api/corpus/totals")

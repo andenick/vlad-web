@@ -13,7 +13,7 @@ env/
 *.local
 
 # Large research artifacts (NOT shipped — see README "Data")
-# The Robert-DB public slice is built from a research database not included here.
+# The public slice is built from a research database not included here.
 app/data/leonid_slice.sqlite
 app/data/parquet/tables_catalog.csv
 

@@ -43,7 +43,7 @@ DPR_URL: str = "/methodology"     # Vlad's provenance / construction-DPR page (f
 # it can then be deleted. Until then it is what keeps the Research Triad rendering.
 MANIFEST_KEY: str = "leonid"
 
-# Blueprint nav vocabulary. Vlad now serves the REAL Robert-DB ingestion of the
+# Blueprint nav vocabulary. Vlad now serves the REAL research-database ingestion of the
 # USSR corpus: the Explore page is a table-level browser over the enriched-table
 # catalog (English/Russian title, units, geography, period, taxonomy, two-axis
 # quality), and Charts visualises the genuine corpus structure (tables by topic,

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Explorer — Vlad Soviet Statistical Corpus{% endblock %}
-{% block description %}Browse the Robert-DB ingestion of the Imperial Russian & Soviet statistical corpus: one row per enriched extracted table, with its recovered English/Russian title, units, geography, period, taxonomy and two-axis transcription quality. Filter by topic, geography and year; download the catalog as CSV or Parquet.{% endblock %}
+{% block description %}Browse the research-database ingestion of the Imperial Russian & Soviet statistical corpus: one row per enriched extracted table, with its recovered English/Russian title, units, geography, period, taxonomy and two-axis transcription quality. Filter by topic, geography and year; download the catalog as CSV or Parquet.{% endblock %}
 {% block content %}
 
 {% if not slice_ready %}
 <section class="prose">
   <h1>Corpus Explorer</h1>
-  <div class="callout"><p style="margin:0;"><b>The Robert-DB slice is not baked.</b>
+  <div class="callout"><p style="margin:0;"><b>The research-database slice is not baked.</b>
     Run <code>python build_slice.py</code> at the deploy root to generate
     <code>app/data/leonid_slice.sqlite</code>, then redeploy.</p></div>
 </section>
@@ -14,7 +14,7 @@
 
 <section class="prose">
   <h1>Corpus Explorer</h1>
-  <p class="lead">The <b>Robert-database ingestion</b> of the Imperial Russian &amp;
+  <p class="lead">The <b>research-database ingestion</b> of the Imperial Russian &amp;
      Soviet statistical corpus, browsable one row per <b>enriched extracted table</b>.
      Each row is the honest metadata the Robert Database Framework recovered:
      the source table's title (translated to English, Russian original preserved),

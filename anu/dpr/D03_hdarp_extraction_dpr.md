@@ -70,7 +70,7 @@ re-publications. No script can re-fetch it. What CAN be reproduced publicly:
 - **The methodology** — this DPR.
 
 What stays in the research workspace: the scans themselves, the 4.4 GB
-knowledge base, the master catalog, and the Robert/Soviet databases built
+knowledge base, the master catalog, and the research and Soviet databases built
 over them. Nothing in this repo fabricates a substitute for them.
 
 ## Anti-fabrication discipline (binding on every artifact here)

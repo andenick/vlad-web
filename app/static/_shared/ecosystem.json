@@ -359,7 +359,7 @@
           "license": "CC-BY-4.0",
           "note": "catalog metadata, not observation values",
           "size_bytes": 4956553,
-          "_size_note": "Generated 2026-07-31 by deploy/vlad/app/build_bundle.py from the TOTAL row of app/data/bundles/BUNDLE_MANIFEST.csv, using check_cdf.py's decimal convention. NEVER typed. Was '3.4 MB' against a 3,415,377-byte bundle built from the 32,179-table slice; the slice was rebuilt 2026-07-31 against the grown Robert database (55,749 tables) and the bundle grew to 4,956,552 bytes. The bundle is byte-reproducible (three consecutive builds agree). Re-derived 2026-08-03 (F1.1): build_slice.py was re-run against the same Robert database and reproduced 55,749 tables / 175 concordances exactly, but exposed a non-deterministic modal-topic tie-break (set iteration under PYTHONHASHSEED) that flipped one concordance row run to run; the tie-break is now alphabetical, concordances_catalog.csv grew 30,023 → 30,028 B and the bundle 4,956,552 → 4,956,553 B, byte-identical across three consecutive builds (sha256 8ecfb604c4c52689c7878479200e171058a5efe7d757f1d1bf1b35fa9ef82389). Tree-verified, NOT live-verified — the box still serves the 32,179-table slice until the F1.1 queue entry ships."
+          "_size_note": "Generated 2026-07-31 by deploy/vlad/app/build_bundle.py from the TOTAL row of app/data/bundles/BUNDLE_MANIFEST.csv, using check_cdf.py's decimal convention. NEVER typed. Was '3.4 MB' against a 3,415,377-byte bundle; the source slice was rebuilt 2026-07-31 against a grown source database and the bundle grew to 4,956,552 bytes. The bundle is byte-reproducible (three consecutive builds agree). Re-derived 2026-08-03: the slice build was re-run against the same source database and reproduced the same table and concordance counts exactly, but exposed a non-deterministic modal-topic tie-break (set iteration under PYTHONHASHSEED) that flipped one concordance row run to run; the tie-break is now alphabetical, concordances_catalog.csv grew 30,023 → 30,028 B and the bundle 4,956,552 → 4,956,553 B, byte-identical across three consecutive builds (sha256 8ecfb604c4c52689c7878479200e171058a5efe7d757f1d1bf1b35fa9ef82389). Tree-verified, NOT live-verified — the live site still serves the earlier slice until the update ships."
         },
         "code": {
           "href": "/api/code/repro_bundle.zip",
@@ -991,7 +991,7 @@
           ],
           "size": "364.7 KB",
           "size_bytes": 364653,
-          "note": "A compact derived-artifact showcase, not the research corpus: the Study 12 series dictionary, Study 13 dimension coverage, classifier F1 and feature importance, plus four figures. The harmonised US panels, the international panel, the manuscript chapters and the extracted document knowledge base are deliberately NOT shipped.",
+          "note": "A compact derived-artifact showcase, not the research corpus: the series dictionary, dimension coverage, classifier F1 and feature importance, plus four figures. The harmonised US panels, the international panel, the manuscript chapters and the extracted document knowledge base are deliberately NOT shipped.",
           "page": "/data"
         },
         "code": {
@@ -1010,8 +1010,8 @@
         "citation": "Anderson, N. (2026). Volcker - Comparative Empirical Testing of Theories of Banking. https://volcker.org.",
         "llms_txt": false,
         "llms_txt_note": "No /llms.txt route exists; VERIFIED 404 on 2026-07-30 both in-container and at https://volcker.org/llms.txt. Do not flip this to true until the route is actually served.",
-        "_href_note": "2026-07-30 (D-23): entry added on ratification. Every field here was VERIFIED BY REQUEST against the running volcker-web container, not read off a document. The two bundle routes returned 200 at 364653 and 391037 bytes exactly; `size` is human_size(364653) in check_cdf.py's DECIMAL (1000-based) convention = 364.7 KB — the binary 356.1 KB would fail check (e). `provisional: true` because volcker ships NO Research Triad: ark-triad.js is not vendored in app/static/_shared/, there is no triad partial, and footer.html carries no [data-cdf-*] hooks — so this cdf block is currently declarative only and reveals nothing on the site until a triad is wired. Note site_docs/volcker.md records the volcker CDF REDESIGN as Part 2, gated on E-4 (keep-and-redesign / keep-frozen / retire); this manifest entry is the ratified D-23 step and does not pre-empt that decision. site_repo is null: repo_registry.json v4.6 carries volcker-dissertation and volcker-rotation-package, both PRIVATE, and there is no volcker tree under PublicRepos/.",
-        "_pages_note": "Volcker's real nav is 8 items; the landing 'Overview' -> / is omitted here because this field feeds the switcher's SUBpage dropdown and the site's own switcher link already points at /. 'Resources' is volcker-only vocabulary (every other site uses Explore/Data/Code/Methodology/About) and is listed as the nav really labels it. /study/12 and /study/13 are live routes but are NOT in the nav, so they are not listed."
+        "_href_note": "Entry added on ratification; fields were verified by request against the running site. The two bundle routes return 200; size uses the decimal (1000-based) convention. Marked provisional because this site ships no Research Triad, so the cdf block is declarative only until a triad is wired.",
+        "_pages_note": "The site's nav has 8 items; the landing Overview link is omitted because this field feeds the switcher's subpage dropdown and the switcher link already points at the site root. Resources is listed as the nav labels it. Two study routes are live but not in the nav, so they are not listed."
       },
       "pages": [
         {

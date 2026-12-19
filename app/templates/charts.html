@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Charts — Vlad Soviet Statistical Corpus{% endblock %}
-{% block description %}The structure of the Robert-DB ingestion of the Imperial Russian & Soviet statistical corpus, visualised: enriched tables by topic, by decade, by geography, and by transcription quality. Every chart is a genuine count from the Robert database, with a top-right CSV/Parquet download.{% endblock %}
+{% block description %}The structure of the research-database ingestion of the Imperial Russian & Soviet statistical corpus, visualised: enriched tables by topic, by decade, by geography, and by transcription quality. Every chart is a genuine count from the research database, with a top-right CSV/Parquet download.{% endblock %}
 {% block content %}
 
 {% if not slice_ready %}
 <section class="prose">
   <h1>Corpus charts</h1>
-  <div class="callout"><p style="margin:0;"><b>The Robert-DB slice is not baked.</b>
+  <div class="callout"><p style="margin:0;"><b>The research-database slice is not baked.</b>
     Run <code>python build_slice.py</code> at the deploy root, then redeploy.</p></div>
 </section>
 {% else %}
 
 <section class="prose">
   <h1>Corpus charts</h1>
-  <p class="lead">The <b>structure</b> of the Robert-database ingestion — what the
+  <p class="lead">The <b>structure</b> of the research-database ingestion — what the
      {{ "{:,}".format(rdb_totals.enriched_tables) }} enriched extracted tables look
-     like in aggregate. Each chart is a genuine count from the Robert database (no
+     like in aggregate. Each chart is a genuine count from the research database (no
      constructed economic series — these measure the <i>corpus</i>), with a top-right
      CSV/Parquet download of the exact plotted data.</p>
 </section>
@@ -63,7 +63,7 @@
 
 <section class="prose">
   <h2>Transcription quality (two-axis model)</h2>
-  <p>The Robert framework records two orthogonal quality axes. This chart shows the
+  <p>The research-database framework records two orthogonal quality axes. This chart shows the
      <b>transcription-status</b> distribution — how the cell values were obtained:
      <b>V</b> verified, <b>H</b> human-grade, <b>L</b> LLM-read, <b>R</b> needs repair,
      <b>X</b> failed. Most tables are LLM-read (honest about the extraction method);

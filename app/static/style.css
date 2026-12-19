@@ -88,7 +88,7 @@ footer.site p.arcanum a:hover{text-decoration:underline}
 
 /* ------------------------------------------------------------------ */
 /* Explorer/Charts controls + pager + two-axis quality badges          */
-/* (Robert-DB ingestion table-browser). Additive, deep-red theme.      */
+/* (research-database ingestion table-browser). Additive, deep-red theme.      */
 /* ------------------------------------------------------------------ */
 .controls{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;margin:14px 0 6px}
 .controls label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mut);gap:4px}

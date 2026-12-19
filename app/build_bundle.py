@@ -11,7 +11,7 @@ yet so citing it would cite nothing, and rebuilding the bundle to change those s
 changes its byte size -- which the on-page size label is derived from. The artifact
 rename ships later, together with 301 aliases from the old paths and a bundle rebake.
 
-Stages the required LICENSE + data_dictionary.csv (from the Robert-DB slice
+Stages the required LICENSE + data_dictionary.csv (from the research-database slice
 ``tables_catalog`` schema) + PROVENANCE.csv, writes a bundle_manifest.json, and
 invokes the kit's make_bundles.py to produce a reproducible
 ``leonid_corpus_inventory.zip`` + BUNDLE_MANIFEST.csv under ``app/data/bundles/``.
@@ -37,13 +37,13 @@ PARQUET = DATA / "parquet"                         # baked slice exports (csv + 
 BUNDLES = DATA / "bundles"
 STAGE = BUNDLES / "_stage"
 
-# Kit make_bundles.py (canonical tool; lives in the private Arcanum Site Kit,
+# Kit make_bundles.py (canonical tool; lives in the separate site kit,
 # not bundled here). Override with ARCANUM_SITE_KIT_TOOLS to regenerate the bundle.
 KIT_TOOLS = Path(os.environ.get("ARCANUM_SITE_KIT_TOOLS", "site-kit/tools"))
 
 # Column dictionary for tables_catalog (the enriched-table catalog).
 DICTIONARY: list[tuple[str, str]] = [
-    ("table_uid", "Immutable per-table id in the USSR Robert database (e.g. USR-T-000001)."),
+    ("table_uid", "Immutable per-table id in the project research database (e.g. USR-T-000001)."),
     ("doc_id", "Source-document id the table was extracted from."),
     ("title_en", "Table title translated to English (primary display label)."),
     ("title_raw", "Original source title, verbatim (Russian preserved; may be Cyrillic)."),
@@ -56,7 +56,7 @@ DICTIONARY: list[tuple[str, str]] = [
     ("start_year", "Earliest data year parsed from period_coverage (integer)."),
     ("n_rows", "Number of data rows in the extracted table."),
     ("n_cols", "Number of columns in the extracted table."),
-    ("quality_grade", "Robert overall quality grade for the table."),
+    ("quality_grade", "Overall quality grade for the table."),
     ("obs_status", "SDMX observation-status axis of the two-axis quality model."),
     ("transcription_status", "Transcription axis: V verified / H human-grade / L LLM-read / "
                              "R needs-repair / X failed."),
@@ -82,7 +82,7 @@ Attribution: Anderson, N. (2026). Leonid. https://leonid.heterodata.org.
 WHAT THIS BUNDLE IS
 This is the honest table-level CATALOG (per-table metadata) of the Imperial Russian
 and Soviet statistical corpus, as ingested by the Robert Database Framework from the
-canonical USSR Robert database. It records WHAT WAS EXTRACTED -- titles (English +
+canonical project research database. It records WHAT WAS EXTRACTED -- titles (English +
 Russian original), units, geography, period coverage, taxonomy topic, table
 dimensions and two-axis transcription quality per table.
 
@@ -90,7 +90,7 @@ WHAT THIS BUNDLE IS NOT
 It contains NO observation (cell) values and NO harmonized economic time series --
 those are scoped, not yet constructed. Displayed source-document titles are
 translated into English with the Russian original preserved. Snapshot vintage: the
-Robert-DB slice was baked 2026-06-21 from a corpus reconciled 2026-06-07 (DPR
+research-database slice was baked 2026-06-21 from a corpus reconciled 2026-06-07 (DPR
 2026-06-21); this is a static one-off snapshot with no refresh cadence.
 
 Underlying source statistics are Imperial Russian / Soviet official publications.
